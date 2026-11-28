@@ -250,8 +250,9 @@ footer { color: var(--muted); font-size: 0.85rem; max-width: 70ch; }
           <tr><td>Contrôles caméra, caisse, remboursements, export compta</td><td><span class="chip ok">Prêt</span></td><td>Rien. Testés sur des données d'exemple.</td></tr>
           <tr><td>Essai avec le vrai Claude</td><td><span class="chip todo">À faire</span></td><td>Créer une clé API et faire un premier essai (étape 2).</td></tr>
           <tr><td>Tes vrais chiffres</td><td><span class="chip todo">À faire</span></td><td>Remplir <code>plan.md</code>, <code>politique.md</code> et <code>config.json</code> (tarifs, frais bancaires, commissions, stock de sent-bon).</td></tr>
-          <tr><td>Caméra de lecture de plaques</td><td><span class="chip stop">À brancher</span></td><td>Récupérer les plaques automatiquement (export ou API de la caméra).</td></tr>
-          <tr><td>Paiements Stripe et caisse</td><td><span class="chip stop">À brancher</span></td><td>Lire les paiements Stripe et faire saisir les espèces et les reçus par les employés.</td></tr>
+          <tr><td>Caméra de lecture de plaques</td><td><span class="chip stop">À acheter</span></td><td>Choisir une caméra LAPI qui envoie chaque plaque lue (API, webhook ou export). Fiche technique à vérifier avant l'achat.</td></tr>
+          <tr><td>Paiements Stripe</td><td><span class="chip todo">Code prêt</span></td><td>Créer une clé restreinte en lecture seule (rk_…) et ajouter le numéro de réservation et la plaque dans les metadata des paiements du site.</td></tr>
+          <tr><td>Caisse (espèces et reçus)</td><td><span class="chip stop">À brancher</span></td><td>Faire saisir chaque paiement en espèces et chaque reçu par les employés.</td></tr>
           <tr><td>Réservations du site, des plateformes et FlyPark</td><td><span class="chip stop">À brancher</span></td><td>Recevoir les réservations par API ou par fichier.</td></tr>
           <tr><td>Emails et WhatsApp</td><td><span class="chip stop">À brancher</span></td><td>Lire ta boîte mail et WhatsApp Business.</td></tr>
           <tr><td>Alertes sur ton téléphone</td><td><span class="chip stop">À brancher</span></td><td>Envoyer les alertes par SMS ou WhatsApp (aujourd'hui : écran et fichier).</td></tr>
@@ -290,7 +291,8 @@ cd agents/flypark &amp;&amp; python flypark.py</div>
         <h3>Brancher les sources, une par une</h3>
         <p>Chaque branchement remplace un fichier d'exemple, à un seul endroit dans <code>donnees_flypark.py</code>. Ordre conseillé :</p>
         <ul>
-          <li><b>Caméra</b> et <b>Stripe</b> d'abord : c'est ce qui rend utile l'alerte « voiture entrée sans paiement ».</li>
+          <li><b>Stripe</b> d'abord : le code est prêt, il ne manque que la clé restreinte en lecture seule.</li>
+          <li><b>Caméra</b> dès qu'elle est achetée : c'est ce qui rend utile l'alerte « voiture entrée sans paiement ».</li>
           <li><b>Caisse</b> : les employés saisissent chaque paiement en espèces et chaque reçu (tablette ou formulaire).</li>
           <li><b>Alertes sur ton téléphone</b> par SMS ou WhatsApp.</li>
           <li><b>Réservations</b> du site, des plateformes et FlyPark.</li>

@@ -49,6 +49,7 @@ cd agents/flypark
 | `python flypark.py import` | Faire entrer dans FlyPark les réservations du site et des plateformes |
 | `python flypark.py caisse 2026-11-16` | Rapprochement de la journée, sans IA |
 | `python flypark.py export 2026-11` | Export du mois pour le comptable |
+| `python flypark.py stripe` | Importer les paiements Stripe des 7 derniers jours + alerte si une contestation est ouverte |
 
 Les brouillons arrivent dans `brouillons/`, les dossiers de litige dans `dossiers/`,
 les alertes dans `alertes.log` et l'écran.
@@ -60,6 +61,34 @@ les alertes dans `alertes.log` et l'écran.
 - `config.json` : tes tarifs, l'écart de prix voulu, tes plateformes et leurs commissions.
 - `donnees/` : **données d'exemple** à remplacer par les vraies.
 
+## Stripe (lecture seule)
+
+Le branchement est prêt : il lit les paiements du site, les vrais frais Stripe
+(utilisés pour calculer les remboursements) et les contestations bancaires.
+**Il ne peut ni rembourser ni rien modifier.**
+
+1. Dans Stripe : **Développeurs → Clés API → Créer une clé restreinte**.
+2. Nom : « Agents FlyPark ». Droits en **Lecture** uniquement sur : *PaymentIntents*,
+   *Charges*, *Balance transactions*, *Disputes*. Tout le reste : *Aucun*.
+3. La clé commence par `rk_`. Ne la colle jamais dans un fichier du dépôt ni dans une conversation :
+   ```bash
+   export STRIPE_API_KEY="rk_live_..."
+   python flypark.py stripe
+   ```
+4. Côté site, quand le paiement est créé, ajouter dans ses *metadata* le numéro de
+   réservation (`reservation_id`) et la plaque (`plaque`). Sans ça, les agents voient
+   le paiement mais ne peuvent pas le relier à une voiture.
+
+Une clé secrète complète (`sk_…`) est refusée exprès : elle permettrait de rembourser.
+
+## Caméra (pas encore achetée)
+
+Pour qu'elle se branche facilement, choisir une caméra **LAPI / ANPR** (lecture automatique
+de plaques) qui sait **envoyer chaque plaque lue** à un logiciel : par API, *webhook* (HTTP)
+ou export CSV/FTP. Vérifier aussi : lecture de nuit (infrarouge), plaques françaises et
+étrangères, angle d'entrée, et les obligations CNIL (panneau, durée de conservation).
+Envoie-moi la fiche technique avant d'acheter, je vérifie qu'elle se branche.
+
 ## Ce qui reste à brancher
 
 Pour l'instant, les agents lisent des fichiers dans `donnees/`. Chaque branchement
@@ -67,8 +96,8 @@ se fait à un seul endroit, dans `donnees_flypark.py` :
 
 | Source réelle | Fichier actuel | À brancher |
 |---|---|---|
-| Caméra de lecture de plaques | `passages_camera.csv` | export ou API de la caméra |
-| Paiements | `paiements.csv` | Stripe + saisie caisse |
+| Caméra de lecture de plaques | `passages_camera.csv` | caméra à acheter (voir plus haut) |
+| Paiements | `paiements.csv` | Stripe : **prêt**, il manque la clé restreinte · caisse : saisie à prévoir |
 | Réservations site / plateformes | `reservations.csv`, `entrant/` | API FlyPark et plateformes |
 | Emails / WhatsApp | `messages.json` | boîte mail, WhatsApp Business |
 | Alertes | écran + `alertes.log` | SMS / WhatsApp vers ton téléphone |

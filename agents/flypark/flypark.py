@@ -8,6 +8,7 @@
   python flypark.py import              importer les réservations du site et des plateformes
   python flypark.py caisse [AAAA-MM-JJ] rapprochement voitures / paiements / reçus (sans IA)
   python flypark.py export AAAA-MM      préparer l'export du mois pour le comptable
+  python flypark.py stripe [jours]      importer les paiements Stripe (lecture seule) + alerte si litige ouvert
   python flypark.py tache "demande"     confier une tâche à l'équipe sans discuter (pour l'automatique) ;
                                         le compte rendu est enregistré dans rapports/
 """
@@ -63,6 +64,13 @@ def main(args):
         print(d.importer_reservations())
     elif commande == "caisse":
         print(json.dumps(d.rapprochement_jour(reste[0] if reste else None), ensure_ascii=False, indent=2))
+    elif commande == "stripe":
+        import stripe_flypark
+
+        print(stripe_flypark.importer_paiements(int(reste[0]) if reste else 7))
+        for litige in stripe_flypark.litiges_ouverts():
+            d.alerter_gerant(f"Contestation Stripe {litige['id']} : {litige['montant']} €, motif {litige['motif']}, "
+                             f"répondre avant {litige['repondre_avant']}.")
     elif commande == "tache" and reste:
         from datetime import datetime
         from equipe import Responsable

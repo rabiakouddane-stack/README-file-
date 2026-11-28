@@ -107,6 +107,10 @@ OUTILS = {
                pourcentage=("number", "Pourcentage prévu par la politique (100, 50, 0…).")),
         lambda reservation_id, pourcentage: _json(d.calculer_remboursement(reservation_id, float(pourcentage))),
     ),
+    "litiges_stripe": (
+        _outil("litiges_stripe", "Liste les contestations bancaires Stripe qui attendent une réponse (montant, motif, date limite)."),
+        lambda: _json(__import__("stripe_flypark").litiges_ouverts()),
+    ),
     "lire_messages": (
         _outil("lire_messages", "Lit les emails et messages WhatsApp reçus des clients."),
         lambda: _json(d.lire_messages()),
@@ -238,7 +242,7 @@ SPECIALISTES = {
   avec le brouillon de réponse au client dans les détails.
 - Prépare les dossiers de litige et de contestation bancaire Stripe (faits, chronologie, preuves).
 - Tu ne rembourses JAMAIS seul et tu n'envoies aucune réponse toi-même.""",
-        "outils": ["lire_messages", "chercher_reservation", "lire_politique", "calculer_remboursement", "preparer_dossier_litige",
+        "outils": ["lire_messages", "chercher_reservation", "lire_politique", "calculer_remboursement", "litiges_stripe", "preparer_dossier_litige",
                    "proposer_decision"],
         "web": False,
     },

@@ -229,7 +229,8 @@ def export_mois(mois: str) -> str:
     dossier.mkdir(exist_ok=True)
     chemin = dossier / f"compta-{mois}.csv"
     with chemin.open("w", encoding="utf-8", newline="") as f:
-        colonnes = ["id", "reservation_id", "plaque", "date", "montant", "moyen", "employe", "recu_id"]
+        colonnes = ["id", "reservation_id", "plaque", "date", "montant", "moyen", "employe", "recu_id",
+                    "frais_encaissement"]
         ecrivain = csv.DictWriter(f, fieldnames=colonnes, extrasaction="ignore")
         ecrivain.writeheader()
         ecrivain.writerows(paiements)
@@ -332,7 +333,11 @@ def calculer_remboursement(reservation_id: str, pourcentage: float) -> dict:
     if frais is None:
         return {"erreur": f"Frais bancaires inconnus pour le moyen « {moyen} » : à ajouter dans config.json."}
     base = round(paye * pourcentage / 100, 2)
-    f_enc = round(paye * frais["encaissement"]["pct"] / 100 + frais["encaissement"]["fixe"], 2) if base > 0 else 0.0
+    frais_reels = sum(_montant(p.get("frais_encaissement") or 0) for p in paiements)
+    if frais_reels:  # frais réellement prélevés par Stripe : plus exact que l'estimation de config.json
+        f_enc = round(frais_reels, 2) if base > 0 else 0.0
+    else:
+        f_enc = round(paye * frais["encaissement"]["pct"] / 100 + frais["encaissement"]["fixe"], 2) if base > 0 else 0.0
     f_remb = round(base * frais["remboursement"]["pct"] / 100 + frais["remboursement"]["fixe"], 2) if base > 0 else 0.0
     final = max(0.0, round(base - f_enc - f_remb, 2))
     return {

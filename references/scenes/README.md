@@ -39,3 +39,9 @@
 |---|---|---|---|
 | Scènes 1 à 6 | S1E2_planche_scenes_01-06_v1.png | MAHcZ2Lj_js | ⏳ à valider |
 | Scènes 7 à 12 | S1E2_planche_scenes_07-12_v1.png | MAHcZ7LHAwg | ⏳ à valider |
+
+## Épisode 3 « Le premier bain d'Amir » (dossier Canva : https://www.canva.com/folder/FAHcZ-mf8C8)
+| Planche | Fichier | ID média Canva | Statut |
+|---|---|---|---|
+| Scènes 1 à 6 | S1E3_planche_scenes_01-06_v1.png | MAHcZ-oC2pk | ⏳ à valider |
+| Scènes 7 à 12 | S1E3_planche_scenes_07-12_v1.png | MAHcZ8yP4xs | ⏳ à valider (vérifier qu'Amir reste un nouveau-né) |

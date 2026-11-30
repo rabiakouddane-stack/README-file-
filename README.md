@@ -16,6 +16,9 @@
 | [docs/voix-S1E1.md](docs/voix-S1E1.md) | Voix ElevenLabs : réglages et répliques |
 | [docs/montage-S1E1.md](docs/montage-S1E1.md) | Montage CapCut, étape par étape |
 | [.claude/agents/12-producteur-video.md](.claude/agents/12-producteur-video.md) | 🤖 Agent qui fabrique tout l'épisode tout seul (Kling, voix, montage) |
+| [docs/saison-1-plan.md](docs/saison-1-plan.md) | ⭐ Les 10 épisodes de la saison 1 |
+| [docs/episode-S1E2.md](docs/episode-S1E2.md) | Épisode 2 « À la maison ! » (histoire, voix, prompts Kling) |
+| [docs/episode-S1E3.md](docs/episode-S1E3.md) | Épisode 3 « Le premier bain d'Amir » |
 | [docs/episode-banane.md](docs/episode-banane.md) | Épisode déjà écrit pour la saison 3 |
 | [docs/outils-budget-50.md](docs/outils-budget-50.md) | Les outils avec un budget de 50 € maximum |
 | [docs/produits-a-vendre.md](docs/produits-a-vendre.md) | Projet 4 (plus tard) : coloriages, plannings, livres |

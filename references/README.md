@@ -63,3 +63,4 @@
 | Chambre des enfants v2 (plus colorée) | DECOR_CHAMBRE_ENFANTS_v2_couleur.png | MAHbRMpXWDE | ❌ manque le lit d'Amir |
 | **Chambre des enfants Montessori v3 (avec le lit d'Amir)** | DECOR_CHAMBRE_ENFANTS_v3_lit-amir.png | **MAHbRBVixAw** | ✅ **CHOISI** |
 | **Chambre de maternité v1** | DECOR_MATERNITE_v1.png | **MAHbRViNPiI** | ✅ **CHOISI** |
+| **Salle de bain Montessori v1** | DECOR_SALLE_DE_BAIN_v1.png | **MAHcZ8CkMnI** | ⏳ à valider |

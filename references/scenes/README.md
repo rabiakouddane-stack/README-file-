@@ -33,3 +33,9 @@
 | 16 | S1E1/S1E1_scene16.png | MAHbRtFt6UY | https://www.canva.com/M/MAHbRtFt6UY | ✅ |
 | 17 | S1E1/S1E1_scene17.png | MAHbRqGM_ME | https://www.canva.com/M/MAHbRqGM_ME | ✅ |
 | 18 | S1E1/S1E1_scene18.png | MAHbRpp7SmU | https://www.canva.com/M/MAHbRpp7SmU | ✅ |
+
+## Épisode 2 « À la maison ! » (dossier Canva : https://www.canva.com/folder/FAHcZy4vX6c)
+| Planche | Fichier | ID média Canva | Statut |
+|---|---|---|---|
+| Scènes 1 à 6 | S1E2_planche_scenes_01-06_v1.png | MAHcZ2Lj_js | ⏳ à valider |
+| Scènes 7 à 12 | S1E2_planche_scenes_07-12_v1.png | MAHcZ7LHAwg | ⏳ à valider |

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>3afak — Application (prototype)</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@400;500;600;700&family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#1D4ED8;--blue2:#3B82F6;--blue-l:#DBEAFE;--blue-ll:#EFF6FF;
+  --g1:#4285F4;--g2:#EA4335;--g3:#FBBC04;--g4:#34A853;
+  --ink:#1A202C;--ink2:#4A5568;--ink3:#718096;
+  --bg:#F5F7FA;--surf:#fff;--brd:#E2E8F0;
+  --ok:#15803D;--ok-l:#DCFCE7;--warn:#854D0E;--warn-l:#FEF9C3;--bad:#991B1B;--bad-l:#FEE2E2;
+  --r:10px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5;min-height:100vh}
+html[dir=rtl] body{font-family:'Cairo','DM Sans',system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2.5px solid var(--blue2);outline-offset:2px}
+h1,h2,h3,.serif{font-family:'Playfair Display',serif;letter-spacing:-.01em}
+a{color:var(--blue)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* header */
+.top{background:var(--surf);border-bottom:1px solid var(--brd);position:sticky;top:0;z-index:20}
+.top-in{max-width:1120px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-family:'Playfair Display',serif;font-weight:800;font-size:24px;letter-spacing:-.03em}
+.logo i{font-style:normal}
+.role-tag{font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--blue-l);color:var(--blue)}
+.spacer{flex:1}
+.who{font-size:13px;color:var(--ink2)}
+.btn{display:inline-block;text-decoration:none;border:1px solid var(--brd);background:var(--surf);border-radius:8px;padding:7px 13px;font-weight:600;font-size:13px}
+.btn:hover{background:var(--bg)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.pri:hover{background:#1E40AF}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.bad{background:var(--surf);border-color:#FCA5A5;color:var(--bad)}
+.btn.sm{padding:4px 10px;font-size:12px}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+.subnav{max-width:1120px;margin:0 auto;padding:0 16px;display:flex;gap:2px;overflow-x:auto}
+.subnav button{border:0;background:none;padding:10px 14px;font-weight:600;color:var(--ink2);border-bottom:3px solid transparent;white-space:nowrap}
+.subnav button.on{color:var(--blue);border-color:var(--blue)}
+.subnav .cnt{background:var(--g2);color:#fff;border-radius:99px;font-size:11px;padding:1px 7px;margin-left:5px}
+.spaces{display:flex;gap:6px}
+.spaces button{border:1px solid var(--brd);background:var(--surf);border-radius:8px;padding:6px 12px;font-weight:600;font-size:13px}
+.spaces button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.langs{display:flex;gap:2px;border:1px solid var(--brd);border-radius:8px;padding:2px}
+.langs button{border:0;background:none;padding:5px 9px;border-radius:6px;font-weight:700;font-size:12.5px;color:var(--ink2)}
+.langs button.on{background:var(--ink);color:#fff}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#DCEBFC 0%,#EFF6FF 55%,var(--bg) 100%);border-radius:18px;padding:40px 20px 28px;text-align:center;margin-bottom:22px}
+.hero.compact{padding:26px 16px 22px;margin-bottom:18px}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:#fff;border-radius:99px;padding:7px 16px;font-size:11.5px;font-weight:700;letter-spacing:.03em;color:var(--ink2);box-shadow:0 1px 3px rgba(0,0,0,.08);margin-bottom:18px}
+.hero-badge i{width:7px;height:7px;border-radius:50%;background:#EA580C;display:inline-block;font-style:normal}
+.hero h1{font-size:40px;line-height:1.15;margin-bottom:2px}
+.hero.compact h1{font-size:28px}
+.hero h1 em{color:var(--blue2);font-style:italic}
+.hero .hsub{color:var(--ink2);font-size:15px;margin:14px 0 22px}
+.hero.compact .hsub{font-size:13.5px;margin:10px 0 18px}
+.hstats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:720px;margin:0 auto 20px;background:#fff;border-radius:14px;padding:16px 10px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.hstats div{text-align:center}
+.hstats b{display:block;font-family:'Playfair Display',serif;font-size:22px}
+.hstats span{font-size:11.5px;color:var(--ink3)}
+.hsearch{max-width:720px;margin:0 auto 16px;background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden;text-align:left}
+.hsearch input{width:100%;border:0;padding:15px 16px;font-size:14.5px}
+.hsearch input:focus{outline:none}
+.hsearch .hcity{display:flex;align-items:center;gap:8px;padding:0 16px 12px;border-bottom:1px solid var(--brd)}
+.hsearch select{border:0;background:none;font-weight:600;font-size:14px;padding:4px 0}
+.hsearch button{width:100%;border:0;background:var(--blue2);color:#fff;font-weight:700;font-size:14.5px;padding:14px;cursor:pointer}
+.hsearch button:hover{background:var(--blue)}
+.hchips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:760px;margin:0 auto 14px}
+.hchips button{border:1px solid var(--brd);background:#fff;border-radius:99px;padding:8px 16px;font-size:13px;font-weight:600;color:var(--ink2)}
+.hchips button:hover{border-color:var(--blue2);color:var(--blue)}
+.hcities{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:760px;margin:0 auto}
+.hcities button{border:1px solid var(--brd);background:#fff;border-radius:99px;padding:6px 14px;font-size:12.5px;font-weight:600;color:var(--ink2)}
+.hcities button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.hero-auth{display:flex;justify-content:flex-end;gap:8px;max-width:900px;margin:0 auto 8px}
+.banner{background:var(--warn-l);color:var(--warn);text-align:center;padding:7px 12px;font-size:13px;font-weight:500}
+
+main{max-width:1120px;margin:0 auto;padding:20px 16px 60px}
+h2{font-size:26px;margin-bottom:4px}
+.lead{color:var(--ink2);margin-bottom:16px}
+.panel{background:var(--surf);border:1px solid var(--brd);border-radius:var(--r);padding:16px}
+.panel h3{font-size:17px;margin-bottom:10px}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+@media(max-width:820px){.g2,.g3,.g4{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.kpi .n{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;line-height:1.1}
+.kpi .l{font-size:12.5px;color:var(--ink3)}
+.kpi .d{font-size:12px;color:var(--ok);font-weight:600}
+
+/* login */
+.login{max-width:760px;margin:6vh auto;padding:0 16px;text-align:center}
+.login h1{font-size:44px;margin-bottom:6px}
+.login .sub{color:var(--ink2);margin-bottom:26px;font-size:16px}
+.roles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}
+@media(max-width:700px){.roles{grid-template-columns:1fr}}
+.role{background:var(--surf);border:1.5px solid var(--brd);border-radius:12px;padding:18px;cursor:pointer;text-align:left}
+.role:hover{border-color:var(--blue2)}
+.role .ic{font-size:26px}
+.role b{display:block;font-size:16px;margin:6px 0 4px}
+.role span{font-size:13px;color:var(--ink2)}
+.demo-note{margin-top:22px;font-size:12.5px;color:var(--ink3)}
+
+/* search */
+.searchbar{display:flex;gap:8px;margin-bottom:10px}
+.searchbar input{flex:1;padding:12px 14px;border:1.5px solid var(--brd);border-radius:10px;font-size:15px;background:var(--surf)}
+.searchbar input:focus{border-color:var(--blue2);outline:none}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{border:1px solid var(--brd);background:var(--surf);border-radius:99px;padding:6px 13px;font-weight:600;font-size:13px}
+.chip.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;font-size:13px}
+.filters select{padding:6px 8px;border:1px solid var(--brd);border-radius:8px;background:var(--surf)}
+.filters label{display:flex;gap:5px;align-items:center}
+.count{color:var(--ink3);font-size:13px;margin-bottom:8px}
+.row{display:flex;gap:14px;background:var(--surf);border:1px solid var(--brd);border-radius:var(--r);padding:14px;margin-bottom:8px;cursor:pointer;align-items:center}
+.row:hover{border-color:var(--blue2)}
+.av{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px;color:#fff;flex-shrink:0}
+.row .mid{flex:1;min-width:0}
+.row .nm{font-weight:700;font-size:15.5px}
+.row .meta{font-size:13px;color:var(--ink2)}
+.row .tags{margin-top:4px;display:flex;gap:5px;flex-wrap:wrap}
+.pill{display:inline-block;border-radius:99px;padding:2px 9px;font-size:11.5px;font-weight:600}
+.p-ok{background:var(--ok-l);color:var(--ok)}.p-blue{background:var(--blue-l);color:var(--blue)}
+.p-warn{background:var(--warn-l);color:var(--warn)}.p-bad{background:var(--bad-l);color:var(--bad)}.p-gray{background:#EDF2F7;color:var(--ink2)}
+.score{text-align:center;flex-shrink:0;width:64px}
+.score .v{font-family:'Playfair Display',serif;font-weight:800;font-size:26px;line-height:1}
+.score .t{font-size:11px;color:var(--ink3)}
+.heart{border:0;background:none;font-size:22px;line-height:1;padding:6px;border-radius:8px;color:#A0AEC0}
+.heart.on{color:var(--g2)}
+.heart:hover{background:var(--bg)}
+.qa{display:flex;gap:4px;flex-shrink:0}
+.qa a,.qa button{border:0;background:var(--bg);width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;text-decoration:none;color:var(--ink)}
+.qa a:hover,.qa button:hover{background:var(--blue-l)}
+.empty{text-align:center;padding:40px 16px;color:var(--ink3)}
+.empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
+
+/* modal */
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:50;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 12px}
+.modal{background:var(--surf);border-radius:14px;max-width:640px;width:100%;padding:22px;position:relative}
+.modal .x{position:absolute;right:12px;top:10px;border:0;background:none;font-size:22px;color:var(--ink3)}
+.bar{height:8px;background:#EDF2F7;border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue2);border-radius:6px}
+.brk{display:grid;grid-template-columns:150px 1fr 40px;gap:8px;align-items:center;font-size:13px;margin-bottom:6px}
+.bigscore{display:flex;gap:16px;align-items:center;margin:12px 0}
+.ring{width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:800;font-size:30px;flex-shrink:0}
+.rev{border-top:1px solid var(--brd);padding:10px 0;font-size:13.5px}
+.rev .h{display:flex;justify-content:space-between;font-weight:600}
+.rev .st{color:#F59E0B}
+.reply{background:var(--blue-ll);border-left:3px solid var(--blue2);padding:6px 10px;margin-top:6px;font-size:13px;border-radius:0 6px 6px 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+label.f{display:block;font-weight:600;font-size:13px;margin:10px 0 4px}
+input.f,select.f,textarea.f{width:100%;padding:9px 11px;border:1px solid var(--brd);border-radius:8px;background:#fff}
+textarea.f{min-height:80px;resize:vertical}
+
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:600;color:var(--ink3);padding:8px 10px;border-bottom:1px solid var(--brd);font-size:12.5px}
+td{padding:9px 10px;border-bottom:1px solid var(--brd);vertical-align:middle}
+.tw{overflow-x:auto}
+.chart{display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:8px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--ink3)}
+.chart b{display:block;width:100%;background:var(--blue2);border-radius:5px 5px 0 0;min-height:3px}
+.lock{position:relative}
+.lock .ov2{position:absolute;inset:0;background:rgba(255,255,255,.86);display:flex;align-items:center;justify-content:center;text-align:center;font-weight:600;border-radius:8px;padding:10px}
+details.g{border-top:1px solid var(--brd);padding:10px 0}
+details.g summary{font-weight:600;cursor:pointer}
+details.g ol{margin:8px 0 0 20px;color:var(--ink2)}
+.meta2{color:var(--ink3);font-size:12.5px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;font-size:13.5px;z-index:99;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal"></div>
+<div id="toast" role="status"></div>
+
+<script>
+/* ============ utilitaires ============ */
+/* ============ langue (léger) ============ */
+let L='fr';
+const TR={
+ fr:{"search":"Recherche","favs":"Mes favoris","guides":"Admin marocaine","dash":"Tableau de bord","fiche":"Ma fiche","reviews":"Avis","leads":"Demandes","billing":"Abonnement","overview":"Vue d’ensemble","pros":"Professionnels","docs":"Documents","reports":"Signalements","pays":"Paiements","users":"Utilisateurs","change":"Changer de profil","find":"Trouver un professionnel","ph":"Que cherchez-vous ?","login":"Se connecter","signup":"S’inscrire","slogan":"Trouve. Vérifie. Agis.","pickProfile":"Choisissez un profil pour explorer l’application.","role_client":"Client","role_pro":"Professionnel","role_admin":"Administrateur","role_client_d":"Rechercher un professionnel, filtrer, enregistrer des favoris, demander un devis, laisser un avis.","role_pro_d":"Tableau de bord : statistiques, Trust Score, avis, demandes de devis, abonnement.","role_admin_d":"Accès à tout : back-office, espace client et espace professionnel.","demoNote":"Version de démonstration : aucun vrai compte, toutes les données sont simulées dans votre navigateur.","heroBadge":"PLATEFORME MAROCAINE · 100% MAROCAIN · KÉNITRA","heroSub":"Professionnels vérifiés · Administration marocaine step-by-step · Lokaly AI en Darija","heroS1":"Utilisateurs","heroS2":"Prestataires","heroS3":"MAD CA An 3","heroS4":"Fiches admin","btnSearch":"Rechercher","soonCity":"Bientôt disponible dans cette ville — commencez par Kénitra.","heroTitle1":"La confiance,","heroTitle2":"ça se mérite.","who_visitor":"Visiteur","cat_all":"Tout","cat_sante":"Santé","cat_artisanat":"Artisanat & BTP","cat_beaute":"Beauté & bien-être","cat_resto":"Restauration","fQuartier":"Quartier","fAll":"Tous","fMinNote":"Note min","fNoteAll":"Toutes","fNoteUp":"et plus","fVerifiedOnly":"Vérifiés uniquement","fOpenNow":"Ouverts maintenant","fSort":"Trier par","sort_trust":"Trust Score","sort_rating":"Note","sort_price":"Prix croissant","sort_views":"Popularité","chooseServiceT":"Choisissez un service ci-dessus","chooseServiceB":"ou tapez une recherche pour voir les professionnels disponibles.","countRes_one":"professionnel trouvé","countRes_many":"professionnels trouvés","emptyResT":"Aucun résultat","emptyResB":"Essayez un autre mot ou retirez un filtre.","closed":"Fermé","trustScoreLbl":"Trust Score","favsTitle":"Mes favoris","favsLead":"Vos professionnels enregistrés, gardés sur cet appareil.","favsEmptyT":"Aucun favori pour l’instant","favsEmptyB":"Appuyez sur le ♡ d’un professionnel pour le retrouver ici.","favsCTA":"Lancer une recherche","guidesTitle":"Admin marocaine","guidesLead":"Les démarches expliquées étape par étape, avec coût et délai.","guideCost":"Coût","guideDelay":"Délai","guideUpdated":"Mis à jour le %s","openFiche":"Ouvrir la fiche","trustOn100":"Trust Score sur 100","verifiedOn":"Vérifié le %s. Le score baisse si un avis négatif vérifié arrive.","hours":"Horaires","tarifs":"Tarifs","langsL":"Langues","phoneL":"Téléphone","btnWa":"WhatsApp","btnCall":"Appeler","addFav":"Ajouter aux favoris","removeFav":"Retirer des favoris","btnQuote":"Demander un devis","reviewsSms":"Avis vérifiés par SMS (%s)","btnLeaveReview":"Laisser un avis","btnReportFiche":"Signaler cette fiche","proReply":"Réponse du professionnel :","close_":"Fermer","w_docs":"Certificats officiels","w_field":"Visite terrain","w_reviews":"Avis vérifiés (OTP)","w_react":"Réactivité","w_senior":"Ancienneté","quoteTitle":"Demander un devis à %s","quoteNeed":"Votre besoin","quoteNeedPh":"Décrivez le service souhaité","quoteZone":"Quartier","quoteUrg":"Urgence","urgent":"Urgent","thisWeek":"Cette semaine","notUrgent":"Pas pressé","btnSend":"Envoyer la demande","btnCancel":"Annuler","reviewTitle":"Laisser un avis sur %s","reviewNote":"Seul un client réel peut publier : un code est envoyé par SMS. (Démo : le code est 1234.)","reviewRating":"Note","reviewText":"Votre avis","reviewOtp":"Code SMS","reviewOtpPh":"4 chiffres","btnPublish":"Publier l’avis","reportTitle":"Signaler %s","reportReason":"Motif","r1":"Informations incorrectes","r2":"Faux avis","r3":"Hygiène ou sécurité","r4":"Fraude","reportDetail":"Détail (facultatif)","btnSendReport":"Envoyer le signalement","payTitle":"Enregistrer un paiement","payPro":"Professionnel","payPlan":"Formule","payMethod":"Mode de paiement","m_cash":"Espèces","m_transfer":"Virement","m_wa":"Lien WhatsApp","m_card":"Carte","btnRegisterPay":"Enregistrer et activer","hello":"Bonjour, %s","dashLead":"Voici votre mois avec 3afak.","kpiViews":"Vues de la fiche","kpiWa":"Clics WhatsApp","kpiReviews":"Avis vérifiés","vsLastMonth":"vs mois dernier","noteOn5":"Note %s / 5","chart7":"Vues sur 7 jours","trustOutOf":"Trust Score : %s/100","actionReco":"Action recommandée : %s","tip_docs":"Ajoutez vos documents manquants pour gagner en confiance.","tip_field":"Demandez une visite 3afak : c’est la composante qui pèse le plus après les documents.","tip_reviews":"Affichez le QR code avis à la caisse pour recevoir plus d’avis vérifiés.","tip_react":"Répondez plus vite aux demandes pour améliorer la réactivité.","tip_senior":"Le score monte avec l’ancienneté sur la plateforme.","subscription":"Abonnement","perMonth":"/ mois","manageSub":"Gérer l’abonnement","quotesReq":"Demandes de devis","pendingReply":"en attente de réponse","seeQuotes":"Voir les demandes","documents":"Documents","docsValidated":"validés","docsPending":"%s en cours de vérification","myFiche":"Ma fiche","ficheTitle":"Ma fiche","ficheLead":"Ce que les clients voient sur votre page.","infoTitle":"Informations","fName":"Nom de l’établissement","fDesc":"Description","fHours":"Horaires","fTarifs":"Tarifs indicatifs","fPhone":"Téléphone","fOpen":"Ouvert actuellement","saveChanges":"Enregistrer les modifications","viewPublic":"Voir ma fiche publique","docsAndBadges":"Documents et badges","docCol":"Document","statusCol":"Statut","doc_approved":"Validé","doc_pending":"En cours de vérification","doc_rejected":"Rejeté","addDoc":"Ajouter un document","yourBadges":"Vos badges","badgeNote":"Le badge « Vérifié 3afak » demande un abonnement actif et tous les documents validés.","reviewsTitleP":"Avis","reviewsLeadP":"Répondez publiquement : votre réponse s’affiche sous l’avis.","smsVerified":"SMS vérifié","yourReply":"Votre réponse :","replyPh":"Votre réponse","btnReply":"Répondre","leadsTitle":"Demandes de devis","leadsLead":"Chaque demande indique le client, la zone, l’urgence et le besoin.","leadNew":"Nouvelle","leadAccepted":"Acceptée","leadDeclined":"Déclinée","btnAcceptLead":"Accepter et contacter","btnDeclineLead":"Décliner","leadsEmptyT":"Aucune demande pour l’instant","leadsEmptyB":"Les clients qui demandent un devis apparaîtront ici.","billingTitle":"Abonnement","billingLead":"Formule actuelle : %s. Paiement en espèces, virement ou lien WhatsApp.","plan_free_d":"Fiche de base, contact WhatsApp et appel.","plan_verified_d":"Badge vérifié, photos, statistiques simples.","plan_pro_d":"Visibilité locale, statistiques détaillées, demandes de devis.","plan_multi_d":"Plusieurs établissements, équipe, rapport mensuel.","plan_free_n":"Gratuit","plan_verified_n":"Vérifié","plan_pro_n":"Pro","plan_multi_n":"Multi-sites","currentPlan":"Formule actuelle","btnChoose":"Choisir","payHistory":"Historique des paiements","noPayments":"Aucun paiement pour le moment.","th_date":"Date","th_plan":"Formule","th_amount":"Montant","th_method":"Mode","th_status":"Statut","th_invoice":"Facture","paid":"Payé","pendingConfirm":"En attente de confirmation","overviewTitle":"Vue d’ensemble","overviewLead":"Kénitra · pilote Mimosas.","activePros":"Professionnels actifs","pendingVal":"%s en attente de validation","paidPros":"Professionnels payants","pctSignups":"%s % des inscrits","cashed":"Encaissé ce mois","ficheViews":"Vues de fiches","toHandle":"À traiter","toHandleText":"%s documents à valider · %s signalements · %s paiements à confirmer","catBreakdown":"Répartition par catégorie","recentActivity":"Activité récente","prosTitle":"Professionnels","prosLead":"Validez, suspendez ou ouvrez l’espace d’un professionnel.","f_active":"Actifs","f_pending":"En attente","f_suspended":"Suspendus","th_name":"Nom","th_cat":"Catégorie","th_quartier":"Quartier","th_planCol":"Formule","th_trust":"Trust","th_actions":"Actions","st_active":"Actif","st_pending":"En attente","st_suspended":"Suspendu","btnFiche":"Fiche","btnViewPro":"Espace pro","btnSuspend":"Suspendre","btnValidate":"Valider","btnReactivate":"Réactiver","docsTitleBo":"Documents à valider","docsLeadBo":"Un motif est obligatoire en cas de rejet ; le professionnel est prévenu par WhatsApp.","th_pro":"Professionnel","th_doc":"Document","btnReject":"Rejeter","emptyDocsT":"Rien à valider","emptyDocsB":"Tous les documents ont été traités.","reportsTitle":"Signalements","reportsLead":"Traitement sous 48 h.","th_reason":"Motif","th_by":"Par","open_":"Ouvert","dismiss":"Classer sans suite","suspendFiche":"Suspendre la fiche","doneNoAction":"Traité","emptyReportsT":"Aucun signalement","paysTitle":"Paiements","paysLead":"Enregistrez un paiement reçu en espèces ou en virement : la formule s’active et la facture est générée.","btnRegisterPay2":"Enregistrer un paiement","btnConfirm":"Confirmer","usersTitle":"Utilisateurs","usersLead":"Comptes clients.","th_phone":"Téléphone","th_since":"Inscrit le","toast_addedFav":"Ajouté aux favoris","toast_removedFav":"Retiré des favoris","toast_describeNeed":"Décrivez votre besoin","toast_quoteSent":"Demande envoyée à %s","toast_wrongOtp":"Code SMS incorrect (démo : 1234)","toast_reviewPublished":"Avis publié","toast_reportSent":"Signalement envoyé à la modération","toast_paySaved":"Paiement enregistré, formule activée","toast_payConfirmed":"Paiement confirmé","toast_planPending":"Une demande est déjà en attente","toast_planRequested":"Demande envoyée : un commercial confirmera votre paiement","toast_ficheSaved":"Modifications enregistrées","toast_docUploaded":"Document envoyé, en cours de vérification","toast_replyPublished":"Réponse publiée","toast_leadAccepted":"Demande acceptée","toast_proVisible":"%s est visible","toast_proSuspended":"%s est suspendu","toast_docApproved":"Document validé, Trust Score mis à jour","toast_docRejected":"Document rejeté, le professionnel est prévenu","toast_ficheSuspended":"Fiche suspendue","promptReject":"Motif du rejet (obligatoire) :","waMsg":"Salam, je vous contacte via 3afak.","vousVerifie":"Vous (vérifié)","sansCommentaire":"Sans commentaire.","client_":"Client","docAssur":"Attestation d’assurance","docDiplome":"Diplome professionnel","docAutoCom":"Autorisation communale","docCompl":"Document complémentaire %s"},
+ ar:{"search":"البحث","favs":"المفضلة","guides":"الإدارة المغربية","dash":"لوحة التحكم","fiche":"بطاقتي","reviews":"التقييمات","leads":"الطلبات","billing":"الاشتراك","overview":"نظرة عامة","pros":"المحترفون","docs":"الوثائق","reports":"البلاغات","pays":"المدفوعات","users":"المستخدمون","change":"تغيير الملف","find":"ابحث عن محترف","ph":"ماذا تبحث عنه؟","login":"تسجيل الدخول","signup":"إنشاء حساب","slogan":"ابحث. تحقّق. تصرّف.","pickProfile":"اختر ملفًا لاستكشاف التطبيق.","role_client":"زبون","role_pro":"محترف","role_admin":"مسؤول","role_client_d":"ابحث عن محترف، صفّي، احفظ المفضلة، اطلب عرض سعر، اترك تقييمًا.","role_pro_d":"لوحة تحكم: إحصائيات، مؤشر الثقة، تقييمات، طلبات، اشتراك.","role_admin_d":"الوصول إلى كل شيء: الإدارة، فضاء الزبون وفضاء المحترف.","demoNote":"نسخة تجريبية: لا حساب حقيقي، كل البيانات وهمية ومحفوظة في متصفحك.","heroBadge":"منصة مغربية · 100% مغربية · القنيطرة","heroSub":"محترفون موثقون · إدارة مغربية خطوة بخطوة · Lokaly AI بالدارجة","heroS1":"مستخدمون","heroS2":"محترفون","heroS3":"درهم رقم أعمال","heroS4":"بطاقات إدارية","btnSearch":"ابحث","soonCity":"قريبًا في هذه المدينة — ابدأ بالقنيطرة.","heroTitle1":"الثقة،","heroTitle2":"تستحق الجهد.","who_visitor":"زائر","cat_all":"الكل","cat_sante":"الصحة","cat_artisanat":"الحرف والبناء","cat_beaute":"التجميل والعناية","cat_resto":"المطاعم","fQuartier":"الحي","fAll":"الكل","fMinNote":"أدنى تقييم","fNoteAll":"الكل","fNoteUp":"فأكثر","fVerifiedOnly":"الموثقون فقط","fOpenNow":"مفتوح الآن","fSort":"الترتيب حسب","sort_trust":"مؤشر الثقة","sort_rating":"التقييم","sort_price":"السعر تصاعديًا","sort_views":"الأكثر رواجًا","chooseServiceT":"اختر خدمة أعلاه","chooseServiceB":"أو اكتب بحثًا لرؤية المحترفين المتوافرين.","countRes_one":"محترف موجود","countRes_many":"محترفون موجودون","emptyResT":"لا توجد نتائج","emptyResB":"جرّب كلمة أخرى أو احذف أحد الفلاتر.","closed":"مغلق","trustScoreLbl":"مؤشر الثقة","favsTitle":"مفضلتي","favsLead":"المحترفون الذين سجّلتهم، محفوظون على هذا الجهاز.","favsEmptyT":"لا توجد مفضلة بعد","favsEmptyB":"اضغط على ♡ عند أي محترف لإضافته هنا.","favsCTA":"ابدأ بحثًا","guidesTitle":"الإدارة المغربية","guidesLead":"الإجراءات موضّحة خطوة بخطوة، مع التكلفة والمدة.","guideCost":"التكلفة","guideDelay":"المدة","guideUpdated":"آخر تحديث بتاريخ %s","openFiche":"فتح البطاقة","trustOn100":"مؤشر الثقة من 100","verifiedOn":"تم التحقق بتاريخ %s. ينخفض المؤشر عند ورود تقييم سلبي موثق.","hours":"ساعات العمل","tarifs":"الأسعار","langsL":"اللغات","phoneL":"الهاتف","btnWa":"واتساب","btnCall":"اتصال","addFav":"إضافة إلى المفضلة","removeFav":"إزالة من المفضلة","btnQuote":"طلب عرض سعر","reviewsSms":"تقييمات موثقة عبر الرسائل (%s)","btnLeaveReview":"ترك تقييم","btnReportFiche":"الإبلاغ عن هذه البطاقة","proReply":"رد المحترف:","close_":"إغلاق","w_docs":"الشهادات الرسمية","w_field":"زيارة ميدانية","w_reviews":"تقييمات موثقة (OTP)","w_react":"سرعة الاستجابة","w_senior":"الأقدمية","quoteTitle":"طلب عرض سعر من %s","quoteNeed":"احتياجك","quoteNeedPh":"صف الخدمة المطلوبة","quoteZone":"الحي","quoteUrg":"الاستعجال","urgent":"مستعجل","thisWeek":"هذا الأسبوع","notUrgent":"غير مستعجل","btnSend":"إرسال الطلب","btnCancel":"إلغاء","reviewTitle":"ترك تقييم حول %s","reviewNote":"فقط زبون حقيقي يمكنه النشر: يُرسل رمز عبر رسالة نصية. (تجريبي: الرمز هو 1234.)","reviewRating":"التقييم","reviewText":"رأيك","reviewOtp":"رمز الرسالة","reviewOtpPh":"4 أرقام","btnPublish":"نشر التقييم","reportTitle":"الإبلاغ عن %s","reportReason":"السبب","r1":"معلومات غير صحيحة","r2":"تقييم مزيف","r3":"النظافة أو السلامة","r4":"احتيال","reportDetail":"تفاصيل (اختياري)","btnSendReport":"إرسال البلاغ","payTitle":"تسجيل دفعة","payPro":"المحترف","payPlan":"الباقة","payMethod":"طريقة الدفع","m_cash":"نقدًا","m_transfer":"تحويل بنكي","m_wa":"رابط واتساب","m_card":"بطاقة","btnRegisterPay":"تسجيل وتفعيل","hello":"مرحبًا، %s","dashLead":"إليك شهرك مع 3afak.","kpiViews":"مشاهدات البطاقة","kpiWa":"نقرات واتساب","kpiReviews":"تقييمات موثقة","vsLastMonth":"مقارنة بالشهر الماضي","noteOn5":"تقييم %s / 5","chart7":"المشاهدات خلال 7 أيام","trustOutOf":"مؤشر الثقة: %s/100","actionReco":"إجراء موصى به: %s","tip_docs":"أضف الوثائق الناقصة لتعزيز الثقة.","tip_field":"اطلب زيارة 3afak: إنها العنصر الأكثر تأثيرًا بعد الوثائق.","tip_reviews":"اعرض رمز QR للتقييمات عند الصندوق لجمع المزيد من التقييمات الموثقة.","tip_react":"أجب بسرعة أكبر على الطلبات لتحسين سرعة الاستجابة.","tip_senior":"يرتفع المؤشر مع الأقدمية على المنصة.","subscription":"الاشتراك","perMonth":"/ شهريًا","manageSub":"إدارة الاشتراك","quotesReq":"طلبات عروض الأسعار","pendingReply":"بانتظار الرد","seeQuotes":"عرض الطلبات","documents":"الوثائق","docsValidated":"موثقة","docsPending":"%s قيد التحقق","myFiche":"بطاقتي","ficheTitle":"بطاقتي","ficheLead":"ما يراه الزبائن في صفحتك.","infoTitle":"المعلومات","fName":"اسم المحل","fDesc":"الوصف","fHours":"ساعات العمل","fTarifs":"الأسعار التقريبية","fPhone":"الهاتف","fOpen":"مفتوح حاليًا","saveChanges":"حفظ التعديلات","viewPublic":"عرض بطاقتي العلنية","docsAndBadges":"الوثائق والشارات","docCol":"الوثيقة","statusCol":"الحالة","doc_approved":"مقبولة","doc_pending":"قيد التحقق","doc_rejected":"مرفوضة","addDoc":"إضافة وثيقة","yourBadges":"شاراتك","badgeNote":"شارة «موثق 3afak» تتطلب اشتراكًا فعّالًا وجميع الوثائق مقبولة.","reviewsTitleP":"التقييمات","reviewsLeadP":"أجب علنًا: ردّك يظهر تحت التقييم.","smsVerified":"موثّق برسالة نصية","yourReply":"ردّك:","replyPh":"ردّك","btnReply":"الرد","leadsTitle":"طلبات عروض الأسعار","leadsLead":"كل طلب يوضّح الزبون، المنطقة، درجة الاستعجال والحاجة.","leadNew":"جديد","leadAccepted":"مقبول","leadDeclined":"مرفوض","btnAcceptLead":"قبول وتواصل","btnDeclineLead":"رفض","leadsEmptyT":"لا توجد طلبات حاليًا","leadsEmptyB":"الزبائن الذين يطلبون عرض سعر سيظهرون هنا.","billingTitle":"الاشتراك","billingLead":"الباقة الحالية: %s. الدفع نقدًا أو تحويلًا أو عبر رابط واتساب.","plan_free_d":"بطاقة أساسية، تواصل عبر واتساب والهاتف.","plan_verified_d":"شارة موثقة، صور، إحصائيات بسيطة.","plan_pro_d":"ظهور محلي، إحصائيات مفصلة، طلبات عروض أسعار.","plan_multi_d":"عدة محلات، فريق، تقرير شهري.","plan_free_n":"مجاني","plan_verified_n":"موثّق","plan_pro_n":"برو","plan_multi_n":"متعدد المواقع","currentPlan":"الباقة الحالية","btnChoose":"اختيار","payHistory":"سجل المدفوعات","noPayments":"لا توجد أي دفعة حتى الآن.","th_date":"التاريخ","th_plan":"الباقة","th_amount":"المبلغ","th_method":"الطريقة","th_status":"الحالة","th_invoice":"الفاتورة","paid":"مدفوع","pendingConfirm":"بانتظار التأكيد","overviewTitle":"نظرة عامة","overviewLead":"القنيطرة · تجربة ميموزا.","activePros":"محترفون نشطون","pendingVal":"%s بانتظار المصادقة","paidPros":"محترفون مشتركون","pctSignups":"%s% من المسجلين","cashed":"المداخيل هذا الشهر","ficheViews":"مشاهدات البطاقات","toHandle":"ملفات معلّقة","toHandleText":"%s وثائق للمصادقة · %s بلاغات · %s مدفوعات للتأكيد","catBreakdown":"التوزيع حسب الفئة","recentActivity":"النشاط الأخير","prosTitle":"المحترفون","prosLead":"صادق، عطّل أو افتح فضاء أحد المحترفين.","f_active":"نشطون","f_pending":"بانتظار المصادقة","f_suspended":"معطّلون","th_name":"الاسم","th_cat":"الفئة","th_quartier":"الحي","th_planCol":"الباقة","th_trust":"الثقة","th_actions":"الإجراءات","st_active":"نشط","st_pending":"بانتظار المصادقة","st_suspended":"معطّل","btnFiche":"البطاقة","btnViewPro":"فضاء المحترف","btnSuspend":"تعطيل","btnValidate":"مصادقة","btnReactivate":"إعادة تفعيل","docsTitleBo":"وثائق للمصادقة","docsLeadBo":"السبب إلزامي في حالة الرفض؛ يُعلم المحترف عبر واتساب.","th_pro":"المحترف","th_doc":"الوثيقة","btnReject":"رفض","emptyDocsT":"لا شيء للمصادقة","emptyDocsB":"تمت معالجة جميع الوثائق.","reportsTitle":"البلاغات","reportsLead":"المعالجة خلال 48 ساعة.","th_reason":"السبب","th_by":"من طرف","open_":"مفتوح","dismiss":"إغلاق دون إجراء","suspendFiche":"تعطيل البطاقة","doneNoAction":"تمت المعالجة","emptyReportsT":"لا توجد بلاغات","paysTitle":"المدفوعات","paysLead":"سجّل دفعة نقدية أو تحويلًا: تُفعّل الباقة وتُصدر الفاتورة.","btnRegisterPay2":"تسجيل دفعة","btnConfirm":"تأكيد","usersTitle":"المستخدمون","usersLead":"حسابات الزبائن.","th_phone":"الهاتف","th_since":"تاريخ التسجيل","toast_addedFav":"أُضيف إلى المفضلة","toast_removedFav":"أُزيل من المفضلة","toast_describeNeed":"صف احتياجك","toast_quoteSent":"تم إرسال الطلب إلى %s","toast_wrongOtp":"رمز غير صحيح (تجريبي: 1234)","toast_reviewPublished":"تم نشر التقييم","toast_reportSent":"تم إرسال البلاغ إلى الإدارة","toast_paySaved":"تم تسجيل الدفعة، الباقة مفعّلة","toast_payConfirmed":"تم تأكيد الدفعة","toast_planPending":"يوجد طلب معلّق بالفعل","toast_planRequested":"تم إرسال الطلب: سيؤكد أحد المندوبين دفعتك","toast_ficheSaved":"تم حفظ التعديلات","toast_docUploaded":"تم إرسال الوثيقة، قيد التحقق","toast_replyPublished":"تم نشر الرد","toast_leadAccepted":"تم قبول الطلب","toast_proVisible":"%s أصبح ظاهرًا","toast_proSuspended":"%s تم تعطيله","toast_docApproved":"تم قبول الوثيقة، تحديث مؤشر الثقة","toast_docRejected":"تم رفض الوثيقة، تم إعلام المحترف","toast_ficheSuspended":"تم تعطيل البطاقة","promptReject":"سبب الرفض (إلزامي):","waMsg":"السلام، أتواصل معك عبر 3afak.","vousVerifie":"أنت (موثّق)","sansCommentaire":"بدون تعليق.","client_":"زبون","docAssur":"شهادة تأمين","docDiplome":"شهادة مهنية","docAutoCom":"رخصة جماعية","docCompl":"وثيقة إضافية %s"},
+ ary:{"search":"قلب","favs":"المفضلة ديالي","guides":"الإدارة المغربية","dash":"لوحة التتبع","fiche":"الفيش ديالي","reviews":"الآراء","leads":"الطلبات","billing":"الاشتراك","overview":"نظرة عامة","pros":"المحترفين","docs":"الوثائق","reports":"البلاغات","pays":"الخلاصات","users":"المستخدمين","change":"بدّل البروفيل","find":"قلب على محترف","ph":"أش كتقلب عليه؟","login":"دخول","signup":"تسجيل","slogan":"قلب. تأكد. دير.","pickProfile":"ختار البروفيل باش تكتشف التطبيق.","role_client":"زبون","role_pro":"محترف","role_admin":"أدمين","role_client_d":"قلب على محترف، صفّي، زيد فالمفضلة، طلب ديفي، خلي رأيك.","role_pro_d":"لوحة التتبع: إحصائيات، Trust Score، آراء، طلبات، اشتراك.","role_admin_d":"عندو الوصول لكلشي: الإدارة، فضاء الزبون وفضاء المحترف.","demoNote":"نسخة ديال التجربة: ماكاينش حساب حقيقي، المعطيات ديال التجربة ومحفوظة فالمتصفح ديالك.","heroBadge":"منصة مغربية · 100% مغربية · القنيطرة","heroSub":"محترفين موثّق منهم · إدارة مغربية خطوة بخطوة · Lokaly AI بالدارجة","heroS1":"مستخدمين","heroS2":"محترفين","heroS3":"درهم رقم المعاملات","heroS4":"فيشات إدارية","btnSearch":"قلب","soonCity":"قريب غادي تكون هاد المدينة — بدا بالقنيطرة.","heroTitle1":"الثقة،","heroTitle2":"كتستاهل.","who_visitor":"زائر","cat_all":"الكل","cat_sante":"الصحة","cat_artisanat":"الحرفة والبناء","cat_beaute":"الجمال والعناية","cat_resto":"المطاعم","fQuartier":"الحومة","fAll":"الكل","fMinNote":"التنقيط الأدنى","fNoteAll":"الكل","fNoteUp":"وفوق","fVerifiedOnly":"غير الموثّقين","fOpenNow":"حالّين دابا","fSort":"رتّب حسب","sort_trust":"Trust Score","sort_rating":"التنقيط","sort_price":"الثمن من القل للكتر","sort_views":"الأكثر مشاهدة","chooseServiceT":"ختار خدمة فوق","chooseServiceB":"ولا كتب قلبة باش تشوف المحترفين الموجودين.","countRes_one":"محترف لقيناه","countRes_many":"محترفين لقيناهم","emptyResT":"ماكاين والو","emptyResB":"جرّب كلمة أخرى ولا حيّد شي فلتر.","closed":"مسدود","trustScoreLbl":"Trust Score","favsTitle":"المفضلة ديالي","favsLead":"المحترفين لي حفظتي، محفوظين فهاد الجهاز.","favsEmptyT":"مازال ماكاين حتى مفضلة","favsEmptyB":"ضغط على ♡ ديال شي محترف باش تزيدو هنا.","favsCTA":"بدا قلبة","guidesTitle":"الإدارة المغربية","guidesLead":"المساطر مفسّرة خطوة بخطوة، بالثمن والمدة.","guideCost":"الثمن","guideDelay":"المدة","guideUpdated":"تحدّثت نهار %s","openFiche":"حل الفيش","trustOn100":"Trust Score على 100","verifiedOn":"تتحقّق نهار %s. المؤشر كينقص إلا جا رأي سلبي متحقّق منو.","hours":"الأوقات","tarifs":"الأثمنة","langsL":"اللغات","phoneL":"التيليفون","btnWa":"واتساب","btnCall":"عيّط","addFav":"زيد فالمفضلة","removeFav":"حيّد من المفضلة","btnQuote":"طلب ديفي","reviewsSms":"آراء متحقّق منها بالرسالة (%s)","btnLeaveReview":"خلي رأيك","btnReportFiche":"بلّغ على هاد الفيش","proReply":"جواب المحترف:","close_":"سد","w_docs":"الوثائق الرسمية","w_field":"زيارة فالميدان","w_reviews":"آراء متحقّق منها (OTP)","w_react":"سرعة الجواب","w_senior":"القدم","quoteTitle":"طلب ديفي عند %s","quoteNeed":"أش بغيتي","quoteNeedPh":"وصف الخدمة لي بغيتي","quoteZone":"الحومة","quoteUrg":"الاستعجال","urgent":"مستعجل","thisWeek":"هاد السيمانة","notUrgent":"ماشي مستعجل","btnSend":"صيفط الطلب","btnCancel":"ألغي","reviewTitle":"خلي رأيك على %s","reviewNote":"غير الزبون الحقيقي يقدر ينشر: كنصيفطو ليك كود بالرسالة. (تجربة: الكود هو 1234.)","reviewRating":"التنقيط","reviewText":"الرأي ديالك","reviewOtp":"كود الرسالة","reviewOtpPh":"4 أرقام","btnPublish":"نشر الرأي","reportTitle":"بلّغ على %s","reportReason":"السبب","r1":"معلومات ماشي صحيحة","r2":"رأي مزوّر","r3":"النظافة ولا السلامة","r4":"نصب","reportDetail":"تفاصيل (ماشي واجب)","btnSendReport":"صيفط البلاغ","payTitle":"سجّل خلاص","payPro":"المحترف","payPlan":"الباقة","payMethod":"طريقة الخلاص","m_cash":"كاش","m_transfer":"فيرمو","m_wa":"رابط واتساب","m_card":"كارط","btnRegisterPay":"سجّل وفعّل","hello":"أهلا، %s","dashLead":"هاد الشهر ديالك مع 3afak.","kpiViews":"مشاهدات الفيش","kpiWa":"كليكات واتساب","kpiReviews":"آراء متحقّق منها","vsLastMonth":"مقارنة بالشهر لي فات","noteOn5":"تنقيط %s / 5","chart7":"المشاهدات فـ 7 أيام","trustOutOf":"Trust Score : %s/100","actionReco":"الإجراء المقترح: %s","tip_docs":"زيد الوثائق لي ناقصة باش تزيد الثقة.","tip_field":"طلب زيارة 3afak: هي لي عندها أكبر تأثير من بعد الوثائق.","tip_reviews":"حط QR code ديال الآراء حدا الكايسة باش تجمع كتر ديال الآراء المتحقّق منها.","tip_react":"جاوب بزربة أكثر على الطلبات باش تحسّن سرعة الجواب.","tip_senior":"المؤشر كيطلع مع القدم فالمنصة.","subscription":"الاشتراك","perMonth":"/ الشهر","manageSub":"دبّر الاشتراك","quotesReq":"طلبات الديفي","pendingReply":"كتستنى الجواب","seeQuotes":"شوف الطلبات","documents":"الوثائق","docsValidated":"مصادق عليهم","docsPending":"%s كيتصادق عليهم","myFiche":"الفيش ديالي","ficheTitle":"الفيش ديالي","ficheLead":"أش كيشوفو الزبناء فالصفحة ديالك.","infoTitle":"المعلومات","fName":"سمية المحل","fDesc":"الوصف","fHours":"الأوقات","fTarifs":"الأثمنة التقريبية","fPhone":"التيليفون","fOpen":"حال دابا","saveChanges":"حفظ التعديلات","viewPublic":"شوف الفيش ديالي لي بادية للناس","docsAndBadges":"الوثائق والشارات","docCol":"الوثيقة","statusCol":"الحالة","doc_approved":"مقبولة","doc_pending":"كتتصادق عليها","doc_rejected":"مرفوضة","addDoc":"زيد وثيقة","yourBadges":"الشارات ديالك","badgeNote":"شارة «Verifié 3afak» خاصها اشتراك فعّال وكلشي الوثائق مقبولة.","reviewsTitleP":"الآراء","reviewsLeadP":"جاوب بصفة علنية: الجواب ديالك كيبان تحت الرأي.","smsVerified":"متحقّق منو بالرسالة","yourReply":"الجواب ديالك:","replyPh":"الجواب ديالك","btnReply":"جاوب","leadsTitle":"طلبات الديفي","leadsLead":"كل طلب فيه الزبون، الحومة، درجة الاستعجال والحاجة.","leadNew":"جديد","leadAccepted":"مقبول","leadDeclined":"مرفوض","btnAcceptLead":"قبل وتواصل","btnDeclineLead":"رفض","leadsEmptyT":"ماكاين حتى طلب دابا","leadsEmptyB":"الزبناء لي كيطلبو ديفي غادي يبانو هنا.","billingTitle":"الاشتراك","billingLead":"الباقة الحالية: %s. الخلاص كاش ولا فيرمو ولا رابط واتساب.","plan_free_d":"فيش أساسية، تواصل بواتساب والتيليفون.","plan_verified_d":"شارة متحقّق منها، تصاور، إحصائيات بسيطة.","plan_pro_d":"ظهور محلي، إحصائيات مفصّلة، طلبات ديفي.","plan_multi_d":"بزاف ديال المحلات، الفريق، تقرير شهري.","plan_free_n":"مجاني","plan_verified_n":"موثّق","plan_pro_n":"برو","plan_multi_n":"عدة مواقع","currentPlan":"الباقة الحالية","btnChoose":"ختار","payHistory":"تاريخ الخلاصات","noPayments":"ماكاين حتى خلاص لحد الآن.","th_date":"التاريخ","th_plan":"الباقة","th_amount":"المبلغ","th_method":"الطريقة","th_status":"الحالة","th_invoice":"الفاكتور","paid":"تخلص","pendingConfirm":"كيستنى التأكيد","overviewTitle":"نظرة عامة","overviewLead":"القنيطرة · تجربة ميموزا.","activePros":"محترفين فعّالين","pendingVal":"%s كيستناو المصادقة","paidPros":"محترفين مشتركين","pctSignups":"%s% من المسجلين","cashed":"اللي دخل هاد الشهر","ficheViews":"مشاهدات الفيشات","toHandle":"خاص تتبعو","toHandleText":"%s وثائق باش تصادق عليهم · %s بلاغات · %s خلاصات باش تأكدهم","catBreakdown":"التوزيع حسب الفئة","recentActivity":"آخر الحركات","prosTitle":"المحترفين","prosLead":"صادق، عطّل ولا حل فضاء ديال محترف.","f_active":"فعّالين","f_pending":"كيستناو المصادقة","f_suspended":"معطّلين","th_name":"السمية","th_cat":"الفئة","th_quartier":"الحومة","th_planCol":"الباقة","th_trust":"الثقة","th_actions":"الإجراءات","st_active":"فعّال","st_pending":"كيستنى المصادقة","st_suspended":"معطّل","btnFiche":"الفيش","btnViewPro":"فضاء المحترف","btnSuspend":"عطّل","btnValidate":"صادق","btnReactivate":"رجّع فعّلو","docsTitleBo":"وثائق باش تصادق عليهم","docsLeadBo":"السبب واجب إلا رفضتي؛ كيتعلم المحترف بواتساب.","th_pro":"المحترف","th_doc":"الوثيقة","btnReject":"رفض","emptyDocsT":"ماكاين والو باش تصادق عليه","emptyDocsB":"كلشي الوثائق تعالجات.","reportsTitle":"البلاغات","reportsLead":"المعالجة فـ 48 ساعة.","th_reason":"السبب","th_by":"من طرف","open_":"محلول","dismiss":"سدّ بلا إجراء","suspendFiche":"عطّل الفيش","doneNoAction":"تعالج","emptyReportsT":"ماكاين حتى بلاغ","paysTitle":"الخلاصات","paysLead":"سجّل خلاص توصّلتي بيه كاش ولا فيرمو: الباقة كتفعّل والفاكتور كيخرج.","btnRegisterPay2":"سجّل خلاص","btnConfirm":"أكّد","usersTitle":"المستخدمين","usersLead":"حسابات الزبناء.","th_phone":"التيليفون","th_since":"تسجّل نهار","toast_addedFav":"تزاد فالمفضلة","toast_removedFav":"تحيّد من المفضلة","toast_describeNeed":"وصف أش بغيتي","toast_quoteSent":"الطلب تصيفط لـ %s","toast_wrongOtp":"الكود ماشي صحيح (تجربة: 1234)","toast_reviewPublished":"الرأي تنشر","toast_reportSent":"البلاغ تصيفط للإدارة","toast_paySaved":"الخلاص تسجّل، الباقة فعّالة","toast_payConfirmed":"الخلاص تأكّد","toast_planPending":"كاين طلب فالانتظار من قبل","toast_planRequested":"الطلب تصيفط: واحد من المندوبين غادي يأكّد الخلاص ديالك","toast_ficheSaved":"التعديلات تسجّلو","toast_docUploaded":"الوثيقة تصيفطات، كتتصادق عليها","toast_replyPublished":"الجواب تنشر","toast_leadAccepted":"الطلب تقبّل","toast_proVisible":"%s باين دابا","toast_proSuspended":"%s تعطّل","toast_docApproved":"الوثيقة تصادق عليها، Trust Score تحدّث","toast_docRejected":"الوثيقة تّرفضات، المحترف تعلم","toast_ficheSuspended":"الفيش تعطّلات","promptReject":"سبب الرفض (واجب):","waMsg":"السلام، كنتواصل معاك عبر 3afak.","vousVerifie":"نتا (متحقّق منو)","sansCommentaire":"بلا تعليق.","client_":"زبون","docAssur":"شهادة تأمين","docDiplome":"شهادة مهنية","docAutoCom":"رخصة جماعية","docCompl":"وثيقة زائدة %s"}
+};
+const tr=k=>(TR[L]&&TR[L][k])||TR.fr[k]||k;
+const trf=(k,...a)=>{let s=tr(k);a.forEach(v=>s=s.replace('%s',v));return s};
+function setLang(l){L=l;document.documentElement.dir=l==='fr'?'ltr':'rtl';render()}
+function langBar(){return `<div class="langs">${[['fr','FR'],['ar','ع'],['ary','د']].map(x=>`<button data-a="lang" data-v="${x[0]}" class="${L===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>`}
+
+/* ============ utilitaires ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const today=()=>new Date().toLocaleDateString('fr-FR');
+const money=n=>n.toLocaleString('fr-FR')+' MAD';
+const stars=r=>'★'.repeat(Math.round(r))+'☆'.repeat(5-Math.round(r));
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2200)}
+
+/* ============ données de démonstration ============ */
+const CATS={sante:{n:'Santé',ic:'🩺',c:'#EA4335'},artisanat:{n:'Artisanat & BTP',ic:'🔧',c:'#34A853'},beaute:{n:'Beauté & bien-être',ic:'✂️',c:'#BA7517'},resto:{n:'Restauration',ic:'🍽️',c:'#4285F4'}};
+const QUARTIERS=['Mimosas','Centre Ville','Bir Rami','Al Massira','Campus'];
+const CITIES=[['kenitra','🏙️','Kénitra',true],['casablanca','🕌','Casablanca',false],['rabat','🏛️','Rabat',false],['marrakech','🌴','Marrakech',false],['tanger','🚢','Tanger',false],['agadir','🏖️','Agadir',false]];
+const QUICK_CHIPS=['Médecin généraliste','Plombier urgent','Coiffure femme','Restaurant','Hammam'];
+const ALIAS={tbib:'medecin sante',sbib:'medecin sante',hajjam:'coiffure',coiffeur:'coiffure',mtaam:'restaurant',mat3am:'restaurant',plombier:'plomberie',kahraba:'electricite',sbagh:'peinture',hammam:'hammam',pharmacie:'pharmacie'};
+const PLANS={free:{n:'plan_free_n',price:0,d:'plan_free_d'},verified:{n:'plan_verified_n',price:99,d:'plan_verified_d'},pro:{n:'plan_pro_n',price:249,d:'plan_pro_d'},multi:{n:'plan_multi_n',price:499,d:'plan_multi_d'}};
+const BADGE={claimed:['Fiche revendiquée','p-gray'],verified:['Vérifié 3afak','p-blue'],visited:['Visité 3afak','p-ok'],founder:['Partenaire fondateur','p-warn'],hygiene:['Hygiène vérifiée','p-ok'],insured:['Assurance RC Pro','p-ok']};
+const W={docs:.30,field:.25,reviews:.25,react:.10,senior:.10};
+const WL={docs:'Certificats officiels',field:'Visite terrain',reviews:'Avis vérifiés (OTP)',react:'Réactivité',senior:'Ancienneté'};
+const POOL=[['Salma B.','Accueil chaleureux, tout est très propre.'],['Amine K.','Ponctuel et sérieux, je recommande.'],['Youssef M.','Bon rapport qualité-prix.'],['Nadia R.','Travail soigné, résultat au top.'],['Hicham L.','Un peu d\'attente mais service correct.'],['Imane T.','Prix un peu élevé mais qualité au rendez-vous.']];
+function mkRevs(t,n){const b=Math.floor(t),hi=Math.round((t-b)*n),o=[];for(let i=0;i<n;i++){const p=POOL[i%POOL.length];o.push({id:'r'+Math.random().toString(36).slice(2,8),a:p[0],r:Math.min(5,i<hi?b+1:b),t:p[1],reply:'',otp:true,d:'2026-0'+(3+i%5)+'-1'+i})}return o}
+let pid=0;
+function mk(name,cat,sub,q,o){const p=Object.assign({id:++pid,name,cat,sub,q,status:'active',plan:'free',price:2,open:true,visit:null,extra:[],langs:['Darija','Français'],phone:'+212 6 61 00 00 '+String(10+pid).padStart(2,'0'),hours:'Lun–Sam 9h–19h',tarifs:'Sur devis',desc:'',tags:[],b:{docs:100,field:0,reviews:80,react:80,senior:50},docs:[{t:'Registre de commerce',s:'approved'},{t:'CIN du gérant',s:'approved'}],stats:{views:40+pid*11,wa:8+pid*2,calls:3+pid},rt:4.5,n:4},o);p.reviews=mkRevs(p.rt,p.n);recalc(p);return p}
+function recalc(p){
+  const ap=p.docs.filter(d=>d.s==='approved').length;p.b.docs=p.docs.length?Math.round(100*ap/p.docs.length):0;
+  if(p.reviews.length){p.b.reviews=Math.round(p.reviews.reduce((s,r)=>s+r.r,0)/p.reviews.length*20)}
+  p.b.field=p.visit?p.visit:0;
+  p.trust=Math.round(p.b.docs*W.docs+p.b.field*W.field+p.b.reviews*W.reviews+p.b.react*W.react+p.b.senior*W.senior);
+  p.rating=p.reviews.length?p.reviews.reduce((s,r)=>s+r.r,0)/p.reviews.length:0;
+  const bd=['claimed'];if(p.plan!=='free'&&p.docs.length&&ap===p.docs.length)bd.push('verified');if(p.visit)bd.push('visited');p.badges=bd.concat(p.extra);
+}
+const D={
+ pros:[
+  mk('Salon Amal','beaute','Coiffure femme','Mimosas',{plan:'pro',visit:92,extra:['founder','hygiene'],rt:4.8,n:5,price:2,desc:'Salon de coiffure et soins, instruments stérilisés devant la cliente.',tags:['coiffure','brushing','coloration'],tarifs:'Brushing 60 MAD · Coloration dès 250 MAD',b:{docs:100,field:0,reviews:90,react:95,senior:70},docs:[{t:'Registre de commerce',s:'approved'},{t:'Diplôme professionnel',s:'approved'},{t:'CIN du gérant',s:'approved'}]}),
+  mk('Beauty Corner','beaute','Coiffure & ongles','Centre Ville',{plan:'verified',rt:4.6,n:4,price:2,desc:'Coiffure, manucure et soins du visage.',tags:['coiffure','ongles','manucure']}),
+  mk('Chic Hair','beaute','Coiffure mixte','Mimosas',{rt:4.2,n:3,price:1,desc:'Coupes et barbe, sans rendez-vous.',tags:['coiffure','barbier']}),
+  mk('Hammam Al Bahja','beaute','Hammam & spa','Bir Rami',{plan:'verified',visit:88,extra:['hygiene'],rt:4.7,n:4,price:2,desc:'Hammam traditionnel, gommage et massage.',tags:['hammam','massage','spa'],hours:'Tous les jours 10h–21h'}),
+  mk('Dr Benali','sante','Médecin généraliste','Mimosas',{plan:'pro',rt:4.7,n:5,price:2,langs:['Darija','Français','Arabe'],desc:'Consultations générales, suivi de maladies chroniques.',tags:['medecin','generaliste','consultation'],tarifs:'Consultation 200 MAD',hours:'Lun–Ven 9h–17h',docs:[{t:'Inscription à l\'Ordre',s:'approved'},{t:'Diplôme',s:'approved'}]}),
+  mk('Clinique Al Massira','sante','Clinique privée','Al Massira',{plan:'multi',visit:85,rt:4.4,n:5,price:3,desc:'Urgences, imagerie et maternité.',tags:['clinique','urgences','maternite'],hours:'24h/24',docs:[{t:'Autorisation d\'exploitation',s:'approved'},{t:'Assurance',s:'approved'}]}),
+  mk('Pharmacie des Mimosas','sante','Pharmacie','Mimosas',{plan:'verified',rt:4.5,n:3,price:2,desc:'Pharmacie de garde le week-end.',tags:['pharmacie','medicaments'],hours:'Lun–Dim 8h–22h',docs:[{t:'Autorisation',s:'approved'}]}),
+  mk('Dr Idrissi Zahra','sante','Dentiste','Centre Ville',{rt:4.6,n:3,price:2,langs:['Darija','Français'],desc:'Soins dentaires, détartrage, orthodontie.',tags:['dentiste','dents'],tarifs:'Consultation 150 MAD'}),
+  mk('Plomberie Express','artisanat','Plombier','Mimosas',{plan:'verified',extra:['insured'],rt:4.6,n:4,price:2,desc:'Dépannage fuites, chauffe-eau, sanitaires. Intervention en moins de 2 h.',tags:['plombier','plomberie','fuite','urgence'],hours:'7j/7 8h–22h',tarifs:'Déplacement 80 MAD · Devis gratuit',docs:[{t:'Registre de commerce',s:'approved'},{t:'Assurance RC Pro',s:'approved'}]}),
+  mk('Électricité Kénitra Pro','artisanat','Électricien','Bir Rami',{plan:'verified',extra:['insured'],rt:4.5,n:4,price:2,desc:'Installations, tableaux, mise aux normes.',tags:['electricien','electricite','panne']}),
+  mk('Peinture Atlas','artisanat','Peintre','Al Massira',{status:'pending',plan:'free',rt:4,n:2,price:1,desc:'Peinture intérieure et extérieure.',tags:['peinture','peintre'],docs:[{t:'Registre de commerce',s:'pending'},{t:'CIN du gérant',s:'pending'}]}),
+  mk('Restaurant Dar Sebou','resto','Cuisine marocaine','Mimosas',{plan:'pro',visit:90,extra:['hygiene'],rt:4.7,n:5,price:2,desc:'Tajines, poissons du Sebou, terrasse climatisée.',tags:['restaurant','tajine','poisson','terrasse'],hours:'Tous les jours 12h–23h',tarifs:'Plat dès 70 MAD',docs:[{t:'Autorisation ONSSA',s:'approved'},{t:'Attestation HACCP',s:'approved'},{t:'Registre de commerce',s:'approved'}]}),
+  mk('Café de la Gare','resto','Café & petit-déjeuner','Mimosas',{plan:'verified',rt:4.3,n:4,price:1,desc:'Petit-déjeuner, jus frais, wifi.',tags:['cafe','petit dejeuner','jus'],hours:'6h–23h'}),
+  mk('Tacos & Co','resto','Fast-food','Campus',{rt:3.9,n:3,price:1,desc:'Tacos, burgers, livraison étudiante.',tags:['fast food','tacos','livraison'],docs:[{t:'Autorisation ONSSA',s:'pending'},{t:'Registre de commerce',s:'approved'}]}),
+  mk('Traiteur Lalla Fatima','resto','Traiteur événementiel','Centre Ville',{plan:'verified',rt:4.6,n:4,price:3,desc:'Mariages, séminaires, buffets.',tags:['traiteur','evenement','mariage']})
+ ],
+ guides:[
+  {t:'Affiliation CNSS d\'un salarié',o:'CNSS',cost:'Gratuit',delay:'3 à 7 jours',steps:['Créer le compte employeur sur le portail CNSS','Préparer la CIN et le contrat du salarié','Déposer la déclaration d\'embauche','Récupérer le numéro d\'immatriculation']},
+  {t:'Renouvellement de la CIN',o:'DGSN',cost:'75 MAD',delay:'2 à 3 semaines',steps:['Prendre rendez-vous en ligne','Apporter l\'ancienne CIN et 2 photos','Empreintes au commissariat','Retirer la nouvelle carte']},
+  {t:'Carte étudiante et bourse',o:'Université',cost:'Gratuit',delay:'1 à 2 semaines',steps:['S\'inscrire sur le portail de l\'université','Déposer le dossier de bourse','Imprimer le certificat d\'inscription','Retirer la carte à la scolarité']},
+  {t:'Création d\'auto-entrepreneur',o:'ANAE',cost:'Gratuit',delay:'1 jour',steps:['Créer un compte sur le portail auto-entrepreneur','Remplir la déclaration d\'activité','Télécharger l\'attestation']},
+  {t:'Passeport biométrique',o:'DGSN',cost:'500 MAD',delay:'1 à 2 semaines',steps:['Rendez-vous en ligne','Timbre fiscal de 300 MAD','Dépôt du dossier','Retrait au commissariat']},
+  {t:'Extrait d\'acte de naissance',o:'Commune',cost:'Gratuit',delay:'Immédiat',steps:['Se rendre au bureau d\'état civil','Présenter la CIN','Retirer l\'extrait']}
+ ],
+ users:[{id:1,name:'Amine K.',tel:'+212 6 12 00 00 01',status:'active',since:'2026-08-02'},{id:2,name:'Salma B.',tel:'+212 6 12 00 00 02',status:'active',since:'2026-08-11'},{id:3,name:'Youssef M.',tel:'+212 6 12 00 00 03',status:'active',since:'2026-08-19'},{id:4,name:'Nadia R.',tel:'+212 6 12 00 00 04',status:'active',since:'2026-09-01'}],
+ reports:[{id:1,proId:3,by:'Salma B.',why:'Horaires affichés incorrects',status:'open'},{id:2,proId:14,by:'Anonyme',why:'Hygiène douteuse signalée',status:'open'}],
+ leads:[{id:1,proId:1,client:'Nadia R. (vérifiée)',need:'Coloration et brushing pour un mariage',zone:'Mimosas',urg:'Cette semaine',status:'new'},{id:2,proId:9,client:'Youssef M. (vérifié)',need:'Fuite sous l\'évier de la cuisine',zone:'Mimosas',urg:'Urgent',status:'new'}],
+ pays:[{id:1,proId:1,plan:'pro',amount:249,method:'Espèces',status:'confirmed',date:'12/08/2026',inv:'F-2026-0001'},{id:2,proId:5,plan:'pro',amount:249,method:'Virement',status:'confirmed',date:'19/08/2026',inv:'F-2026-0002'},{id:3,proId:9,plan:'verified',amount:99,method:'Lien WhatsApp',status:'confirmed',date:'02/09/2026',inv:'F-2026-0003'}],
+ log:['Salon Amal a répondu à un avis','Dr Benali a passé le plan Pro','Signalement reçu sur Chic Hair']
+};
+D.pros.forEach(recalc);
+const log=m=>{D.log.unshift(m);D.log=D.log.slice(0,8)};
+const P=id=>D.pros.find(p=>p.id==id);
+
+/* ============ état ============ */
+const S={role:null,space:null,view:{client:'search',pro:'dash',bo:'overview'},proId:1,searched:false,
+  filters:{q:'',cat:'all',q2:'all',badge:false,min:0,open:false,sort:'trust'},modal:null,payFilter:'all',proFilter:'all'};
+let FAVS=new Set();
+try{FAVS=new Set(JSON.parse(localStorage.getItem('3afak_favs')||'[]'))}catch(e){}
+const saveFavs=()=>{try{localStorage.setItem('3afak_favs',JSON.stringify([...FAVS]))}catch(e){}};
+
+/* ============ rendu principal ============ */
+function render(){
+  const app=$('#app');
+  if(!S.role){app.innerHTML=loginView();return}
+  const sp=S.space;
+  const pend=D.pros.reduce((n,p)=>n+p.docs.filter(d=>d.s==='pending').length,0);
+  const openRep=D.reports.filter(r=>r.status==='open').length;
+  const pendPay=D.pays.filter(x=>x.status==='pending').length;
+  const newLeads=D.leads.filter(l=>l.proId==S.proId&&l.status==='new').length;
+  const NAV={
+    client:[['search',tr('search')],['favs',tr('favs')+(FAVS.size?`<span class="cnt">${FAVS.size}</span>`:'')],['guides',tr('guides')]],
+    pro:[['dash',tr('dash')],['fiche',tr('fiche')],['reviews',tr('reviews')],['leads',tr('leads')+(newLeads?`<span class="cnt">${newLeads}</span>`:'')],['billing',tr('billing')]],
+    bo:[['overview',tr('overview')],['pros',tr('pros')],['docs',tr('docs')+(pend?`<span class="cnt">${pend}</span>`:'')],['reports',tr('reports')+(openRep?`<span class="cnt">${openRep}</span>`:'')],['pays',tr('pays')+(pendPay?`<span class="cnt">${pendPay}</span>`:'')],['users',tr('users')]]
+  };
+  const roleName={client:tr('role_client'),pro:tr('role_pro'),admin:tr('role_admin')}[S.role];
+  const who={client:tr('who_visitor'),pro:P(S.proId).name,admin:'admin@3afak.ma'}[S.role];
+  let h=`<header class="top"><div class="top-in">
+    <div class="logo"><span style="color:var(--g1)">3</span><span style="color:var(--g2)">a</span><span style="color:var(--g3)">f</span><span style="color:var(--g1)">a</span><span style="color:var(--g4)">k</span></div>
+    <span class="role-tag">${roleName}</span>
+    ${S.role==='admin'?`<div class="spaces" role="tablist" aria-label="Espaces">${[['bo',tr('overview')],['client',tr('role_client')],['pro',tr('role_pro')]].map(s=>`<button data-a="space" data-v="${s[0]}" class="${sp===s[0]?'on':''}">${s[1]}</button>`).join('')}</div>`:''}
+    <div class="spacer"></div>${langBar()}<span class="who">${esc(who)}</span>
+    <button class="btn" data-a="logout">${tr('change')}</button></div>
+    <nav class="subnav" aria-label="Navigation">${NAV[sp].map(n=>`<button data-a="nav" data-v="${n[0]}" class="${S.view[sp]===n[0]?'on':''}">${n[1]}</button>`).join('')}</nav></header>`;
+  if(S.role==='admin'&&sp==='pro')h+=`<div class="banner">${trf('viewingAs','<b>'+esc(P(S.proId).name)+'</b>')} <select data-f="asPro" aria-label="${tr('btnViewPro')}">${D.pros.map(p=>`<option value="${p.id}" ${p.id==S.proId?'selected':''}>${esc(p.name)}</option>`).join('')}</select></div>`;
+  h+=`<main id="main">${VIEW[sp][S.view[sp]]()}</main>`;
+  app.innerHTML=h;
+  if(sp==='client'&&S.view.client==='search')renderResults();
+}
+function heroHtml(compact){
+ const nPros=D.pros.length*3500;
+ return `<div class="hero ${compact?'compact':''}">
+  ${compact?'':`<div class="hero-auth"><button class="btn" data-a="showRoles">${tr('login')||'Se connecter'}</button><button class="btn pri" data-a="showRoles">${tr('signup')||"S'inscrire"}</button></div>`}
+  <div class="hero-badge"><i></i>${tr('heroBadge')}</div>
+  <h1 class="serif">${tr('heroTitle1')}<br><em>${tr('heroTitle2')}</em></h1>
+  <p class="hsub">${tr('heroSub')}</p>
+  <div class="hstats">
+   <div><b style="color:var(--g1)">2M</b><span>${tr('heroS1')}</span></div>
+   <div><b style="color:var(--g2)">50K+</b><span>${tr('heroS2')}</span></div>
+   <div><b style="color:#BA7517">3,35M</b><span>${tr('heroS3')}</span></div>
+   <div><b style="color:var(--g4)">20+</b><span>${tr('heroS4')}</span></div>
+  </div>
+  <div class="hsearch">
+   <input id="hq" data-f="q" value="${esc(S.filters.q||'')}" placeholder="${tr('ph')}" aria-label="${tr('search')}">
+   <div class="hcity">🏙️ <select id="hcity" aria-label="Ville">${CITIES.map(c=>`<option value="${c[0]}" ${S.city===c[0]?'selected':''}>${c[1]} ${c[2]}</option>`).join('')}</select></div>
+   <button data-a="heroSearch">🔍 ${tr('btnSearch')}</button>
+  </div>
+  <div class="hchips">${QUICK_CHIPS.map(c=>`<button data-a="chipSearch" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+  ${compact?'':`<div class="hcities">${CITIES.map(c=>`<button data-a="cityPick" data-v="${c[0]}" class="${(S.city||'kenitra')===c[0]?'on':''}">${c[1]} ${c[2]}</button>`).join('')}</div>`}
+ </div>`}
+function loginView(){return `<div style="max-width:1120px;margin:0 auto;padding:14px 16px 40px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+    <div class="logo"><span style="color:var(--g1)">3</span><span style="color:var(--g2)">a</span><span style="color:var(--g3)">f</span><span style="color:var(--g1)">a</span><span style="color:var(--g4)">k</span></div>
+    ${langBar()}
+  </div>
+  ${heroHtml(false)}
+  <div class="login" style="margin-top:8px">
+  <p class="sub">${tr('slogan')} — ${tr('pickProfile')}</p>
+  <div class="roles">
+   <button class="role" data-a="login" data-role="client"><div class="ic">🔍</div><b>${tr('role_client')}</b><span>${tr('role_client_d')}</span></button>
+   <button class="role" data-a="login" data-role="pro"><div class="ic">🏪</div><b>${tr('role_pro')}</b><span>${tr('role_pro_d')}</span></button>
+   <button class="role" data-a="login" data-role="admin"><div class="ic">🛡️</div><b>${tr('role_admin')}</b><span>${tr('role_admin_d')}</span></button>
+  </div>
+  <p class="demo-note">${tr('demoNote')}</p></div></div>`}
+
+/* ============ vues client ============ */
+const VIEW={client:{},pro:{},bo:{}};
+VIEW.client.search=()=>{const f=S.filters;return `${heroHtml(true)}
+ <div class="chips" id="chips">${chipsHtml()}</div>
+ ${S.searched?`<div class="filters">
+  <label>${tr('fQuartier')} <select data-f="q2"><option value="all">${tr('fAll')}</option>${QUARTIERS.map(q=>`<option ${f.q2===q?'selected':''}>${q}</option>`).join('')}</select></label>
+  <label>${tr('fMinNote')} <select data-f="min">${[0,3,4,4.5].map(v=>`<option value="${v}" ${f.min==v?'selected':''}>${v?v+'★ '+tr('fNoteUp'):tr('fNoteAll')}</option>`).join('')}</select></label>
+  <label><input type="checkbox" data-f="badge" ${f.badge?'checked':''}> ${tr('fVerifiedOnly')}</label>
+  <label><input type="checkbox" data-f="open" ${f.open?'checked':''}> ${tr('fOpenNow')}</label>
+  <label>${tr('fSort')} <select data-f="sort">${[['trust',tr('sort_trust')],['rating',tr('sort_rating')],['price',tr('sort_price')],['views',tr('sort_views')]].map(o=>`<option value="${o[0]}" ${f.sort===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>
+ </div><div class="count" id="count"></div><div id="results"></div>`:`<div class="empty" style="padding:26px 16px"><b>${tr('chooseServiceT')}</b>${tr('chooseServiceB')}</div>`}`};
+const catLabel=k=>tr('cat_'+k);
+function chipsHtml(){const f=S.filters;return `<button class="chip ${f.cat==='all'?'on':''}" data-a="cat" data-v="all">${tr('cat_all')}</button>`+Object.entries(CATS).map(([k,c])=>`<button class="chip ${f.cat===k?'on':''}" data-a="cat" data-v="${k}">${c.ic} ${catLabel(k)}</button>`).join('')}
+function filtered(){const f=S.filters;let r=D.pros.filter(p=>p.status==='active');
+ if(f.q.trim()){let q=norm(f.q);q=q.split(/\s+/).map(w=>ALIAS[w]||w).join(' ');const ws=q.split(/\s+/);r=r.filter(p=>{const hay=norm([p.name,p.sub,CATS[p.cat].n,p.desc,p.tags.join(' ')].join(' '));return ws.some(w=>w.length>1&&hay.includes(w))})}
+ if(f.cat!=='all')r=r.filter(p=>p.cat===f.cat);
+ if(f.q2!=='all')r=r.filter(p=>p.q===f.q2);
+ if(f.badge)r=r.filter(p=>p.badges.includes('verified'));
+ if(f.min)r=r.filter(p=>p.rating>=f.min);
+ if(f.open)r=r.filter(p=>p.open);
+ const s={trust:(a,b)=>b.trust-a.trust,rating:(a,b)=>b.rating-a.rating,price:(a,b)=>a.price-b.price,views:(a,b)=>b.stats.views-a.stats.views}[f.sort];
+ return r.sort(s)}
+const tcol=t=>t>=85?['var(--ok-l)','var(--ok)']:t>=70?['var(--blue-l)','var(--blue)']:['var(--warn-l)','var(--warn)'];
+const badgePriority=['verified','visited','hygiene','founder','insured'];
+function topBadge(p){const k=badgePriority.find(b=>p.badges.includes(b));return k?`<span class="pill ${BADGE[k][1]}">${BADGE[k][0]}</span>`:''}
+function rowHtml(p){const c=CATS[p.cat],fav=FAVS.has(p.id);
+ return `<div class="row" data-a="open" data-id="${p.id}" tabindex="0" role="button" aria-label="${tr('openFiche')} ${esc(p.name)}">
+  <div class="av" style="background:${c.c}">${esc(p.name.split(' ').map(w=>w[0]).slice(0,2).join(''))}</div>
+  <div class="mid"><div class="nm">${esc(p.name)}</div><div class="meta">${c.ic} ${esc(p.sub)} · ${p.q} · <span style="color:#F59E0B">★</span> ${p.rating.toFixed(1)}</div>
+  <div class="tags">${topBadge(p)}${p.open?'':'<span class="pill p-gray">'+tr('closed')+'</span>'}</div></div>
+  <div class="qa">
+   <a href="https://wa.me/${p.phone.replace(/\D/g,'')}?text=${encodeURIComponent(tr('waMsg'))}" target="_blank" rel="noopener" data-a="wa" data-id="${p.id}" aria-label="WhatsApp ${esc(p.name)}" title="WhatsApp" onclick="event.stopPropagation()">💬</a>
+   <a href="tel:${p.phone.replace(/\s/g,'')}" data-a="call" data-id="${p.id}" aria-label="${tr('btnCall')} ${esc(p.name)}" title="${tr('btnCall')}" onclick="event.stopPropagation()">📞</a>
+  </div>
+  <div class="score"><div class="v" style="color:${tcol(p.trust)[1]}">${p.trust}</div><div class="t">${tr('trustScoreLbl')}</div></div>
+  <button class="heart ${fav?'on':''}" data-a="fav" data-id="${p.id}" aria-label="${fav?tr('removeFav'):tr('addFav')}" aria-pressed="${fav}">${fav?'♥':'♡'}</button></div>`}
+function renderResults(){const r=filtered(),el=$('#results');if(!el)return;
+ $('#count').textContent=r.length+' '+(r.length>1?tr('countRes_many'):tr('countRes_one'));
+ el.innerHTML=r.length?r.map(rowHtml).join(''):`<div class="empty"><b>${tr('emptyResT')}</b>${tr('emptyResB')}</div>`;
+ const ch=$('#chips');if(ch)ch.innerHTML=chipsHtml()}
+VIEW.client.favs=()=>{const l=D.pros.filter(p=>FAVS.has(p.id)&&p.status==='active');return `<h2>${tr('favsTitle')}</h2><p class="lead">${tr('favsLead')}</p>`+
+ (l.length?l.map(rowHtml).join(''):`<div class="empty"><b>${tr('favsEmptyT')}</b>${tr('favsEmptyB')}<br><br><button class="btn pri" data-a="nav" data-v="search">${tr('favsCTA')}</button></div>`)};
+VIEW.client.guides=()=>`<h2>${tr('guidesTitle')}</h2><p class="lead">${tr('guidesLead')}</p><div class="panel">${D.guides.map(g=>`<details class="g"><summary>${esc(g.t)} <span class="pill p-gray">${g.o}</span></summary><p class="meta2" style="margin-top:6px">${tr('guideCost')} : <b>${g.cost}</b> · ${tr('guideDelay')} : <b>${g.delay}</b> · ${trf('guideUpdated',today())}</p><ol>${g.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details>`).join('')}</div>`;
+
+/* ============ fiche (modale) ============ */
+function ficheModal(id){const p=P(id),c=CATS[p.cat],fav=FAVS.has(p.id),tc=tcol(p.trust);
+ return `<div class="modal" role="dialog" aria-modal="true" aria-label="${esc(p.name)}"><button class="x" data-a="close" aria-label="${tr('close_')}">×</button>
+ <div style="display:flex;gap:12px;align-items:center"><div class="av" style="background:${c.c}">${esc(p.name.split(' ').map(w=>w[0]).slice(0,2).join(''))}</div><div><h3 style="font-size:22px">${esc(p.name)}</h3><div class="meta2">${c.ic} ${esc(p.sub)} · ${p.q}, Kénitra</div></div></div>
+ <div class="bigscore"><div class="ring" style="background:${tc[0]};color:${tc[1]}">${p.trust}</div><div><b>${tr('trustOn100')}</b><div class="meta2">${trf('verifiedOn',today())}</div><div style="margin-top:4px">${p.badges.map(b=>`<span class="pill ${BADGE[b][1]}" style="margin-right:4px">${BADGE[b][0]}</span>`).join('')}</div></div></div>
+ ${Object.keys(W).map(k=>`<div class="brk"><span>${tr(WL[k])} (${W[k]*100}%)</span><div class="bar"><i style="width:${p.b[k]}%"></i></div><b>${p.b[k]}</b></div>`).join('')}
+ <p style="margin-top:12px">${esc(p.desc)}</p>
+ <div class="grid g2" style="margin-top:10px;font-size:13.5px"><div><b>${tr('hours')}</b><br>${esc(p.hours)}</div><div><b>${tr('tarifs')}</b><br>${esc(p.tarifs)}</div><div><b>${tr('langsL')}</b><br>${p.langs.join(', ')}</div><div><b>${tr('phoneL')}</b><br>${esc(p.phone)}</div></div>
+ <div class="acts"><a class="btn pri" data-a="wa" data-id="${p.id}" target="_blank" rel="noopener" href="https://wa.me/${p.phone.replace(/\D/g,'')}?text=${encodeURIComponent(tr('waMsg'))}">${tr('btnWa')}</a>
+  <a class="btn" data-a="call" data-id="${p.id}" href="tel:${p.phone.replace(/\s/g,'')}">${tr('btnCall')}</a>
+  <button class="btn" data-a="fav" data-id="${p.id}" data-keep="1">${fav?'♥ '+tr('removeFav'):'♡ '+tr('addFav')}</button>
+  <button class="btn" data-a="mquote" data-id="${p.id}">${tr('btnQuote')}</button></div>
+ <h3 style="font-size:16px;margin-top:6px">${trf('reviewsSms',p.reviews.length)}</h3>
+ ${p.reviews.map(r=>`<div class="rev"><div class="h"><span>${esc(r.a)}</span><span class="st">${stars(r.r)}</span></div><div>${esc(r.t)}</div>${r.reply?`<div class="reply"><b>${tr('proReply')}</b> ${esc(r.reply)}</div>`:''}</div>`).join('')}
+ <div class="acts"><button class="btn sm" data-a="mreview" data-id="${p.id}">${tr('btnLeaveReview')}</button><button class="btn sm bad" data-a="mreport" data-id="${p.id}">${tr('btnReportFiche')}</button></div></div>`}
+function formModal(kind,id){const p=P(id);
+ if(kind==='quote')return `<div class="modal"><button class="x" data-a="close" aria-label="${tr('close_')}">×</button><h3>${trf('quoteTitle',esc(p.name))}</h3>
+  <label class="f" for="fq-need">${tr('quoteNeed')}</label><textarea class="f" id="fq-need" placeholder="${tr('quoteNeedPh')}"></textarea>
+  <label class="f" for="fq-zone">${tr('quoteZone')}</label><select class="f" id="fq-zone">${QUARTIERS.map(q=>`<option>${q}</option>`).join('')}</select>
+  <label class="f" for="fq-urg">${tr('quoteUrg')}</label><select class="f" id="fq-urg"><option>${tr('urgent')}</option><option>${tr('thisWeek')}</option><option>${tr('notUrgent')}</option></select>
+  <div class="acts"><button class="btn pri" data-a="sendQuote" data-id="${id}">${tr('btnSend')}</button><button class="btn" data-a="close">${tr('btnCancel')}</button></div></div>`;
+ if(kind==='review')return `<div class="modal"><button class="x" data-a="close" aria-label="${tr('close_')}">×</button><h3>${trf('reviewTitle',esc(p.name))}</h3>
+  <p class="meta2">${tr('reviewNote')}</p>
+  <label class="f" for="fr-r">${tr('reviewRating')}</label><select class="f" id="fr-r">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} ★</option>`).join('')}</select>
+  <label class="f" for="fr-t">${tr('reviewText')}</label><textarea class="f" id="fr-t"></textarea>
+  <label class="f" for="fr-o">${tr('reviewOtp')}</label><input class="f" id="fr-o" inputmode="numeric" maxlength="4" placeholder="${tr('reviewOtpPh')}">
+  <div class="acts"><button class="btn pri" data-a="sendReview" data-id="${id}">${tr('btnPublish')}</button><button class="btn" data-a="close">${tr('btnCancel')}</button></div></div>`;
+ if(kind==='report')return `<div class="modal"><button class="x" data-a="close" aria-label="${tr('close_')}">×</button><h3>${trf('reportTitle',esc(p.name))}</h3>
+  <label class="f" for="fp-w">${tr('reportReason')}</label><select class="f" id="fp-w"><option>${tr('r1')}</option><option>${tr('r2')}</option><option>${tr('r3')}</option><option>${tr('r4')}</option></select>
+  <label class="f" for="fp-t">${tr('reportDetail')}</label><textarea class="f" id="fp-t"></textarea>
+  <div class="acts"><button class="btn pri" data-a="sendReport" data-id="${id}">${tr('btnSendReport')}</button><button class="btn" data-a="close">${tr('btnCancel')}</button></div></div>`;
+ if(kind==='pay')return `<div class="modal"><button class="x" data-a="close" aria-label="${tr('close_')}">×</button><h3>${tr('payTitle')}</h3>
+  <label class="f" for="fa-p">${tr('payPro')}</label><select class="f" id="fa-p">${D.pros.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('')}</select>
+  <label class="f" for="fa-pl">${tr('payPlan')}</label><select class="f" id="fa-pl">${Object.entries(PLANS).filter(x=>x[0]!=='free').map(([k,v])=>`<option value="${k}">${tr(v.n)} — ${money(v.price)}</option>`).join('')}</select>
+  <label class="f" for="fa-m">${tr('payMethod')}</label><select class="f" id="fa-m"><option>${tr('m_cash')}</option><option>${tr('m_transfer')}</option><option>${tr('m_wa')}</option><option>${tr('m_card')}</option></select>
+  <div class="acts"><button class="btn pri" data-a="sendPay">${tr('btnRegisterPay')}</button><button class="btn" data-a="close">${tr('btnCancel')}</button></div></div>`}
+function openModal(html){S.modal=true;$('#modal').innerHTML=`<div class="ov" data-a="ovclose">${html}</div>`;const f=$('#modal').querySelector('input,textarea,select,button.x');f&&f.focus()}
+function closeModal(){S.modal=null;$('#modal').innerHTML=''}
+
+/* ============ vues pro ============ */
+const weekly=t=>{const w=[.09,.12,.15,.17,.14,.19,.14];return w.map(x=>Math.round(t*x))};
+VIEW.pro.dash=()=>{const p=P(S.proId),wk=weekly(p.stats.views),mx=Math.max(...wk),
+ low=Object.keys(W).sort((a,b)=>p.b[a]-p.b[b])[0],
+ tips={docs:tr('tip_docs'),field:tr('tip_field'),reviews:tr('tip_reviews'),react:tr('tip_react'),senior:tr('tip_senior')};
+ const pdoc=p.docs.filter(d=>d.s==='pending').length;
+ return `<h2>${trf('hello',esc(p.name))}</h2><p class="lead">${tr('dashLead')}</p>
+ <div class="grid g3">
+  <div class="panel kpi"><div class="n">${p.stats.views}</div><div class="l">${tr('kpiViews')}</div><div class="d">+12 % ${tr('vsLastMonth')}</div></div>
+  <div class="panel kpi"><div class="n">${p.stats.wa}</div><div class="l">${tr('kpiWa')}</div><div class="d">+8 %</div></div>
+  <div class="panel kpi"><div class="n">${p.reviews.length}</div><div class="l">${tr('kpiReviews')}</div><div class="l">${trf('noteOn5',p.rating.toFixed(1))}</div></div></div>
+ <div class="grid g2" style="margin-top:14px">
+  <div class="panel"><h3>${tr('chart7')}</h3><div class="chart">${wk.map((v,i)=>`<div><b style="height:${Math.round(v/mx*100)}%"></b>${['L','M','M','J','V','S','D'][i]}</div>`).join('')}</div></div>
+  <div class="panel"><h3>${trf('trustOutOf',p.trust)}</h3>${Object.keys(W).map(k=>`<div class="brk"><span>${tr(WL[k])}</span><div class="bar"><i style="width:${p.b[k]}%"></i></div><b>${p.b[k]}</b></div>`).join('')}
+   <div class="pill p-blue" style="margin-top:8px;display:block;border-radius:8px;padding:8px 10px;font-weight:500">${trf('actionReco',tips[low])}</div></div></div>
+ <div class="grid g3" style="margin-top:14px">
+  <div class="panel"><h3>${tr('subscription')}</h3><div class="serif" style="font-size:24px;font-weight:700">${tr(PLANS[p.plan].n)}</div><p class="meta2">${money(PLANS[p.plan].price)} ${tr('perMonth')}</p><button class="btn pri sm" data-a="nav" data-v="billing">${tr('manageSub')}</button></div>
+  <div class="panel"><h3>${tr('quotesReq')}</h3><div class="serif" style="font-size:24px;font-weight:700">${D.leads.filter(l=>l.proId==p.id&&l.status==='new').length}</div><p class="meta2">${tr('pendingReply')}</p><button class="btn sm" data-a="nav" data-v="leads">${tr('seeQuotes')}</button></div>
+  <div class="panel"><h3>${tr('documents')}</h3><div class="serif" style="font-size:24px;font-weight:700">${p.docs.filter(d=>d.s==='approved').length}/${p.docs.length}</div><p class="meta2">${pdoc?trf('docsPending',pdoc):tr('docsValidated')}</p><button class="btn sm" data-a="nav" data-v="fiche">${tr('myFiche')}</button></div></div>`};
+VIEW.pro.fiche=()=>{const p=P(S.proId);return `<h2>${tr('ficheTitle')}</h2><p class="lead">${tr('ficheLead')}</p>
+ <div class="grid g2"><div class="panel"><h3>${tr('infoTitle')}</h3>
+  <label class="f" for="e-name">${tr('fName')}</label><input class="f" id="e-name" value="${esc(p.name)}">
+  <label class="f" for="e-desc">${tr('fDesc')}</label><textarea class="f" id="e-desc">${esc(p.desc)}</textarea>
+  <label class="f" for="e-hours">${tr('fHours')}</label><input class="f" id="e-hours" value="${esc(p.hours)}">
+  <label class="f" for="e-tarifs">${tr('fTarifs')}</label><input class="f" id="e-tarifs" value="${esc(p.tarifs)}">
+  <label class="f" for="e-phone">${tr('fPhone')}</label><input class="f" id="e-phone" value="${esc(p.phone)}">
+  <label class="f"><input type="checkbox" id="e-open" ${p.open?'checked':''}> ${tr('fOpen')}</label>
+  <div class="acts"><button class="btn pri" data-a="saveFiche">${tr('saveChanges')}</button><button class="btn" data-a="open" data-id="${p.id}">${tr('viewPublic')}</button></div></div>
+ <div class="panel"><h3>${tr('docsAndBadges')}</h3><div class="tw"><table><tr><th>${tr('docCol')}</th><th>${tr('statusCol')}</th></tr>${p.docs.map(d=>`<tr><td>${esc(d.t)}</td><td>${d.s==='approved'?'<span class="pill p-ok">'+tr('doc_approved')+'</span>':d.s==='pending'?'<span class="pill p-warn">'+tr('doc_pending')+'</span>':'<span class="pill p-bad">'+tr('doc_rejected')+'</span> <span class="meta2">'+esc(d.why||'')+'</span>'}</td></tr>`).join('')}</table></div>
+  <div class="acts"><button class="btn sm" data-a="upload">${tr('addDoc')}</button></div>
+  <h3 style="margin-top:8px">${tr('yourBadges')}</h3><div>${p.badges.map(b=>`<span class="pill ${BADGE[b][1]}" style="margin:0 4px 4px 0">${BADGE[b][0]}</span>`).join('')}</div>
+  <p class="meta2" style="margin-top:8px">${tr('badgeNote')}</p></div></div>`};
+VIEW.pro.reviews=()=>{const p=P(S.proId);return `<h2>${tr('reviewsTitleP')}</h2><p class="lead">${tr('reviewsLeadP')}</p><div class="panel">${p.reviews.map(r=>`<div class="rev"><div class="h"><span>${esc(r.a)} <span class="pill p-ok">${tr('smsVerified')}</span></span><span class="st">${stars(r.r)}</span></div><div>${esc(r.t)}</div>${r.reply?`<div class="reply"><b>${tr('yourReply')}</b> ${esc(r.reply)}</div>`:`<div style="display:flex;gap:6px;margin-top:6px"><input class="f" id="rp-${r.id}" placeholder="${tr('replyPh')}" aria-label="${tr('replyPh')}"><button class="btn sm pri" data-a="reply" data-id="${r.id}">${tr('btnReply')}</button></div>`}</div>`).join('')}</div>`};
+VIEW.pro.leads=()=>{const l=D.leads.filter(x=>x.proId==S.proId);return `<h2>${tr('leadsTitle')}</h2><p class="lead">${tr('leadsLead')}</p>`+(l.length?l.map(x=>`<div class="panel" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${esc(x.need)}</b>${x.status==='new'?'<span class="pill p-warn">'+tr('leadNew')+'</span>':x.status==='accepted'?'<span class="pill p-ok">'+tr('leadAccepted')+'</span>':'<span class="pill p-gray">'+tr('leadDeclined')+'</span>'}</div><p class="meta2">${esc(x.client)} · ${esc(x.zone)} · ${esc(x.urg)}</p>${x.status==='new'?`<div class="acts"><button class="btn ok sm" data-a="leadOk" data-id="${x.id}">${tr('btnAcceptLead')}</button><button class="btn sm" data-a="leadNo" data-id="${x.id}">${tr('btnDeclineLead')}</button></div>`:''}</div>`).join(''):`<div class="empty"><b>${tr('leadsEmptyT')}</b>${tr('leadsEmptyB')}</div>`)};
+VIEW.pro.billing=()=>{const p=P(S.proId),my=D.pays.filter(x=>x.proId==p.id);return `<h2>${tr('billingTitle')}</h2><p class="lead">${trf('billingLead','<b>'+tr(PLANS[p.plan].n)+'</b>')}</p>
+ <div class="grid g4">${Object.entries(PLANS).map(([k,v])=>`<div class="panel" style="${k===p.plan?'border:2px solid var(--blue2)':''}"><h3>${tr(v.n)}</h3><div class="serif" style="font-size:24px;font-weight:700">${v.price?money(v.price):'0 MAD'}</div><p class="meta2" style="min-height:58px">${tr(v.d)}</p>${k===p.plan?'<span class="pill p-blue">'+tr('currentPlan')+'</span>':k==='free'?'':`<button class="btn pri sm" data-a="choosePlan" data-plan="${k}">${tr('btnChoose')}</button>`}</div>`).join('')}</div>
+ <div class="panel" style="margin-top:14px"><h3>${tr('payHistory')}</h3>${my.length?`<div class="tw"><table><tr><th>${tr('th_date')}</th><th>${tr('th_plan')}</th><th>${tr('th_amount')}</th><th>${tr('th_method')}</th><th>${tr('th_status')}</th><th>${tr('th_invoice')}</th></tr>${my.map(x=>`<tr><td>${x.date}</td><td>${tr(PLANS[x.plan].n)}</td><td>${money(x.amount)}</td><td>${x.method}</td><td>${x.status==='confirmed'?'<span class="pill p-ok">'+tr('paid')+'</span>':'<span class="pill p-warn">'+tr('pendingConfirm')+'</span>'}</td><td>${x.inv||'—'}</td></tr>`).join('')}</table></div>`:'<p class="meta2">'+tr('noPayments')+'</p>'}</div>`};
+
+/* ============ back-office ============ */
+VIEW.bo.overview=()=>{const act=D.pros.filter(p=>p.status==='active').length,paid=D.pros.filter(p=>p.plan!=='free').length,ca=D.pays.filter(x=>x.status==='confirmed').reduce((s,x)=>s+x.amount,0),pd=D.pros.reduce((n,p)=>n+p.docs.filter(d=>d.s==='pending').length,0);
+ return `<h2>${tr('overviewTitle')}</h2><p class="lead">${tr('overviewLead')}</p><div class="grid g4">
+ <div class="panel kpi"><div class="n">${act}</div><div class="l">${tr('activePros')}</div><div class="l">${trf('pendingVal',D.pros.filter(p=>p.status==='pending').length)}</div></div>
+ <div class="panel kpi"><div class="n">${paid}</div><div class="l">${tr('paidPros')}</div><div class="l">${trf('pctSignups',Math.round(paid/D.pros.length*100))}</div></div>
+ <div class="panel kpi"><div class="n">${money(ca)}</div><div class="l">${tr('cashed')}</div></div>
+ <div class="panel kpi"><div class="n">${D.pros.reduce((s,p)=>s+p.stats.views,0)}</div><div class="l">${tr('ficheViews')}</div></div></div>
+ <div class="grid g2" style="margin-top:14px"><div class="panel"><h3>${tr('toHandle')}</h3><p>${trf('toHandleText','<b>'+pd+'</b>','<b>'+D.reports.filter(r=>r.status==='open').length+'</b>','<b>'+D.pays.filter(x=>x.status==='pending').length+'</b>')}</p>
+  <div class="acts"><button class="btn sm" data-a="bo" data-v="docs">${tr('docs')}</button><button class="btn sm" data-a="bo" data-v="reports">${tr('reports')}</button><button class="btn sm" data-a="bo" data-v="pays">${tr('pays')}</button></div>
+  <h3 style="margin-top:8px">${tr('catBreakdown')}</h3>${Object.entries(CATS).map(([k,c])=>{const n=D.pros.filter(p=>p.cat===k).length;return `<div class="brk" style="grid-template-columns:150px 1fr 30px"><span>${c.ic} ${catLabel(k)}</span><div class="bar"><i style="width:${n/D.pros.length*100}%;background:${c.c}"></i></div><b>${n}</b></div>`}).join('')}</div>
+  <div class="panel"><h3>${tr('recentActivity')}</h3>${D.log.map(l=>`<p style="padding:6px 0;border-top:1px solid var(--brd)">${esc(l)}</p>`).join('')}</div></div>`};
+VIEW.bo.pros=()=>{const f=S.proFilter,l=D.pros.filter(p=>f==='all'||p.status===f);return `<h2>${tr('prosTitle')}</h2><p class="lead">${tr('prosLead')}</p>
+ <div class="chips">${[['all',tr('fAll')],['active',tr('f_active')],['pending',tr('f_pending')],['suspended',tr('f_suspended')]].map(x=>`<button class="chip ${f===x[0]?'on':''}" data-a="proFilter" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
+ <div class="panel tw"><table><tr><th>${tr('th_name')}</th><th>${tr('th_cat')}</th><th>${tr('th_quartier')}</th><th>${tr('th_status')}</th><th>${tr('th_planCol')}</th><th>${tr('th_trust')}</th><th>${tr('th_actions')}</th></tr>${l.map(p=>`<tr><td><b>${esc(p.name)}</b></td><td>${catLabel(p.cat)}</td><td>${p.q}</td><td>${p.status==='active'?'<span class="pill p-ok">'+tr('st_active')+'</span>':p.status==='pending'?'<span class="pill p-warn">'+tr('st_pending')+'</span>':'<span class="pill p-bad">'+tr('st_suspended')+'</span>'}</td><td>${tr(PLANS[p.plan].n)}</td><td><b>${p.trust}</b></td>
+ <td style="white-space:nowrap"><button class="btn sm" data-a="open" data-id="${p.id}">${tr('btnFiche')}</button> <button class="btn sm" data-a="viewAs" data-id="${p.id}">${tr('btnViewPro')}</button> ${p.status==='active'?`<button class="btn sm bad" data-a="proStatus" data-id="${p.id}" data-s="suspended">${tr('btnSuspend')}</button>`:`<button class="btn sm ok" data-a="proStatus" data-id="${p.id}" data-s="active">${p.status==='pending'?tr('btnValidate'):tr('btnReactivate')}</button>`}</td></tr>`).join('')}</table></div>`};
+VIEW.bo.docs=()=>{const q=[];D.pros.forEach(p=>p.docs.forEach((d,i)=>{if(d.s==='pending')q.push([p,d,i])}));return `<h2>${tr('docsTitleBo')}</h2><p class="lead">${tr('docsLeadBo')}</p>`+(q.length?`<div class="panel tw"><table><tr><th>${tr('th_pro')}</th><th>${tr('th_doc')}</th><th>${tr('th_actions')}</th></tr>${q.map(([p,d,i])=>`<tr><td>${esc(p.name)}</td><td>${esc(d.t)}</td><td><button class="btn ok sm" data-a="docOk" data-id="${p.id}" data-i="${i}">${tr('btnValidate')}</button> <button class="btn bad sm" data-a="docKo" data-id="${p.id}" data-i="${i}">${tr('btnReject')}</button></td></tr>`).join('')}</table></div>`:`<div class="empty"><b>${tr('emptyDocsT')}</b>${tr('emptyDocsB')}</div>`)};
+VIEW.bo.reports=()=>{const l=D.reports;return `<h2>${tr('reportsTitle')}</h2><p class="lead">${tr('reportsLead')}</p>`+(l.length?`<div class="panel tw"><table><tr><th>${tr('th_pro')}</th><th>${tr('th_reason')}</th><th>${tr('th_by')}</th><th>${tr('th_status')}</th><th>${tr('th_actions')}</th></tr>${l.map(r=>`<tr><td>${esc(P(r.proId).name)}</td><td>${esc(r.why)}</td><td>${esc(r.by)}</td><td>${r.status==='open'?'<span class="pill p-warn">'+tr('open_')+'</span>':'<span class="pill p-gray">'+esc(r.res||tr('doneNoAction'))+'</span>'}</td><td>${r.status==='open'?`<button class="btn sm" data-a="repDismiss" data-id="${r.id}">${tr('dismiss')}</button> <button class="btn bad sm" data-a="repSuspend" data-id="${r.id}">${tr('suspendFiche')}</button>`:''}</td></tr>`).join('')}</table></div>`:`<div class="empty"><b>${tr('emptyReportsT')}</b></div>`)};
+VIEW.bo.pays=()=>{const l=D.pays;return `<h2>Paiements</h2><p class="lead">Enregistrez un paiement reçu en espèces ou en virement : la formule s'active et la facture est générée.</p><div class="acts" style="margin-top:0"><button class="btn pri" data-a="mpay">Enregistrer un paiement</button></div>
+ <div class="panel tw"><table><tr><th>${tr('th_date')}</th><th>${tr('th_pro')}</th><th>${tr('th_plan')}</th><th>${tr('th_amount')}</th><th>${tr('th_method')}</th><th>${tr('th_status')}</th><th>${tr('th_invoice')}</th></tr>${l.map(x=>`<tr><td>${x.date}</td><td>${esc(P(x.proId).name)}</td><td>${tr(PLANS[x.plan].n)}</td><td>${money(x.amount)}</td><td>${x.method}</td><td>${x.status==='confirmed'?'<span class="pill p-ok">'+tr('paid')+'</span>':`<span class="pill p-warn">${tr('pendingConfirm')}</span> <button class="btn ok sm" data-a="payOk" data-id="${x.id}">${tr('btnConfirm')}</button>`}</td><td>${x.inv||'—'}</td></tr>`).join('')}</table></div>`};
+VIEW.bo.users=()=>`<h2>${tr('usersTitle')}</h2><p class="lead">${tr('usersLead')}</p><div class="panel tw"><table><tr><th>${tr('th_name')}</th><th>${tr('th_phone')}</th><th>${tr('th_since')}</th><th>${tr('th_status')}</th><th></th></tr>${D.users.map(u=>`<tr><td>${esc(u.name)}</td><td>${u.tel}</td><td>${u.since}</td><td>${u.status==='active'?'<span class="pill p-ok">'+tr('st_active')+'</span>':'<span class="pill p-bad">'+tr('st_suspended')+'</span>'}</td><td><button class="btn sm ${u.status==='active'?'bad':'ok'}" data-a="userToggle" data-id="${u.id}">${u.status==='active'?tr('btnSuspend'):tr('btnReactivate')}</button></td></tr>`).join('')}</table></div>`;
+VIEW.admin=VIEW.bo;
+
+/* ============ actions ============ */
+const A={
+ login(d){S.role=d.role;S.space=d.role==='admin'?'bo':d.role;S.proId=1;render();scrollTo(0,0)},
+ logout(){S.role=null;S.space=null;closeModal();render()},
+ lang(d){setLang(d.v)},
+ showRoles(){document.querySelector('.login')?.scrollIntoView({behavior:'smooth',block:'start'})},
+ cityPick(d){if(d.v!=='kenitra'){toast(tr('soonCity'));return}S.city=d.v;render()},
+ chipSearch(d){S.filters.q=d.v;S.searched=true;if(!S.role){S.role='client';S.space='client'}S.view.client='search';render();scrollTo(0,0)},
+ heroSearch(){const q=document.getElementById('hq');const city=document.getElementById('hcity');
+   if(city&&city.value!=='kenitra'){toast(tr('soonCity'));return}
+   S.filters.q=q?q.value:'';S.searched=true;if(!S.role){S.role='client';S.space='client'}S.view.client='search';render();scrollTo(0,0)},
+ space(d){S.space=d.v;render()},
+ nav(d){S.view[S.space]=d.v;render();scrollTo(0,0)},
+ bo(d){S.view.bo=d.v;render()},
+ cat(d){S.filters.cat=d.v;S.searched=true;render()},
+ fav(d,e){const id=+d.id;e.stopPropagation();FAVS.has(id)?FAVS.delete(id):FAVS.add(id);saveFavs();toast(FAVS.has(id)?'Ajouté aux favoris':'Retiré des favoris');
+   if(S.modal)openModal(ficheModal(id));
+   if(S.space==='client'){S.view.client==='search'?(renderResults(),updNav()):render()}},
+ open(d){const p=P(d.id);p.stats.views++;openModal(ficheModal(d.id))},
+ close(){closeModal()},
+ ovclose(d,e){if(e.target.classList.contains('ov'))closeModal()},
+ wa(d){P(d.id).stats.wa++},call(d){P(d.id).stats.calls++},
+ mquote(d){openModal(formModal('quote',d.id))},mreview(d){openModal(formModal('review',d.id))},mreport(d){openModal(formModal('report',d.id))},mpay(){openModal(formModal('pay'))},
+ sendQuote(d){const n=$('#fq-need').value.trim();if(!n){toast('Décrivez votre besoin');return}
+   D.leads.unshift({id:Date.now(),proId:+d.id,client:'Vous (vérifié)',need:n,zone:$('#fq-zone').value,urg:$('#fq-urg').value,status:'new'});log('Nouvelle demande de devis pour '+P(d.id).name);closeModal();toast('Demande envoyée à '+P(d.id).name)},
+ sendReview(d){if($('#fr-o').value!=='1234'){toast('Code SMS incorrect (démo : 1234)');return}
+   const p=P(d.id);p.reviews.unshift({id:'r'+Date.now(),a:'Vous',r:+$('#fr-r').value,t:$('#fr-t').value.trim()||'Sans commentaire.',reply:'',otp:true,d:''});recalc(p);log('Nouvel avis vérifié sur '+p.name);openModal(ficheModal(d.id));if(S.view.client==='search')renderResults();toast('Avis publié')},
+ sendReport(d){D.reports.unshift({id:Date.now(),proId:+d.id,by:'Client',why:$('#fp-w').value+($('#fp-t').value?' — '+$('#fp-t').value:''),status:'open'});log('Signalement reçu sur '+P(d.id).name);closeModal();toast('Signalement envoyé à la modération')},
+ sendPay(){const id=+$('#fa-p').value,pl=$('#fa-pl').value,p=P(id);D.pays.unshift({id:Date.now(),proId:id,plan:pl,amount:PLANS[pl].price,method:$('#fa-m').value,status:'confirmed',date:today(),inv:'F-2026-'+String(D.pays.length+1).padStart(4,'0')});p.plan=pl;recalc(p);log(p.name+' passe au plan '+PLANS[pl].n);closeModal();render();toast('Paiement enregistré, formule activée')},
+ payOk(d){const x=D.pays.find(y=>y.id==d.id);x.status='confirmed';x.inv='F-2026-'+String(D.pays.length).padStart(4,'0');const p=P(x.proId);p.plan=x.plan;recalc(p);log('Paiement confirmé pour '+p.name);render();toast('Paiement confirmé')},
+ choosePlan(d){const p=P(S.proId);if(D.pays.some(x=>x.proId==p.id&&x.status==='pending')){toast('Une demande est déjà en attente');return}
+   D.pays.unshift({id:Date.now(),proId:p.id,plan:d.plan,amount:PLANS[d.plan].price,method:'Espèces',status:'pending',date:today(),inv:''});log(p.name+' demande le plan '+PLANS[d.plan].n);render();toast('Demande envoyée : un commercial confirmera votre paiement')},
+ saveFiche(){const p=P(S.proId);p.name=$('#e-name').value.trim()||p.name;p.desc=$('#e-desc').value;p.hours=$('#e-hours').value;p.tarifs=$('#e-tarifs').value;p.phone=$('#e-phone').value;p.open=$('#e-open').checked;recalc(p);render();toast('Modifications enregistrées')},
+ upload(){const p=P(S.proId);const t=['Attestation d\'assurance','Diplôme professionnel','Autorisation communale'].find(x=>!p.docs.some(d=>d.t===x))||'Document complémentaire '+(p.docs.length+1);p.docs.push({t,s:'pending'});recalc(p);log(p.name+' a envoyé un document');render();toast('Document envoyé, en cours de vérification')},
+ reply(d){const v=$('#rp-'+d.id).value.trim();if(!v)return;const p=P(S.proId),r=p.reviews.find(x=>x.id===d.id);r.reply=v;log(p.name+' a répondu à un avis');render();toast('Réponse publiée')},
+ leadOk(d){D.leads.find(l=>l.id==d.id).status='accepted';render();toast('Demande acceptée')},leadNo(d){D.leads.find(l=>l.id==d.id).status='declined';render()},
+ proFilter(d){S.proFilter=d.v;render()},
+ proStatus(d){const p=P(d.id);p.status=d.s;log(p.name+' : '+(d.s==='active'?'activé':'suspendu'));render();toast(p.name+(d.s==='active'?' est visible':' est suspendu'))},
+ viewAs(d){S.proId=+d.id;S.space='pro';S.view.pro='dash';render();scrollTo(0,0)},
+ docOk(d){const p=P(d.id);p.docs[d.i].s='approved';recalc(p);log('Document validé pour '+p.name);render();toast('Document validé, Trust Score mis à jour')},
+ docKo(d){const why=prompt('Motif du rejet (obligatoire) :');if(!why)return;const p=P(d.id);p.docs[d.i].s='rejected';p.docs[d.i].why=why;recalc(p);log('Document rejeté pour '+p.name);render();toast('Document rejeté, le professionnel est prévenu')},
+ repDismiss(d){const r=D.reports.find(x=>x.id==d.id);r.status='done';r.res='Sans suite';render()},
+ repSuspend(d){const r=D.reports.find(x=>x.id==d.id);r.status='done';r.res='Fiche suspendue';P(r.proId).status='suspended';log(P(r.proId).name+' suspendu après signalement');render();toast('Fiche suspendue')},
+ userToggle(d){const u=D.users.find(x=>x.id==d.id);u.status=u.status==='active'?'suspended':'active';render()}
+};
+function updNav(){const b=document.querySelector('.subnav [data-v="favs"]');if(b)b.innerHTML='Mes favoris'+(FAVS.size?`<span class="cnt">${FAVS.size}</span>`:'')}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a;if(t.tagName==='A'&&(a==='wa'||a==='call')){A[a](t.dataset,e);return}
+  if(A[a]){A[a](t.dataset,e)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.modal)closeModal();
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.row[data-a]')){e.preventDefault();e.target.click()}});
+document.addEventListener('input',e=>{const f=e.target.dataset.f;if(f==='q'){S.filters.q=e.target.value;
+  if(!S.searched&&e.target.value.trim()){S.searched=true;const id=e.target.id;render();const inp=document.getElementById(id);if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}}
+  else{renderResults()}}});
+document.addEventListener('change',e=>{const f=e.target.dataset.f;if(!f)return;const v=e.target.type==='checkbox'?e.target.checked:e.target.value;
+  if(f==='asPro'){S.proId=+v;render();return}
+  S.filters[f]=(f==='min')?+v:v;renderResults()});
+render();
+</script>
+</body>
+</html>

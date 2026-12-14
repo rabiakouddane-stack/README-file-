@@ -31,7 +31,9 @@ h1, h2, h3 { font-family: var(--title); font-style: italic; font-weight: 700; li
 .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
 .top { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(8px); background: color-mix(in srgb, var(--bg) 85%, transparent); border-bottom: 1px solid var(--line); }
 .top .wrap { display: flex; align-items: center; gap: 16px; height: 56px; }
-.logo { font-family: var(--title); font-style: italic; font-weight: 700; font-size: 1.5rem; text-decoration: none; color: var(--brand); }
+.logo { display: flex; align-items: center; gap: 10px; font-family: var(--title); font-style: italic; font-weight: 700; font-size: 1.55rem; text-decoration: none; color: var(--fg); }
+.logo img { border-radius: 9px; }
+.logo b { color: var(--brand); }
 .nav { display: flex; gap: 14px; margin-left: auto; font-size: .92rem; }
 .nav a { text-decoration: none; color: var(--muted); }
 .nav a:hover { color: var(--fg); }

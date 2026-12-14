@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="3afak">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#17175e"/>
+      <stop offset="1" stop-color="#3a44ee"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="120" fill="#17175e"/>
+  <!-- Épingle : « Trouve » -->
+  <path d="M256 92C168 92 108 156 108 238c0 92 104 162 148 198 44-36 148-106 148-198 0-82-60-146-148-146z" fill="#fff"/>
+  <!-- Coche : « Vérifie » -->
+  <path d="M190 240l46 44 88-92" fill="none" stroke="#3a44ee" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Étincelle : « Agis » -->
+  <path d="M404 64c6 30 14 38 44 44-30 6-38 14-44 44-6-30-14-38-44-44 30-6 38-14 44-44z" fill="#ffffff"/>
+</svg>

@@ -1,0 +1,45 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
+:root{--blue:#3a44ee;--navy:#17175e;--lime:#e3ef9c;--peach:#f1c3a3;--lav:#bfaaf3}
+*{box-sizing:border-box}body{margin:0;width:1400px;background:#f7f6f3;font-family:"DM Sans",system-ui,sans-serif;color:var(--navy)}
+.board{padding:56px;display:grid;grid-template-columns:1.1fr 1fr;gap:28px}
+.card{background:#fff;border-radius:32px;padding:40px;box-shadow:0 10px 30px rgba(23,23,94,.08)}
+.dark{background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff}
+h1{font:italic 700 20px Georgia,serif;letter-spacing:.12em;text-transform:uppercase;margin:0 0 24px;opacity:.6}
+.lock{display:flex;align-items:center;gap:26px}
+.lock img{width:120px;height:120px}
+.word{font:italic 700 104px/1 Georgia,"Times New Roman",serif;letter-spacing:-.02em}
+.word b{color:var(--blue);font-weight:700}.dark .word b{color:var(--lime)}
+.ar{font:600 34px system-ui,sans-serif;direction:rtl;opacity:.75;margin-top:6px}
+.tag{font:600 22px system-ui,sans-serif;margin-top:14px;opacity:.8}
+.big{display:grid;place-items:center;grid-row:span 3}
+.big img{width:380px;height:380px;filter:drop-shadow(0 20px 40px rgba(23,23,94,.25))}
+.sizes{display:flex;align-items:flex-end;gap:22px}
+.sizes img:nth-child(1){width:96px}.sizes img:nth-child(2){width:64px}.sizes img:nth-child(3){width:40px}.sizes img:nth-child(4){width:24px}
+.dots{display:flex;gap:16px;margin-top:8px}.dots div{text-align:center;font:600 13px system-ui}
+.dots span{display:block;width:72px;height:72px;border-radius:50%;margin-bottom:8px}
+.meaning{display:flex;gap:14px;margin-top:22px}.meaning div{flex:1;border-radius:20px;padding:14px 16px;font:600 17px system-ui}
+.meaning small{display:block;font-weight:400;opacity:.75;margin-top:4px}
+</style></head><body><div class="board">
+<div class="card"><h1>Logo principal</h1>
+ <div class="lock"><img src="3afak-icone.svg"><div><div class="word"><b>3</b>afak</div><div class="ar">عفاك</div></div></div>
+ <div class="tag">Trouve. Vérifie. Agis.</div>
+ <div class="meaning">
+  <div style="background:#e8e9ff">📍 Épingle<small>Trouve</small></div>
+  <div style="background:var(--lime)">✓ Coche<small>Vérifie</small></div>
+  <div style="background:var(--peach)">✦ Étincelle<small>Agis</small></div>
+ </div></div>
+<div class="card big" style="background:#ecebff"><img src="3afak-icone.svg"></div>
+<div class="card dark"><h1>Sur fond sombre</h1>
+ <div class="lock"><img src="3afak-icone.svg" style="box-shadow:0 0 0 3px rgba(255,255,255,.25);border-radius:28px"><div><div class="word"><b>3</b>afak</div><div class="ar">عفاك</div></div></div></div>
+<div class="card"><h1>Tailles & monochrome</h1>
+ <div class="sizes"><img src="3afak-icone.svg"><img src="3afak-icone.svg"><img src="3afak-icone.svg"><img src="3afak-icone.svg"><img src="3afak-icone-mono.svg" style="width:96px;margin-left:30px"></div></div>
+<div class="card" style="grid-column:span 2"><h1>Palette</h1>
+ <div class="dots">
+  <div><span style="background:#3a44ee"></span>Bleu électrique<br>#3A44EE</div>
+  <div><span style="background:#17175e"></span>Bleu nuit<br>#17175E</div>
+  <div><span style="background:#e3ef9c"></span>Vert anis<br>#E3EF9C</div>
+  <div><span style="background:#f1c3a3"></span>Pêche<br>#F1C3A3</div>
+  <div><span style="background:#bfaaf3"></span>Lavande<br>#BFAAF3</div>
+  <div style="margin-left:auto;text-align:left;align-self:center"><div style="font:italic 700 56px Georgia,serif">Aa</div><div style="font:700 56px system-ui;color:#3a44ee">Aa</div></div>
+ </div></div>
+</div></body></html>

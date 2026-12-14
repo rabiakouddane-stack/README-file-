@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "3afak — Trouve. Vérifie. Agis.",
   description: "La plateforme marocaine de confiance pour trouver et vérifier un professionnel. Trust Score public, avis OTP, Lokaly AI en Darija.",
   manifest: "/manifest.webmanifest",
+  icons: { icon: "/icon.svg", apple: "/icon.svg" },
 };
 
 export const viewport: Viewport = { themeColor: "#3a44ee", width: "device-width", initialScale: 1 };
@@ -16,7 +17,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <header className="top">
           <div className="wrap">
-            <Link href="/" className="logo">3afak</Link>
+            <Link href="/" className="logo" aria-label="3afak, accueil">
+              <img src="/icon.svg" alt="" width={34} height={34} />
+              <span><b>3</b>afak</span>
+            </Link>
             <nav className="nav">
               <Link href="/#lokaly">Lokaly AI</Link>
               <Link href="/#admin">Démarches</Link>

@@ -6,13 +6,13 @@ import { analyzeReviewLocally } from "../lib/fraud.ts";
 import { localLokaly } from "../lib/lokaly.ts";
 
 test("Trust Score applique la formule publique 30/25/25/10/10", () => {
-  assert.equal(trustScore({ certificats: 100, terrain: 100, avisOtp: 100, reactivite: 100, rse: 100 }), 100);
-  assert.equal(trustScore({ certificats: 100, terrain: 0, avisOtp: 0, reactivite: 0, rse: 0 }), 30);
-  assert.equal(trustScore({ certificats: 0, terrain: 0, avisOtp: 0, reactivite: 100, rse: 100 }), 20);
+  assert.equal(trustScore({ certificats: 100, terrain: 100, avisOtp: 100, reactivite: 100, anciennete: 100 }), 100);
+  assert.equal(trustScore({ certificats: 100, terrain: 0, avisOtp: 0, reactivite: 0, anciennete: 0 }), 30);
+  assert.equal(trustScore({ certificats: 0, terrain: 0, avisOtp: 0, reactivite: 100, anciennete: 100 }), 20);
 });
 
 test("Le coach IA vise la composante au plus fort gain", () => {
-  const t = bestImprovement({ certificats: 100, terrain: 0, avisOtp: 90, reactivite: 90, rse: 90 });
+  const t = bestImprovement({ certificats: 100, terrain: 0, avisOtp: 90, reactivite: 90, anciennete: 90 });
   assert.equal(t.key, "terrain");
   assert.equal(t.gain, 25);
 });

@@ -16,7 +16,7 @@ export interface TrustComponents {
   terrain: number; // visite Inspecteur Mystère (Niveau 3)
   avisOtp: number; // avis vérifiés par OTP (Niveau 2)
   reactivite: number; // délai et taux de réponse
-  rse: number; // accessibilité, CNSS, prix transparent
+  anciennete: number; // durée de présence active sur la plateforme
 }
 
 export interface Review {

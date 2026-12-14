@@ -29,7 +29,7 @@ export const PROS: Pro[] = [
     badges: ["Inscription à l'Ordre vérifiée", "Vérifié 3afak"],
     plan: "Pro",
     lastInspection: "2026-10-18",
-    trust: { certificats: 100, terrain: 88, avisOtp: 91, reactivite: 80, rse: 70 },
+    trust: { certificats: 100, terrain: 88, avisOtp: 91, reactivite: 80, anciennete: 70 },
     reviews: [
       { author: "Karim B.", date: "2026-11-02", rating: 5, text: "Tbiba kat sme3 mzyan, ma kanch tsnna bzaf. Ponctuelle.", otpVerified: true },
       { author: "Nadia E.", date: "2026-10-21", rating: 4, text: "Très à l'écoute, explications claires. Petit retard de 15 min.", otpVerified: true },
@@ -50,7 +50,7 @@ export const PROS: Pro[] = [
     availableNow: false,
     badges: ["Inscription à l'Ordre vérifiée", "Stérilisation vérifiée"],
     plan: "Vérifié",
-    trust: { certificats: 100, terrain: 0, avisOtp: 84, reactivite: 65, rse: 60 },
+    trust: { certificats: 100, terrain: 0, avisOtp: 84, reactivite: 65, anciennete: 60 },
     reviews: [
       { author: "Youssef M.", date: "2026-09-12", rating: 4, text: "Matériel propre, stérilisation devant moi. Un peu cher.", otpVerified: true },
     ],
@@ -71,7 +71,7 @@ export const PROS: Pro[] = [
     badges: ["Assurance RC Pro vérifiée", "Respect du devis"],
     plan: "Pro",
     lastInspection: "2026-09-30",
-    trust: { certificats: 80, terrain: 82, avisOtp: 89, reactivite: 95, rse: 55 },
+    trust: { certificats: 80, terrain: 82, avisOtp: 89, reactivite: 95, anciennete: 55 },
     reviews: [
       { author: "Imane T.", date: "2026-11-20", rating: 5, text: "Ja f sa3a, sla7 lfuite w n9a lblassa. Le devis a été respecté.", otpVerified: true },
       { author: "Omar R.", date: "2026-10-05", rating: 4, text: "Rapide et honnête sur le prix.", otpVerified: true },
@@ -92,7 +92,7 @@ export const PROS: Pro[] = [
     availableNow: false,
     badges: [],
     plan: "Gratuit",
-    trust: { certificats: 40, terrain: 0, avisOtp: 62, reactivite: 50, rse: 30 },
+    trust: { certificats: 40, terrain: 0, avisOtp: 62, reactivite: 50, anciennete: 30 },
     reviews: [
       { author: "Hicham L.", date: "2026-08-14", rating: 3, text: "Travail correct mais arrivé avec 2h de retard.", otpVerified: true },
     ],
@@ -113,7 +113,7 @@ export const PROS: Pro[] = [
     badges: ["Qualité & Hygiène vérifiées", "Prix transparent"],
     plan: "Pro",
     lastInspection: "2026-11-08",
-    trust: { certificats: 85, terrain: 92, avisOtp: 87, reactivite: 78, rse: 75 },
+    trust: { certificats: 85, terrain: 92, avisOtp: 87, reactivite: 78, anciennete: 75 },
     reviews: [
       { author: "Sara K.", date: "2026-11-25", rating: 5, text: "Sber3u lmegass 9damna, nqiya bzaf. Je recommande.", otpVerified: true },
     ],
@@ -133,7 +133,7 @@ export const PROS: Pro[] = [
     availableNow: true,
     badges: [],
     plan: "Gratuit",
-    trust: { certificats: 30, terrain: 0, avisOtp: 70, reactivite: 60, rse: 40 },
+    trust: { certificats: 30, terrain: 0, avisOtp: 70, reactivite: 60, anciennete: 40 },
     reviews: [
       { author: "Ayoub Z.", date: "2026-10-30", rating: 4, text: "Bonne coupe, ambiance sympa.", otpVerified: true },
     ],
@@ -154,7 +154,7 @@ export const PROS: Pro[] = [
     badges: ["Autorisation ONSSA vérifiée", "Hygiène niveau 3", "Accès PMR"],
     plan: "Pro",
     lastInspection: "2026-11-15",
-    trust: { certificats: 100, terrain: 90, avisOtp: 86, reactivite: 72, rse: 85 },
+    trust: { certificats: 100, terrain: 90, avisOtp: 86, reactivite: 72, anciennete: 85 },
     reviews: [
       { author: "Mehdi A.", date: "2026-12-01", rating: 5, text: "Tajine frais, cuisine visible et propre.", otpVerified: true },
       { author: "Laila F.", date: "2026-11-11", rating: 4, text: "Makla bnina, service chwiya bti2.", otpVerified: true },
@@ -175,7 +175,7 @@ export const PROS: Pro[] = [
     availableNow: true,
     badges: [],
     plan: "Gratuit",
-    trust: { certificats: 20, terrain: 0, avisOtp: 55, reactivite: 40, rse: 20 },
+    trust: { certificats: 20, terrain: 0, avisOtp: 55, reactivite: 40, anciennete: 20 },
     reviews: [
       { author: "Anonyme", date: "2026-07-02", rating: 2, text: "Pas très propre côté cuisine.", otpVerified: true },
     ],

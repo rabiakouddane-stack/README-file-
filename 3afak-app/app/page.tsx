@@ -51,7 +51,7 @@ export default function Home() {
       <section className="section">
         <div className="wrap">
           <h2>Les mieux notés du quartier</h2>
-          <p className="muted">Classés uniquement par Trust Score : 30% certificats · 25% terrain · 25% avis OTP · 10% réactivité · 10% RSE.</p>
+          <p className="muted">Classés uniquement par Trust Score : 30% certificats · 25% terrain · 25% avis OTP · 10% réactivité · 10% ancienneté.</p>
           <div className="grid">
             {top.map((p) => (
               <ProCard key={p.id} pro={p} />

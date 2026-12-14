@@ -8,6 +8,7 @@ et le prototype de **3afak**, la plateforme marocaine de confiance (« Trouve. V
 | Fichier / dossier              | Rôle                                                       |
 |--------------------------------|------------------------------------------------------------|
 | `index.html`                   | Page d'accueil qui affiche « Bonjour ! »                   |
+| `3afak.html`                   | **L'application 3afak en un seul fichier** : s'ouvre dans n'importe quel navigateur, sans installation (Lokaly AI en mode règles) |
 | `3afak-app/`                   | Prototype 3afak (Next.js) avec Lokaly AI et l'anti-fake IA — voir son [README](3afak-app/README.md) |
 | `docs/strategie-ia-3afak.md`   | Stratégie IA de 3afak : tendances 2026, coûts, feuille de route |
 | `README.md`                    | Présentation du projet (ce fichier)                        |

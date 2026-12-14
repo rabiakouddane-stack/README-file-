@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a44ee">
+<title>3afak — Trouve. Vérifie. Agis.</title>
+<meta name="description" content="La plateforme marocaine de confiance pour trouver et vérifier un professionnel. Trust Score public, avis OTP, Lokaly AI en Darija.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%20role%3D%22img%22%20aria-label%3D%223afak%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2317175e%22%2F%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%233a44ee%22%2F%3E%20%3C%2FlinearGradient%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22120%22%20fill%3D%22url(%23bg)%22%2F%3E%20%3C!--%20%C3%89pingle%20%3A%20%C2%AB%20Trouve%20%C2%BB%20--%3E%20%3Cpath%20d%3D%22M256%2092C168%2092%20108%20156%20108%20238c0%2092%20104%20162%20148%20198%2044-36%20148-106%20148-198%200-82-60-146-148-146z%22%20fill%3D%22%23fff%22%2F%3E%20%3C!--%20Coche%20%3A%20%C2%AB%20V%C3%A9rifie%20%C2%BB%20--%3E%20%3Cpath%20d%3D%22M190%20240l46%2044%2088-92%22%20fill%3D%22none%22%20stroke%3D%22%233a44ee%22%20stroke-width%3D%2240%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C!--%20%C3%89tincelle%20%3A%20%C2%AB%20Agis%20%C2%BB%20--%3E%20%3Cpath%20d%3D%22M404%2064c6%2030%2014%2038%2044%2044-30%206-38%2014-44%2044-6-30-14-38-44-44%2030-6%2038-14%2044-44z%22%20fill%3D%22%23e3ef9c%22%2F%3E%20%3C%2Fsvg%3E">
+<style>
+:root {
+  /* Palette 3afak */
+  --blue: #3a44ee;      /* bleu électrique */
+  --navy: #17175e;      /* bleu nuit */
+  --lime: #e3ef9c;      /* vert anis */
+  --peach: #f1c3a3;     /* pêche */
+  --lavender: #bfaaf3;  /* lavande */
+
+  --bg: #f7f6f3;
+  --card: #ffffff;
+  --fg: var(--navy);
+  --muted: #6b6b8a;
+  --line: #ebe9f2;
+  --brand: var(--blue);
+  --brand-2: var(--blue);
+  --ok: #3a44ee;
+  --warn: #c9774a;
+  --bad: #d64545;
+  --shadow: 0 8px 24px rgba(23, 23, 94, .08), 0 2px 6px rgba(23, 23, 94, .05);
+  --radius: 22px;
+  --title: "Playfair Display", Georgia, "Times New Roman", serif;
+  --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0e0e33; --card: #17175e; --fg: #f4f3ff; --muted: #a9a8d6; --line: #2a2a78; --brand: #6b73ff; --brand-2: #8d93ff; --ok: #8d93ff; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--body); line-height: 1.5; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--title); font-style: italic; font-weight: 700; line-height: 1.15; margin: 0 0 .5rem; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+.top { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(8px); background: color-mix(in srgb, var(--bg) 85%, transparent); border-bottom: 1px solid var(--line); }
+.top .wrap { display: flex; align-items: center; gap: 16px; height: 56px; }
+.logo { display: flex; align-items: center; gap: 10px; font-family: var(--title); font-style: italic; font-weight: 700; font-size: 1.55rem; text-decoration: none; color: var(--fg); }
+.logo img { border-radius: 9px; }
+.logo b { color: var(--brand); }
+.nav { display: flex; gap: 14px; margin-left: auto; font-size: .92rem; }
+.nav a { text-decoration: none; color: var(--muted); }
+.nav a:hover { color: var(--fg); }
+.hero { background: radial-gradient(circle at 85% 10%, rgba(191,170,243,.55), transparent 40%), radial-gradient(circle at 10% 100%, rgba(227,239,156,.35), transparent 35%), linear-gradient(135deg, var(--navy), var(--blue)); color: #fff; border-radius: 0 0 32px 32px; padding: 44px 0 36px; }
+.hero h1 em { font-style: normal; font-family: var(--body); color: var(--lime); }
+.palette { display: flex; gap: 8px; margin: 0 0 14px; }
+.palette span { width: 18px; height: 18px; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255,255,255,.35); }
+.hero h1 { font-size: clamp(2rem, 6vw, 3.2rem); }
+.hero p { opacity: .9; margin: 0 0 1rem; }
+.arabic { font-family: system-ui, sans-serif; direction: rtl; }
+.search { display: flex; gap: 8px; background: #fff; border-radius: 18px; padding: 8px; box-shadow: var(--shadow); }
+.search input { flex: 1; border: 0; outline: none; font-size: 1rem; padding: 10px; color: #17175e; background: transparent; }
+.btn { border: 0; border-radius: 14px; padding: 10px 16px; font-weight: 600; cursor: pointer; background: var(--brand); color: #fff; text-decoration: none; display: inline-block; font-size: .95rem; }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+.btn.wa { background: #1fa855; }
+.btn:disabled { opacity: .5; cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.chip { background: rgba(255,255,255,.14); color: inherit; border: 1px solid rgba(255,255,255,.3); border-radius: 999px; padding: 4px 12px; font-size: .85rem; cursor: pointer; }
+.section { padding: 28px 0; }
+.grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); transition: transform .15s ease, box-shadow .15s ease; }
+a.card:hover { transform: translateY(-2px); box-shadow: 0 14px 30px rgba(23, 23, 94, .12); }
+.cat { text-decoration: none; display: flex; gap: 14px; align-items: center; }
+.cat .icon { font-size: 1.5rem; width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; background: var(--c); flex: none; }
+.cat strong { font-size: 1.05rem; }
+.muted { color: var(--muted); font-size: .9rem; }
+.row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.score { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; font-weight: 800; color: #fff; flex: none; }
+.score.high { background: var(--blue); } .score.mid { background: var(--lavender); color: var(--navy); } .score.low { background: var(--line); color: var(--muted); }
+.badge { display: inline-block; font-size: .75rem; font-weight: 600; border-radius: 999px; padding: 3px 10px; background: var(--lime); color: #17175e; margin: 2px 4px 2px 0; }
+.badge.plan { background: var(--lavender); color: #17175e; }
+.badge.peach { background: var(--peach); color: #17175e; }
+.bar { height: 8px; background: var(--line); border-radius: 999px; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: linear-gradient(90deg, var(--blue), var(--lavender)); border-radius: 999px; }
+.trust-row { display: grid; grid-template-columns: 170px 1fr 70px; gap: 10px; align-items: center; font-size: .9rem; margin: 6px 0; }
+.chat { display: flex; flex-direction: column; gap: 10px; max-height: 460px; overflow-y: auto; padding: 4px; }
+.msg { padding: 10px 14px; border-radius: 14px; white-space: pre-wrap; max-width: 85%; }
+.msg.user { align-self: flex-end; background: var(--brand); color: #fff; }
+.msg.assistant { align-self: flex-start; background: color-mix(in srgb, var(--lavender) 22%, var(--card)); }
+.msg { border-radius: 18px; }
+.chat-form { display: flex; gap: 8px; margin-top: 10px; }
+.chat-form input, textarea, select { flex: 1; border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 10px; padding: 10px; font: inherit; }
+textarea { width: 100%; min-height: 90px; }
+.pill { font-size: .75rem; padding: 2px 8px; border-radius: 6px; background: var(--line); }
+.verdict-publier { color: var(--ok); } .verdict-relecture { color: var(--warn); } .verdict-bloquer { color: var(--bad); }
+.notice { background: color-mix(in srgb, var(--peach) 40%, var(--card)); border: 0; border-radius: 16px; padding: 10px 14px; font-size: .9rem; }
+ol.steps li { margin: 8px 0; }
+footer { padding: 30px 0; color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line); margin-top: 30px; }
+@media (max-width: 600px) { .trust-row { grid-template-columns: 1fr 60px; } .trust-row .bar { grid-column: 1 / -1; order: 3; } .nav { gap: 10px; font-size: .82rem; } }
+
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="#/" class="logo" aria-label="3afak, accueil"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%20role%3D%22img%22%20aria-label%3D%223afak%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2317175e%22%2F%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%233a44ee%22%2F%3E%20%3C%2FlinearGradient%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22120%22%20fill%3D%22url(%23bg)%22%2F%3E%20%3C!--%20%C3%89pingle%20%3A%20%C2%AB%20Trouve%20%C2%BB%20--%3E%20%3Cpath%20d%3D%22M256%2092C168%2092%20108%20156%20108%20238c0%2092%20104%20162%20148%20198%2044-36%20148-106%20148-198%200-82-60-146-148-146z%22%20fill%3D%22%23fff%22%2F%3E%20%3C!--%20Coche%20%3A%20%C2%AB%20V%C3%A9rifie%20%C2%BB%20--%3E%20%3Cpath%20d%3D%22M190%20240l46%2044%2088-92%22%20fill%3D%22none%22%20stroke%3D%22%233a44ee%22%20stroke-width%3D%2240%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C!--%20%C3%89tincelle%20%3A%20%C2%AB%20Agis%20%C2%BB%20--%3E%20%3Cpath%20d%3D%22M404%2064c6%2030%2014%2038%2044%2044-30%206-38%2014-44%2044-6-30-14-38-44-44%2030-6%2038-14%2044-44z%22%20fill%3D%22%23e3ef9c%22%2F%3E%20%3C%2Fsvg%3E" alt="" width="34" height="34"><span><b>3</b>afak</span></a>
+    <nav class="nav">
+      <a href="#/lokaly">Lokaly AI</a>
+      <a href="#/admin">Démarches</a>
+      <a href="#/ia">Labo IA</a>
+    </nav>
+  </div>
+</header>
+<div id="app"></div>
+<footer>
+  <div class="wrap">
+    Prototype 3afak · Kénitra (Mimosas) · Données de démonstration, professionnels fictifs.
+    Le Trust Score ne s'achète pas : le classement organique ne dépend jamais d'un abonnement.
+    <br>Version autonome : Lokaly AI et l'anti-fake fonctionnent ici en mode règles (sans IA en ligne).
+  </div>
+</footer>
+<script>
+"use strict";var A3=(()=>{var b=Object.defineProperty;var D=Object.getOwnPropertyDescriptor;var R=Object.getOwnPropertyNames;var I=Object.prototype.hasOwnProperty;var P=(r,e)=>{for(var t in e)b(r,t,{get:e[t],enumerable:!0})},M=(r,e,t,s)=>{if(e&&typeof e=="object"||typeof e=="function")for(let a of R(e))!I.call(r,a)&&a!==t&&b(r,a,{get:()=>e[a],enumerable:!(s=D(e,a))||s.enumerable});return r};var q=r=>M(b({},"__esModule",{value:!0}),r);var B={};P(B,{ADMIN_GUIDES:()=>m,CATEGORIES:()=>v,PROS:()=>p,TRUST_LABELS:()=>x,TRUST_WEIGHTS:()=>d,analyzeReviewLocally:()=>k,bestImprovement:()=>j,getCategory:()=>S,getGuide:()=>w,getPro:()=>y,localLokaly:()=>T,proScore:()=>f,searchGuides:()=>h,searchPros:()=>g,trustLevel:()=>A});var v=[{id:"sante",label:"Sant\xE9",darija:"S7a \xB7 \u0635\u062D\u0629",icon:"\u{1FA7A}",color:"#c9ccff"},{id:"artisanat",label:"Artisanat & BTP",darija:"7rayfiya \xB7 \u062D\u0631\u0641\u064A\u064A\u0646",icon:"\u{1F527}",color:"#e3ef9c"},{id:"beaute",label:"Beaut\xE9 & Bien-\xEAtre",darija:"Zin \xB7 \u0632\u064A\u0646",icon:"\u2702\uFE0F",color:"#bfaaf3"},{id:"restauration",label:"Restauration",darija:"Makla \xB7 \u0645\u0627\u0643\u0644\u0629",icon:"\u{1F37D}\uFE0F",color:"#f1c3a3"},{id:"admin",label:"Admin marocaine",darija:"Lwra9 \xB7 \u0644\u0648\u0631\u0627\u0642",icon:"\u{1F3DB}\uFE0F",color:"#dcdcf0"}],p=[{id:"dr-benali",name:"Dr Salma Benali",category:"sante",specialty:"M\xE9decin g\xE9n\xE9raliste",keywords:["medecin","tbib","docteur","generaliste","consultation","fievre","sskhana"],quartier:"Mimosas",ville:"K\xE9nitra",phone:"+212 600 000 001",languages:["Darija","Fran\xE7ais","Arabe"],priceHint:"Consultation ~250 MAD \xB7 CNSS accept\xE9e",hours:"Lun\u2013Sam 9h\u201319h",availableNow:!0,badges:["Inscription \xE0 l'Ordre v\xE9rifi\xE9e","V\xE9rifi\xE9 3afak"],plan:"Pro",lastInspection:"2026-10-18",trust:{certificats:100,terrain:88,avisOtp:91,reactivite:80,rse:70},reviews:[{author:"Karim B.",date:"2026-11-02",rating:5,text:"Tbiba kat sme3 mzyan, ma kanch tsnna bzaf. Ponctuelle.",otpVerified:!0},{author:"Nadia E.",date:"2026-10-21",rating:4,text:"Tr\xE8s \xE0 l'\xE9coute, explications claires. Petit retard de 15 min.",otpVerified:!0}]},{id:"dentiste-alaoui",name:"Cabinet dentaire Alaoui",category:"sante",specialty:"Dentiste",keywords:["dentiste","snan","tbib snan","dent","carie","detartrage"],quartier:"Mimosas",ville:"K\xE9nitra",phone:"+212 600 000 002",languages:["Darija","Fran\xE7ais"],priceHint:"D\xE9tartrage ~400 MAD",hours:"Lun\u2013Ven 9h\u201318h",availableNow:!1,badges:["Inscription \xE0 l'Ordre v\xE9rifi\xE9e","St\xE9rilisation v\xE9rifi\xE9e"],plan:"V\xE9rifi\xE9",trust:{certificats:100,terrain:0,avisOtp:84,reactivite:65,rse:60},reviews:[{author:"Youssef M.",date:"2026-09-12",rating:4,text:"Mat\xE9riel propre, st\xE9rilisation devant moi. Un peu cher.",otpVerified:!0}]},{id:"plombier-hamza",name:"Hamza Plomberie Express",category:"artisanat",specialty:"Plombier \u2014 urgence < 2h",keywords:["plombier","plombie","lma","fuite","robinet","tuyau","chauffe-eau","bloumbi"],quartier:"Mimosas",ville:"K\xE9nitra",phone:"+212 600 000 003",languages:["Darija","Fran\xE7ais"],priceHint:"D\xE9placement 100 MAD \xB7 devis gratuit",hours:"7j/7 8h\u201322h",availableNow:!0,badges:["Assurance RC Pro v\xE9rifi\xE9e","Respect du devis"],plan:"Pro",lastInspection:"2026-09-30",trust:{certificats:80,terrain:82,avisOtp:89,reactivite:95,rse:55},reviews:[{author:"Imane T.",date:"2026-11-20",rating:5,text:"Ja f sa3a, sla7 lfuite w n9a lblassa. Le devis a \xE9t\xE9 respect\xE9.",otpVerified:!0},{author:"Omar R.",date:"2026-10-05",rating:4,text:"Rapide et honn\xEAte sur le prix.",otpVerified:!0}]},{id:"electricien-rachid",name:"Rachid \xC9lectricit\xE9",category:"artisanat",specialty:"\xC9lectricien",keywords:["electricien","trisinti","do","courant","prise","disjoncteur","panne"],quartier:"Bir Rami",ville:"K\xE9nitra",phone:"+212 600 000 004",languages:["Darija"],priceHint:"D\xE9placement 150 MAD",hours:"Lun\u2013Sam 8h\u201319h",availableNow:!1,badges:[],plan:"Gratuit",trust:{certificats:40,terrain:0,avisOtp:62,reactivite:50,rse:30},reviews:[{author:"Hicham L.",date:"2026-08-14",rating:3,text:"Travail correct mais arriv\xE9 avec 2h de retard.",otpVerified:!0}]},{id:"salon-lina",name:"Salon Lina Beaut\xE9",category:"beaute",specialty:"Coiffure & onglerie",keywords:["coiffeuse","coiffure","salon","7jama","ongles","brushing","hammam"],quartier:"Mimosas",ville:"K\xE9nitra",phone:"+212 600 000 005",languages:["Darija","Fran\xE7ais"],priceHint:"Brushing 80 MAD \xB7 Manucure 120 MAD",hours:"Mar\u2013Dim 10h\u201320h",availableNow:!0,badges:["Qualit\xE9 & Hygi\xE8ne v\xE9rifi\xE9es","Prix transparent"],plan:"Pro",lastInspection:"2026-11-08",trust:{certificats:85,terrain:92,avisOtp:87,reactivite:78,rse:75},reviews:[{author:"Sara K.",date:"2026-11-25",rating:5,text:"Sber3u lmegass 9damna, nqiya bzaf. Je recommande.",otpVerified:!0}]},{id:"barber-anas",name:"Barber Anas",category:"beaute",specialty:"Barbershop",keywords:["barber","coiffeur","7allaq","barbe","coupe"],quartier:"Mimosas",ville:"K\xE9nitra",phone:"+212 600 000 006",languages:["Darija"],priceHint:"Coupe 40 MAD",hours:"Tous les jours 11h\u201323h",availableNow:!0,badges:[],plan:"Gratuit",trust:{certificats:30,terrain:0,avisOtp:70,reactivite:60,rse:40},reviews:[{author:"Ayoub Z.",date:"2026-10-30",rating:4,text:"Bonne coupe, ambiance sympa.",otpVerified:!0}]},{id:"resto-dar-zitoun",name:"Dar Zitoun",category:"restauration",specialty:"Cuisine marocaine",keywords:["restaurant","resto","tajine","couscous","makla","ftour","dejeuner"],quartier:"Mimosas",ville:"K\xE9nitra",phone:"+212 600 000 007",languages:["Darija","Fran\xE7ais","Anglais"],priceHint:"Menu 70\u2013150 MAD",hours:"Tous les jours 12h\u201323h",availableNow:!0,badges:["Autorisation ONSSA v\xE9rifi\xE9e","Hygi\xE8ne niveau 3","Acc\xE8s PMR"],plan:"Pro",lastInspection:"2026-11-15",trust:{certificats:100,terrain:90,avisOtp:86,reactivite:72,rse:85},reviews:[{author:"Mehdi A.",date:"2026-12-01",rating:5,text:"Tajine frais, cuisine visible et propre.",otpVerified:!0},{author:"Laila F.",date:"2026-11-11",rating:4,text:"Makla bnina, service chwiya bti2.",otpVerified:!0}]},{id:"snack-atlantic",name:"Snack Atlantic",category:"restauration",specialty:"Snack & fast-food",keywords:["snack","sandwich","tacos","pizza","fast food"],quartier:"Maamora",ville:"K\xE9nitra",phone:"+212 600 000 008",languages:["Darija"],priceHint:"Sandwich 25\u201345 MAD",hours:"Tous les jours 12h\u20132h",availableNow:!0,badges:[],plan:"Gratuit",trust:{certificats:20,terrain:0,avisOtp:55,reactivite:40,rse:20},reviews:[{author:"Anonyme",date:"2026-07-02",rating:2,text:"Pas tr\xE8s propre c\xF4t\xE9 cuisine.",otpVerified:!0}]}],m=[{slug:"renouvellement-cin",title:"Renouveler sa CIN \xE9lectronique",darijaTitle:"\u0643\u064A\u0641\u0627\u0634 \u062A\u062C\u062F\u062F \u0644\u0627\u0643\u0627\u0631\u0637",keywords:["cin","carte nationale","lakart","la carte","bita9a","identite"],documents:["Ancienne CIN","Extrait d'acte de naissance (si changement)","Justificatif de r\xE9sidence","Photos d'identit\xE9 conformes"],cost:"Timbre ~75 MAD (\xE0 v\xE9rifier)",delay:"Environ 2 \xE0 4 semaines constat\xE9es",where:"Commissariat / service CNIE de votre lieu de r\xE9sidence, apr\xE8s pr\xE9-demande en ligne",officialUrl:"https://www.cnie.ma",steps:[{title:"Faire la pr\xE9-demande en ligne",darija:"\u062F\u062E\u0644 \u0644 cnie.ma \u0648 \u0639\u0645\u0631 \u0627\u0644\u0637\u0644\u0628 \u0627\u0644\u0645\u0633\u0628\u0642"},{title:"Acheter le timbre",darija:"\u0634\u0631\u064A \u0627\u0644\u062A\u0646\u0628\u0631 (\u0625\u0644\u0643\u062A\u0631\u0648\u0646\u064A \u0648\u0644\u0627 \u0645\u0646 \u0627\u0644\u0642\u0628\u0627\u0636\u0629)"},{title:"D\xE9poser le dossier au commissariat",darija:"\u0633\u064A\u0631 \u0644\u0644\u0643\u0648\u0645\u064A\u0633\u0627\u0631\u064A\u0629 \u0628\u0627\u0644\u0648\u0631\u0627\u0642 \u0648 \u0627\u0644\u0635\u0648\u0631"},{title:"Retirer la carte avec le r\xE9c\xE9piss\xE9",darija:"\u0631\u062C\u0639 \u062E\u0648\u062F \u0644\u0627\u0643\u0627\u0631\u0637 \u0628\u0627\u0644\u0648\u0635\u0644"}],reviewedAt:"2026-11-01"},{slug:"affiliation-cnss",title:"Affiliation CNSS d'un salari\xE9",darijaTitle:"\u0643\u064A\u0641\u0627\u0634 \u062A\u062A\u0633\u062C\u0644 \u0641 \u0627\u0644\u0636\u0645\u0627\u0646 \u0627\u0644\u0627\u062C\u062A\u0645\u0627\u0639\u064A",keywords:["cnss","daman","affiliation","salarie","immatriculation","s\xE9curit\xE9 sociale"],documents:["CIN","Contrat de travail ou attestation de l'employeur","RIB (pour les prestations)"],cost:"Gratuit",delay:"Quelques jours (immatriculation via l'employeur)",where:"En ligne (Damancom pour l'employeur) ou agence CNSS",officialUrl:"https://www.cnss.ma",steps:[{title:"L'employeur d\xE9clare le salari\xE9 sur Damancom",darija:"\u0627\u0644\u0645\u0634\u063A\u0644 \u0643\u064A\u0635\u0631\u062D \u0628\u064A\u0643 \u0641 Damancom"},{title:"R\xE9cup\xE9rer son num\xE9ro d'immatriculation",darija:"\u062E\u0648\u062F \u0627\u0644\u0631\u0642\u0645 \u062F\u064A\u0627\u0644\u0643 \u062F\u064A\u0627\u0644 \u0627\u0644\u0636\u0645\u0627\u0646"},{title:"V\xE9rifier ses d\xE9clarations de salaire",darija:"\u062A\u0623\u0643\u062F \u0628\u0644\u064A \u0643\u064A\u0635\u0631\u062D\u0648 \u0628\u0627\u0644\u0623\u064A\u0627\u0645 \u062F\u064A\u0627\u0644\u0643 \u0643\u0644 \u0634\u0647\u0631"}],reviewedAt:"2026-10-20"},{slug:"auto-entrepreneur",title:"Cr\xE9er son statut d'auto-entrepreneur",darijaTitle:"\u0643\u064A\u0641\u0627\u0634 \u062A\u0648\u0644\u064A \u0623\u0648\u0637\u0648 \u0623\u0648\u0646\u0637\u0631\u0648\u0628\u0631\u0648\u0646\u0648\u0631",keywords:["auto entrepreneur","auto-entrepreneur","statut","creer entreprise","freelance","ae"],documents:["CIN","Adresse de domiciliation","Description de l'activit\xE9"],cost:"Inscription gratuite",delay:"Quelques jours",where:"En ligne (portail auto-entrepreneur) ou point d'inscription Barid Al-Maghrib",officialUrl:"https://ae.gov.ma",steps:[{title:"V\xE9rifier que l'activit\xE9 est \xE9ligible",darija:"\u0634\u0648\u0641 \u0648\u0627\u0634 \u0627\u0644\u0646\u0634\u0627\u0637 \u062F\u064A\u0627\u0644\u0643 \u0645\u0633\u0645\u0648\u062D"},{title:"S'inscrire en ligne ou \xE0 la poste",darija:"\u062A\u0633\u062C\u0644 \u0623\u0648\u0646\u0644\u0627\u064A\u0646 \u0648\u0644\u0627 \u0641 \u0627\u0644\u0628\u0631\u064A\u062F"},{title:"Recevoir la carte et l'identifiant fiscal",darija:"\u062A\u0648\u0635\u0644 \u0628\u0627\u0644\u0643\u0627\u0631\u0637 \u0648 \u0627\u0644\u0631\u0642\u0645 \u0627\u0644\u0636\u0631\u064A\u0628\u064A"},{title:"D\xE9clarer son chiffre d'affaires chaque trimestre",darija:"\u0635\u0631\u062D \u0628\u0627\u0644\u0645\u062F\u062E\u0648\u0644 \u0643\u0644 3 \u0634\u0647\u0648\u0631"}],reviewedAt:"2026-10-12"},{slug:"passeport",title:"Demander un passeport biom\xE9trique",darijaTitle:"\u0643\u064A\u0641\u0627\u0634 \u062A\u0637\u0644\u0628 \u0627\u0644\u0628\u0627\u0633\u0628\u0648\u0631",keywords:["passeport","paspor","baspor","voyage"],documents:["CIN \xE9lectronique valide","Timbre fiscal","Photos conformes","Ancien passeport le cas \xE9ch\xE9ant"],cost:"Timbre ~500 MAD adulte (\xE0 v\xE9rifier)",delay:"Environ 1 \xE0 3 semaines constat\xE9es",where:"Pr\xE9-demande en ligne puis d\xE9p\xF4t \xE0 la pr\xE9fecture / commissariat",officialUrl:"https://www.passeport.ma",steps:[{title:"Remplir la pr\xE9-demande en ligne",darija:"\u0639\u0645\u0631 \u0627\u0644\u0637\u0644\u0628 \u0641 passeport.ma"},{title:"Payer le timbre",darija:"\u062E\u0644\u0635 \u0627\u0644\u062A\u0646\u0628\u0631"},{title:"D\xE9poser le dossier et les empreintes",darija:"\u062F\u064A\u0631 \u0627\u0644\u0645\u0644\u0641 \u0648 \u0627\u0644\u0628\u0635\u0645\u0627\u062A"},{title:"Retirer le passeport",darija:"\u062E\u0648\u062F \u0627\u0644\u0628\u0627\u0633\u0628\u0648\u0631"}],reviewedAt:"2026-09-28"}],y=r=>p.find(e=>e.id===r),w=r=>m.find(e=>e.slug===r),S=r=>v.find(e=>e.id===r);var d={certificats:.3,terrain:.25,avisOtp:.25,reactivite:.1,rse:.1},x={certificats:"Certificats officiels",terrain:"V\xE9rification terrain",avisOtp:"Avis v\xE9rifi\xE9s OTP",reactivite:"R\xE9activit\xE9",rse:"Engagements RSE"};function N(r){let e=0;for(let t of Object.keys(d)){let s=Math.max(0,Math.min(100,r[t]));e+=s*d[t]}return Math.round(e)}function A(r){return r>=80?{label:"Tr\xE8s fiable",tone:"high"}:r>=60?{label:"Fiable",tone:"mid"}:{label:"En cours de v\xE9rification",tone:"low"}}function j(r){let e={certificats:"T\xE9l\xE9versez vos documents officiels (Registre de commerce, ONSSA, Ordre\u2026) pour validation.",terrain:"Demandez une visite Inspecteur Myst\xE8re (incluse dans la formule Pro).",avisOtp:"Invitez vos clients \xE0 laisser un avis v\xE9rifi\xE9 par SMS apr\xE8s chaque prestation.",reactivite:"R\xE9pondez aux messages et aux avis en moins de 24h.",rse:"Affichez vos prix, pr\xE9cisez l'accessibilit\xE9 PMR et votre r\xE9gularit\xE9 CNSS."},t="certificats",s=-1;for(let a of Object.keys(d)){let n=(100-r[a])*d[a];n>s&&(s=n,t=a)}return{key:t,gain:Math.round(s),advice:e[t]}}var f=r=>N(r.trust);function c(r){return r.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^\p{L}\p{N}\s-]/gu," ").replace(/\s+/g," ").trim()}var O={sante:["tbib","tbiba","medecin","docteur","dentiste","snan","pharmacie","clinique","sbitar","\u0637\u0628\u064A\u0628","\u0633\u0646\u0627\u0646","\u0635\u062D\u0629","mrid","fievre"],artisanat:["plombier","bloumbi","lma","fuite","electricien","trisinti","do","maalem","m3allem","bricoleur","peintre","menuisier","\u0628\u0644\u0648\u0645\u0628\u064A","\u062A\u0631\u064A\u0633\u064A\u0627\u0646","\u0645\u0639\u0644\u0645"],beaute:["coiffeuse","coiffeur","salon","7jama","7allaq","hammam","ongles","barber","megass","\u062D\u0644\u0627\u0642","\u062D\u062C\u0627\u0645\u0629","\u0635\u0627\u0644\u0648\u0646"],restauration:["resto","restaurant","makla","tajine","snack","cafe","9hwa","ftour","\u0645\u0627\u0643\u0644\u0629","\u0645\u0637\u0639\u0645","\u0642\u0647\u0648\u0629"],admin:["cin","lakart","passeport","baspor","cnss","daman","wra9","lwra9","auto entrepreneur","watiqa","\u0644\u0627\u0643\u0627\u0631\u0637","\u0627\u0644\u0628\u0627\u0633\u0628\u0648\u0631","\u0627\u0644\u0636\u0645\u0627\u0646","\u0648\u0631\u0627\u0642"]},E=["mimosas","bir rami","maamora","agdal","maarif","gauthier","centre"];function z(r){let e=c(r),t=e.split(" ").filter(Boolean),s,a=0;for(let[n,o]of Object.entries(O)){let i=o.filter(l=>e.includes(c(l))).length;i>a&&(a=i,s=n)}return{category:s,quartier:E.find(n=>e.includes(n)),availableNow:/(maintenant|daba|urgence|urgent|direct|دابا|ouvert)/.test(e),hygiene:/(hygiene|nqi|n9i|propre|sterilis|sber3u|onssa)/.test(e),insured:/(assurance|assure|rc pro)/.test(e),language:/(darija|kay hder|يهضر)/.test(e)?"Darija":/(anglais|english)/.test(e)?"Anglais":void 0,terms:t}}function g(r,e=5){let t=z(r),s=[];for(let a of p){let n=[],o=0,i=c([a.name,a.specialty,a.quartier,...a.keywords].join(" "));if(t.category){if(a.category!==t.category)continue;o+=3}for(let l of t.terms)l.length>2&&i.includes(l)&&(o+=1);if(t.quartier&&(c(a.quartier)===t.quartier?(o+=2,n.push(`Quartier ${a.quartier}`)):o-=1),t.availableNow){if(!a.availableNow)continue;n.push("Disponible maintenant")}if(t.hygiene){if(!a.badges.some(u=>/hygi|onssa|steril/i.test(u)))continue;n.push("Badge hygi\xE8ne v\xE9rifi\xE9")}if(t.insured){if(!a.badges.some(l=>/assurance/i.test(l)))continue;n.push("Assurance RC Pro v\xE9rifi\xE9e")}if(t.language){if(!a.languages.includes(t.language))continue;n.push(`Parle ${t.language}`)}o<=0&&!t.category||s.push({pro:a,score:f(a),relevance:o,reasons:n})}return s.sort((a,n)=>n.score+n.relevance*2-(a.score+a.relevance*2)),{intent:t,results:s.slice(0,e)}}function h(r){let e=c(r);return m.filter(t=>t.keywords.some(s=>e.includes(c(s)))||e.includes(c(t.title)))}var L=/(whatsapp|wa\.me|https?:|www\.|promo|code|appelez|contact(ez)?\s*moi|\+?212\s?\d|06\d{8}|07\d{8})/i,G=/(arnaque|voleur|chfar|nasab|escroc|clochard)/i,V=/(meilleur|parfait|incroyable|100%|top top|zwin bzaf bzaf)/i;function k(r){var i;let e=[],t=r.text.trim(),s=c(t).split(" ").filter(Boolean);r.otpVerified||e.push({code:"no_otp",label:"Aucune prestation confirm\xE9e par OTP",weight:45}),s.length<4&&e.push({code:"too_short",label:"Avis trop court pour \xEAtre informatif",weight:15}),L.test(t)&&e.push({code:"promo",label:"Contient un lien, un num\xE9ro ou de la publicit\xE9",weight:35}),G.test(t)&&e.push({code:"insult",label:"Accusation ou insulte \xE0 mod\xE9rer",weight:25}),(r.rating===5||r.rating===1)&&V.test(t)&&s.length<12&&e.push({code:"extreme",label:"Note extr\xEAme + superlatifs sans d\xE9tail concret",weight:20});let a=t.replace(/[^A-Za-z]/g,"");a.length>10&&a.replace(/[^A-Z]/g,"").length/a.length>.6&&e.push({code:"caps",label:"Texte majoritairement en majuscules",weight:10}),/(.)\1{4,}/.test(t)&&e.push({code:"repeat",label:"Caract\xE8res r\xE9p\xE9t\xE9s (spam)",weight:10}),((i=r.reviewsSameDevice24h)!=null?i:0)>=3&&e.push({code:"burst",label:"Plusieurs avis depuis le m\xEAme appareil en 24h",weight:40});let n=Math.min(100,e.reduce((l,u)=>l+u.weight,0)),o=n>=60?"bloquer":n>=25?"relecture humaine":"publier";return{risk:n,verdict:o,signals:e}}function T(r){var n,o;let e=(o=(n=[...r].reverse().find(i=>i.role==="user"))==null?void 0:n.content)!=null?o:"",t=h(e);if(t.length>0){let i=t[0],l=i.steps.map((u,C)=>`${C+1}. ${u.title} \u2014 ${u.darija}`).join(`
+`);return{text:`\u{1F4CB} ${i.title} (${i.darijaTitle})
+${l}
+
+Co\xFBt : ${i.cost} \xB7 D\xE9lai : ${i.delay}
+\xC0 v\xE9rifier sur ${i.officialUrl}`,proIds:[],guideSlugs:[i.slug],mode:"local"}}let{results:s}=g(e,3);return s.length===0?{text:"Ma l9itch chi pro li kay tsaweb had t-talab f Mimosas. Jerreb b kelma okhra (ex. \xAB plombier daba \xBB, \xAB tbib Darija \xBB, \xAB resto hygi\xE8ne \xBB).",proIds:[],guideSlugs:[],mode:"local"}:{text:`Hahoma li l9it, mrettbin b Trust Score :
+${s.map((i,l)=>`${l+1}. ${i.pro.name} \u2014 ${i.pro.specialty}, Trust Score ${i.score}/100${i.reasons.length?` (${i.reasons.join(", ")})`:""}`).join(`
+`)}
+
+Douz l-fiche bach tchouf l-badges w l-avis OTP, wla sifet WhatsApp direct.`,proIds:s.map(i=>i.pro.id),guideSlugs:[],mode:"local"}}return q(B);})();
+
+</script>
+<script>
+(function () {
+  "use strict";
+  var app = document.getElementById("app");
+  var PALETTE = ["#3a44ee", "#17175e", "#e3ef9c", "#f1c3a3", "#bfaaf3"];
+  var EXAMPLES = ["plombier daba Mimosas", "tbib li kay hder darija", "resto hygiène", "coiffeuse nqiya", "kifach njedded lakart"];
+  var SUGGESTIONS = ["3endi fuite d lma daba, chkoun n3eyyet?", "Bghit tbib f Mimosas kay hder Darija", "Kifach ndir auto-entrepreneur?"];
+  var chat = [{ role: "assistant", content: "Salam! Ana Lokaly 👋 Goul liya ach khassek — plombier, tbib, resto, wla chi démarche (CIN, CNSS…)." }];
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function scoreDot(score) {
+    var l = A3.trustLevel(score);
+    return '<span class="score ' + l.tone + '" title="Trust Score ' + score + "/100 — " + esc(l.label) + '">' + score + "</span>";
+  }
+  function proCard(pro, reasons) {
+    var cat = A3.getCategory(pro.category);
+    var badges = pro.badges.slice(0, 3).map(function (b) { return '<span class="badge">✓ ' + esc(b) + "</span>"; }).join("");
+    var rs = (reasons || []).map(function (r) { return '<span class="badge plan">' + esc(r) + "</span>"; }).join("");
+    return '<a href="#/pro/' + pro.id + '" class="card" style="text-decoration:none;display:block"><div class="row">' + scoreDot(A3.proScore(pro)) +
+      "<div><strong>" + esc(pro.name) + '</strong><div class="muted">' + cat.icon + " " + esc(pro.specialty) + " · " + esc(pro.quartier) +
+      (pro.availableNow ? " · 🟢 Dispo" : "") + '</div></div></div><div style="margin-top:8px">' + badges + rs + "</div></a>";
+  }
+  function byScore(a, b) { return A3.proScore(b) - A3.proScore(a); }
+
+  // ---------- Accueil ----------
+  function home() {
+    var cats = A3.CATEGORIES.map(function (c) {
+      var n = A3.PROS.filter(function (p) { return p.category === c.id; }).length;
+      return '<a href="' + (c.id === "admin" ? "#/admin" : "#/cat/" + c.id) + '" class="card cat" style="--c:' + c.color + '"><div class="icon">' + c.icon +
+        "</div><div><strong>" + esc(c.label) + '</strong><div class="muted" dir="auto">' + esc(c.darija) + '</div><div class="muted">' +
+        (c.id === "admin" ? A3.ADMIN_GUIDES.length + " fiches" : n + " pros vérifiés") + "</div></div></a>";
+    }).join("");
+    var top = A3.PROS.slice().sort(byScore).slice(0, 4).map(function (p) { return proCard(p); }).join("");
+    app.innerHTML =
+      '<section class="hero"><div class="wrap"><div class="palette" aria-hidden="true">' +
+      PALETTE.map(function (c) { return '<span style="background:' + c + '"></span>'; }).join("") +
+      '</div><h1>Trouve. Vérifie. <em>Agis.</em></h1><p class="arabic" style="text-align:left;unicode-bidi:plaintext">قلب — تأكد — دير</p>' +
+      "<p>Des professionnels vérifiés à Kénitra, notés par un Trust Score public — pas par des faux avis.</p>" +
+      '<div class="search" role="search"><input id="q" placeholder="Métier, besoin ou démarche — en Darija, arabe ou français" aria-label="Rechercher un professionnel"></div>' +
+      '<div class="chips">' + EXAMPLES.map(function (e) { return '<button class="chip" data-q="' + esc(e) + '">' + esc(e) + "</button>"; }).join("") +
+      '</div><div id="results"></div></div></section>' +
+      '<section class="section"><div class="wrap"><h2>Catégories</h2><div class="grid">' + cats + "</div></div></section>" +
+      '<section class="section" id="lokaly"><div class="wrap">' + chatHtml() + "</div></section>" +
+      '<section class="section"><div class="wrap"><h2>Les mieux notés du quartier</h2><p class="muted">Classés uniquement par Trust Score : 30% certificats · 25% terrain · 25% avis OTP · 10% réactivité · 10% RSE.</p><div class="grid">' +
+      top + "</div></div></section>";
+    var q = document.getElementById("q");
+    q.addEventListener("input", function () { renderResults(q.value); });
+    app.querySelectorAll("[data-q]").forEach(function (b) {
+      b.addEventListener("click", function () { q.value = b.getAttribute("data-q"); renderResults(q.value); });
+    });
+    bindChat();
+  }
+
+  function renderResults(query) {
+    var box = document.getElementById("results");
+    if (query.trim().length < 2) { box.innerHTML = ""; return; }
+    var r = A3.searchPros(query, 6), i = r.intent;
+    var guides = A3.searchGuides(query);
+    var understood = (i.category ? A3.getCategory(i.category).label : "toutes catégories") + (i.quartier ? " · " + i.quartier : "") +
+      (i.availableNow ? " · disponible maintenant" : "") + (i.hygiene ? " · hygiène vérifiée" : "") + (i.language ? " · parle " + i.language : "");
+    box.innerHTML = '<div class="card" style="margin-top:16px;color:var(--fg)"><div class="muted" style="margin-bottom:10px">Compris : ' + esc(understood) +
+      " — trié par Trust Score</div>" +
+      guides.map(function (g) {
+        return '<a href="#/admin/' + g.slug + '" class="card" style="display:block;margin-bottom:10px;text-decoration:none">🏛️ <strong>' + esc(g.title) +
+          '</strong> <span class="arabic muted">' + esc(g.darijaTitle) + "</span></a>";
+      }).join("") +
+      '<div class="grid">' + r.results.map(function (x) { return proCard(x.pro, x.reasons); }).join("") + "</div>" +
+      (r.results.length === 0 && guides.length === 0 ? '<p class="muted">Aucun résultat — essayez Lokaly AI plus bas.</p>' : "") + "</div>";
+  }
+
+  // ---------- Lokaly AI (mode règles) ----------
+  function chatHtml() {
+    return '<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">🤖 Lokaly AI</h2><span class="pill">Mode hors-ligne (règles)</span></div>' +
+      '<p class="muted">Assistant Darija-natif : il cherche dans les fiches vérifiées, explique le Trust Score et guide les démarches. Il n\'invente jamais un professionnel.</p>' +
+      '<div class="chat" id="chat" aria-live="polite"></div><div class="chips" style="color:var(--fg)">' +
+      SUGGESTIONS.map(function (s) { return '<button class="chip" style="border-color:var(--line)" data-say="' + esc(s) + '">' + esc(s) + "</button>"; }).join("") +
+      '</div><form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Kteb… / Écrivez…" aria-label="Message pour Lokaly AI">' +
+      '<button class="btn">Envoyer</button></form></div>';
+  }
+  function renderChat() {
+    var el = document.getElementById("chat");
+    if (!el) return;
+    el.innerHTML = chat.map(function (m) {
+      var extra = "";
+      if (m.proIds && m.proIds.length) {
+        extra += '<div class="grid" style="margin-top:8px">' + m.proIds.slice(0, 3).map(function (id) { return proCard(A3.getPro(id)); }).join("") + "</div>";
+      }
+      (m.guideSlugs || []).forEach(function (s) {
+        var g = A3.getGuide(s);
+        extra += '<a href="#/admin/' + s + '" class="btn ghost" style="margin-top:8px;align-self:flex-start">🏛️ Ouvrir la fiche « ' + esc(g.title) + " »</a>";
+      });
+      return '<div style="display:flex;flex-direction:column"><div class="msg ' + m.role + '">' + esc(m.content) + "</div>" + extra + "</div>";
+    }).join("");
+    if (chat.length > 1) el.scrollTop = el.scrollHeight;
+  }
+  function say(text) {
+    text = text.trim();
+    if (!text) return;
+    chat.push({ role: "user", content: text });
+    var r = A3.localLokaly(chat.filter(function (m, i) { return i > 0; }).map(function (m) { return { role: m.role, content: m.content }; }));
+    chat.push({ role: "assistant", content: r.text, proIds: r.proIds, guideSlugs: r.guideSlugs });
+    renderChat();
+  }
+  function bindChat() {
+    renderChat();
+    var input = document.getElementById("chatInput");
+    document.getElementById("chatForm").addEventListener("submit", function (e) { e.preventDefault(); say(input.value); input.value = ""; });
+    app.querySelectorAll("[data-say]").forEach(function (b) { b.addEventListener("click", function () { say(b.getAttribute("data-say")); }); });
+  }
+
+  // ---------- Catégorie ----------
+  function category(id) {
+    var c = A3.getCategory(id);
+    if (!c) return notFound();
+    var list = A3.PROS.filter(function (p) { return p.category === id; }).sort(byScore);
+    app.innerHTML = '<main class="wrap section"><a href="#/" class="muted">← Retour</a><h1 style="margin-top:12px">' + c.icon + " " + esc(c.label) +
+      '</h1><p class="muted" dir="auto">' + esc(c.darija) + ' · trié par Trust Score</p><div class="grid">' + list.map(function (p) { return proCard(p); }).join("") + "</div></main>";
+  }
+
+  // ---------- Fiche pro ----------
+  function pro(id) {
+    var p = A3.getPro(id);
+    if (!p) return notFound();
+    var score = A3.proScore(p), lvl = A3.trustLevel(score), cat = A3.getCategory(p.category), tip = A3.bestImprovement(p.trust);
+    var avg = p.reviews.reduce(function (s, r) { return s + r.rating; }, 0) / Math.max(1, p.reviews.length);
+    var phone = p.phone.replace(/\D/g, "");
+    var rows = Object.keys(A3.TRUST_WEIGHTS).map(function (k) {
+      return '<div class="trust-row"><span>' + A3.TRUST_LABELS[k] + ' <span class="muted">(' + A3.TRUST_WEIGHTS[k] * 100 + '%)</span></span><div class="bar"><span style="width:' +
+        p.trust[k] + '%"></span></div><span>' + p.trust[k] + "/100</span></div>";
+    }).join("");
+    var reviews = p.reviews.map(function (r, i) {
+      return '<div style="border-top:' + (i ? "1px solid var(--line)" : "0") + ';padding:10px 0"><strong>' + "★★★★★".slice(0, r.rating) + "☆☆☆☆☆".slice(0, 5 - r.rating) +
+        "</strong> · " + esc(r.author) + ' · <span class="muted">' + r.date + "</span>" + (r.otpVerified ? ' <span class="badge">OTP ✓</span>' : "") + "<div>" + esc(r.text) + "</div></div>";
+    }).join("");
+    app.innerHTML = '<main class="wrap section"><a href="#/" class="muted">← Retour</a>' +
+      '<div class="card" style="margin-top:12px"><div class="row">' + scoreDot(score) + '<div style="flex:1"><h1 style="font-size:1.8rem">' + esc(p.name) +
+      '</h1><div class="muted">' + cat.icon + " " + esc(p.specialty) + " · " + esc(p.quartier) + ", " + esc(p.ville) + ' · <span class="badge plan">' + p.plan + "</span></div></div></div>" +
+      '<div style="margin-top:10px">' + p.badges.map(function (b) { return '<span class="badge">✓ ' + esc(b) + "</span>"; }).join("") +
+      (p.lastInspection ? '<span class="badge">🕵️ Inspecteur Mystère : ' + p.lastInspection + "</span>" : "") + "</div>" +
+      '<div class="row" style="margin-top:14px"><a class="btn" href="tel:+' + phone + '">📞 Appeler</a><a class="btn wa" target="_blank" rel="noreferrer" href="https://wa.me/' + phone +
+      "?text=" + encodeURIComponent("Salam, j'ai trouvé votre fiche sur 3afak.") + '">WhatsApp</a><a class="btn ghost" target="_blank" rel="noreferrer" href="https://maps.google.com/?q=' +
+      encodeURIComponent(p.quartier + " " + p.ville) + '">Itinéraire</a></div></div>' +
+      '<div class="card" style="margin-top:14px"><h2>Trust Score ' + score + "/100 — " + esc(lvl.label) + '</h2><p class="muted">Formule publique. Un abonnement payant ne modifie jamais ce score.</p>' +
+      rows + '<p class="notice" style="margin-top:12px">💡 Conseil IA au professionnel : ' + esc(tip.advice) + " <strong>(jusqu'à +" + tip.gain + " points)</strong></p></div>" +
+      '<div class="card" style="margin-top:14px"><h2>Infos pratiques</h2><p>🕒 ' + esc(p.hours) + (p.availableNow ? " · 🟢 disponible maintenant" : "") + "<br>💰 " + esc(p.priceHint) +
+      "<br>🗣️ " + esc(p.languages.join(", ")) + "</p></div>" +
+      '<div class="card" style="margin-top:14px"><h2>Avis vérifiés (' + p.reviews.length + ") · " + avg.toFixed(1) + "/5</h2>" + reviews +
+      '<p class="muted">Chaque avis est lié à une prestation confirmée par SMS OTP, puis filtré par IA. <a href="#/ia">Tester l\'anti-fake →</a></p></div></main>';
+  }
+
+  // ---------- Démarches ----------
+  function adminList() {
+    app.innerHTML = '<main class="wrap section"><h1>🏛️ Démarches administratives en Darija</h1><div class="grid">' +
+      A3.ADMIN_GUIDES.map(function (g) {
+        return '<a href="#/admin/' + g.slug + '" class="card" style="text-decoration:none"><strong>' + esc(g.title) + '</strong><div class="arabic muted">' + esc(g.darijaTitle) +
+          '</div><div class="muted">' + g.steps.length + " étapes · " + esc(g.cost) + "</div></a>";
+      }).join("") + "</div></main>";
+  }
+  function guide(slug) {
+    var g = A3.getGuide(slug);
+    if (!g) return notFound();
+    app.innerHTML = '<main class="wrap section"><a href="#/admin" class="muted">← Toutes les démarches</a><div class="card" style="margin-top:12px"><h1 style="font-size:1.8rem">' +
+      esc(g.title) + '</h1><p class="arabic" style="font-size:1.3rem;margin:0">' + esc(g.darijaTitle) + "</p><p>💰 <strong>Coût :</strong> " + esc(g.cost) +
+      "<br>⏱️ <strong>Délai :</strong> " + esc(g.delay) + "<br>📍 <strong>Où :</strong> " + esc(g.where) + "</p><h2>Documents à préparer</h2><ul>" +
+      g.documents.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + '</ul><h2>Étapes</h2><ol class="steps">' +
+      g.steps.map(function (s) { return "<li><strong>" + esc(s.title) + '</strong><div class="arabic" style="text-align:right">' + esc(s.darija) + "</div></li>"; }).join("") +
+      '</ol><p class="notice">Fiche relue le ' + g.reviewedAt + '. Coûts et délais à confirmer sur le site officiel : <a href="' + g.officialUrl + '" target="_blank" rel="noreferrer">' +
+      g.officialUrl + '</a>.</p><a href="#/lokaly" class="btn">Poser une question à Lokaly AI</a></div></main>';
+  }
+
+  // ---------- Labo IA ----------
+  var SAMPLES = [
+    { label: "Avis authentique (Darija)", text: "Ja f sa3a, sla7 lfuite w n9a lblassa mlli sala. Le devis a été respecté.", rating: 5, otp: true },
+    { label: "Faux avis promo", text: "MEILLEUR PLOMBIER!!!! appelez 0612345678 promo -50%", rating: 5, otp: false },
+    { label: "Attaque concurrent", text: "Arnaque, voleur, n'y allez jamais", rating: 1, otp: false }
+  ];
+  function lab() {
+    var coach = A3.PROS.map(function (p) {
+      var t = A3.bestImprovement(p.trust);
+      return '<tr style="border-top:1px solid var(--line)"><td>' + esc(p.name) + '</td><td align="center">' + A3.proScore(p) + "</td><td>" + esc(t.advice) + '</td><td align="center">+' + t.gain + "</td></tr>";
+    }).join("");
+    app.innerHTML = '<main class="wrap section"><h1>Labo IA</h1><p class="muted">Les briques d\'intelligence artificielle de 3afak. Dans cette version autonome, elles fonctionnent en mode règles.</p>' +
+      '<div class="card"><h2>🛡️ Anti-fake : tester un avis</h2><div class="chips">' +
+      SAMPLES.map(function (s, i) { return '<button class="chip" style="border-color:var(--line)" data-sample="' + i + '">' + esc(s.label) + "</button>"; }).join("") +
+      '</div><textarea id="rtext" style="margin-top:10px" aria-label="Texte de l\'avis"></textarea><div class="row" style="margin-top:8px">' +
+      '<label>Note <select id="rrating"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label>' +
+      '<label><input type="checkbox" id="rotp" checked> Prestation confirmée par OTP</label>' +
+      '<label>Avis du même appareil (24h) <input type="number" id="rburst" min="0" max="20" value="0" style="width:60px"></label>' +
+      '<button class="btn" id="ranalyze">Analyser</button></div><div id="rresult"></div></div>' +
+      '<div class="card" style="margin-top:14px"><h2>📈 Coach IA des professionnels</h2><p class="muted">Ce que le rapport WhatsApp mensuel dirait à chaque pro : l\'action qui fait gagner le plus de points.</p>' +
+      '<table style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr><th align="left">Pro</th><th>Score</th><th align="left">Action recommandée</th><th>Gain</th></tr></thead><tbody>' +
+      coach + "</tbody></table></div></main>";
+    var t = document.getElementById("rtext"), rt = document.getElementById("rrating"), ro = document.getElementById("rotp");
+    function load(i) { t.value = SAMPLES[i].text; rt.value = SAMPLES[i].rating; ro.checked = SAMPLES[i].otp; document.getElementById("rresult").innerHTML = ""; }
+    load(0);
+    app.querySelectorAll("[data-sample]").forEach(function (b) { b.addEventListener("click", function () { load(+b.getAttribute("data-sample")); }); });
+    document.getElementById("ranalyze").addEventListener("click", function () {
+      var r = A3.analyzeReviewLocally({ text: t.value, rating: +rt.value, otpVerified: ro.checked, reviewsSameDevice24h: +document.getElementById("rburst").value });
+      document.getElementById("rresult").innerHTML = '<div style="margin-top:14px"><h3 class="verdict-' + r.verdict.split(" ")[0] + '">Verdict : ' + r.verdict + " — risque " + r.risk +
+        "/100</h3><h4>Signaux détectés</h4>" + (r.signals.length ? "<ul>" + r.signals.map(function (s) { return "<li>" + esc(s.label) + " (+" + s.weight + ")</li>"; }).join("") + "</ul>" :
+        '<p class="muted">Aucun signal suspect.</p>') + "</div>";
+    });
+  }
+
+  function notFound() {
+    app.innerHTML = '<main class="wrap section"><h1>Page introuvable</h1><a href="#/" class="btn">Retour à l\'accueil</a></main>';
+  }
+
+  function route() {
+    var parts = (location.hash.replace(/^#\/?/, "") || "").split("/");
+    var page = parts[0], arg = decodeURIComponent(parts[1] || "");
+    if (page === "pro") pro(arg);
+    else if (page === "cat") category(arg);
+    else if (page === "admin") arg ? guide(arg) : adminList();
+    else if (page === "ia") lab();
+    else {
+      home();
+      if (page === "lokaly") document.getElementById("lokaly").scrollIntoView();
+      return;
+    }
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>

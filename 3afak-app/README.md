@@ -33,6 +33,13 @@ ant auth login       # connexion à la Console Claude
 
 Ne jamais committer `.env.local`.
 
+## Version HTML autonome
+
+`npm run build:html` produit `../3afak.html` : toute l'application dans un seul fichier,
+qui s'ouvre d'un double-clic, sans serveur. Elle réutilise la même logique (`lib/`) ; Lokaly AI
+et l'anti-fake y fonctionnent en mode règles, car une clé API ne doit jamais être mise dans une page publique.
+Elle peut aussi être publiée telle quelle sur GitHub Pages.
+
 ## Vérifier
 
 ```bash

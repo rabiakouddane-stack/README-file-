@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a44ee">
+<title>3afak — Trouve. Vérifie. Agis.</title>
+<meta name="description" content="La plateforme marocaine de confiance pour trouver et vérifier un professionnel. Trust Score public, avis OTP, Lokaly AI en Darija.">
+<link rel="icon" href="data:image/svg+xml,__ICON_URI__">
+<style>
+__CSS__
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="#/" class="logo" aria-label="3afak, accueil"><img src="data:image/svg+xml,__ICON_URI__" alt="" width="34" height="34"><span><b>3</b>afak</span></a>
+    <nav class="nav">
+      <a href="#/lokaly">Lokaly AI</a>
+      <a href="#/admin">Démarches</a>
+      <a href="#/ia">Labo IA</a>
+    </nav>
+  </div>
+</header>
+<div id="app"></div>
+<footer>
+  <div class="wrap">
+    Prototype 3afak · Kénitra (Mimosas) · Données de démonstration, professionnels fictifs.
+    Le Trust Score ne s'achète pas : le classement organique ne dépend jamais d'un abonnement.
+    <br>Version autonome : Lokaly AI et l'anti-fake fonctionnent ici en mode règles (sans IA en ligne).
+  </div>
+</footer>
+<script>
+__CORE__
+</script>
+<script>
+(function () {
+  "use strict";
+  var app = document.getElementById("app");
+  var PALETTE = ["#3a44ee", "#17175e", "#e3ef9c", "#f1c3a3", "#bfaaf3"];
+  var EXAMPLES = ["plombier daba Mimosas", "tbib li kay hder darija", "resto hygiène", "coiffeuse nqiya", "kifach njedded lakart"];
+  var SUGGESTIONS = ["3endi fuite d lma daba, chkoun n3eyyet?", "Bghit tbib f Mimosas kay hder Darija", "Kifach ndir auto-entrepreneur?"];
+  var chat = [{ role: "assistant", content: "Salam! Ana Lokaly 👋 Goul liya ach khassek — plombier, tbib, resto, wla chi démarche (CIN, CNSS…)." }];
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function scoreDot(score) {
+    var l = A3.trustLevel(score);
+    return '<span class="score ' + l.tone + '" title="Trust Score ' + score + "/100 — " + esc(l.label) + '">' + score + "</span>";
+  }
+  function proCard(pro, reasons) {
+    var cat = A3.getCategory(pro.category);
+    var badges = pro.badges.slice(0, 3).map(function (b) { return '<span class="badge">✓ ' + esc(b) + "</span>"; }).join("");
+    var rs = (reasons || []).map(function (r) { return '<span class="badge plan">' + esc(r) + "</span>"; }).join("");
+    return '<a href="#/pro/' + pro.id + '" class="card" style="text-decoration:none;display:block"><div class="row">' + scoreDot(A3.proScore(pro)) +
+      "<div><strong>" + esc(pro.name) + '</strong><div class="muted">' + cat.icon + " " + esc(pro.specialty) + " · " + esc(pro.quartier) +
+      (pro.availableNow ? " · 🟢 Dispo" : "") + '</div></div></div><div style="margin-top:8px">' + badges + rs + "</div></a>";
+  }
+  function byScore(a, b) { return A3.proScore(b) - A3.proScore(a); }
+
+  // ---------- Accueil ----------
+  function home() {
+    var cats = A3.CATEGORIES.map(function (c) {
+      var n = A3.PROS.filter(function (p) { return p.category === c.id; }).length;
+      return '<a href="' + (c.id === "admin" ? "#/admin" : "#/cat/" + c.id) + '" class="card cat" style="--c:' + c.color + '"><div class="icon">' + c.icon +
+        "</div><div><strong>" + esc(c.label) + '</strong><div class="muted" dir="auto">' + esc(c.darija) + '</div><div class="muted">' +
+        (c.id === "admin" ? A3.ADMIN_GUIDES.length + " fiches" : n + " pros vérifiés") + "</div></div></a>";
+    }).join("");
+    var top = A3.PROS.slice().sort(byScore).slice(0, 4).map(function (p) { return proCard(p); }).join("");
+    app.innerHTML =
+      '<section class="hero"><div class="wrap"><div class="palette" aria-hidden="true">' +
+      PALETTE.map(function (c) { return '<span style="background:' + c + '"></span>'; }).join("") +
+      '</div><h1>Trouve. Vérifie. <em>Agis.</em></h1><p class="arabic" style="text-align:left;unicode-bidi:plaintext">قلب — تأكد — دير</p>' +
+      "<p>Des professionnels vérifiés à Kénitra, notés par un Trust Score public — pas par des faux avis.</p>" +
+      '<div class="search" role="search"><input id="q" placeholder="Métier, besoin ou démarche — en Darija, arabe ou français" aria-label="Rechercher un professionnel"></div>' +
+      '<div class="chips">' + EXAMPLES.map(function (e) { return '<button class="chip" data-q="' + esc(e) + '">' + esc(e) + "</button>"; }).join("") +
+      '</div><div id="results"></div></div></section>' +
+      '<section class="section"><div class="wrap"><h2>Catégories</h2><div class="grid">' + cats + "</div></div></section>" +
+      '<section class="section" id="lokaly"><div class="wrap">' + chatHtml() + "</div></section>" +
+      '<section class="section"><div class="wrap"><h2>Les mieux notés du quartier</h2><p class="muted">Classés uniquement par Trust Score : 30% certificats · 25% terrain · 25% avis OTP · 10% réactivité · 10% RSE.</p><div class="grid">' +
+      top + "</div></div></section>";
+    var q = document.getElementById("q");
+    q.addEventListener("input", function () { renderResults(q.value); });
+    app.querySelectorAll("[data-q]").forEach(function (b) {
+      b.addEventListener("click", function () { q.value = b.getAttribute("data-q"); renderResults(q.value); });
+    });
+    bindChat();
+  }
+
+  function renderResults(query) {
+    var box = document.getElementById("results");
+    if (query.trim().length < 2) { box.innerHTML = ""; return; }
+    var r = A3.searchPros(query, 6), i = r.intent;
+    var guides = A3.searchGuides(query);
+    var understood = (i.category ? A3.getCategory(i.category).label : "toutes catégories") + (i.quartier ? " · " + i.quartier : "") +
+      (i.availableNow ? " · disponible maintenant" : "") + (i.hygiene ? " · hygiène vérifiée" : "") + (i.language ? " · parle " + i.language : "");
+    box.innerHTML = '<div class="card" style="margin-top:16px;color:var(--fg)"><div class="muted" style="margin-bottom:10px">Compris : ' + esc(understood) +
+      " — trié par Trust Score</div>" +
+      guides.map(function (g) {
+        return '<a href="#/admin/' + g.slug + '" class="card" style="display:block;margin-bottom:10px;text-decoration:none">🏛️ <strong>' + esc(g.title) +
+          '</strong> <span class="arabic muted">' + esc(g.darijaTitle) + "</span></a>";
+      }).join("") +
+      '<div class="grid">' + r.results.map(function (x) { return proCard(x.pro, x.reasons); }).join("") + "</div>" +
+      (r.results.length === 0 && guides.length === 0 ? '<p class="muted">Aucun résultat — essayez Lokaly AI plus bas.</p>' : "") + "</div>";
+  }
+
+  // ---------- Lokaly AI (mode règles) ----------
+  function chatHtml() {
+    return '<div class="card"><div class="row" style="justify-content:space-between"><h2 style="margin:0">🤖 Lokaly AI</h2><span class="pill">Mode hors-ligne (règles)</span></div>' +
+      '<p class="muted">Assistant Darija-natif : il cherche dans les fiches vérifiées, explique le Trust Score et guide les démarches. Il n\'invente jamais un professionnel.</p>' +
+      '<div class="chat" id="chat" aria-live="polite"></div><div class="chips" style="color:var(--fg)">' +
+      SUGGESTIONS.map(function (s) { return '<button class="chip" style="border-color:var(--line)" data-say="' + esc(s) + '">' + esc(s) + "</button>"; }).join("") +
+      '</div><form class="chat-form" id="chatForm"><input id="chatInput" placeholder="Kteb… / Écrivez…" aria-label="Message pour Lokaly AI">' +
+      '<button class="btn">Envoyer</button></form></div>';
+  }
+  function renderChat() {
+    var el = document.getElementById("chat");
+    if (!el) return;
+    el.innerHTML = chat.map(function (m) {
+      var extra = "";
+      if (m.proIds && m.proIds.length) {
+        extra += '<div class="grid" style="margin-top:8px">' + m.proIds.slice(0, 3).map(function (id) { return proCard(A3.getPro(id)); }).join("") + "</div>";
+      }
+      (m.guideSlugs || []).forEach(function (s) {
+        var g = A3.getGuide(s);
+        extra += '<a href="#/admin/' + s + '" class="btn ghost" style="margin-top:8px;align-self:flex-start">🏛️ Ouvrir la fiche « ' + esc(g.title) + " »</a>";
+      });
+      return '<div style="display:flex;flex-direction:column"><div class="msg ' + m.role + '">' + esc(m.content) + "</div>" + extra + "</div>";
+    }).join("");
+    if (chat.length > 1) el.scrollTop = el.scrollHeight;
+  }
+  function say(text) {
+    text = text.trim();
+    if (!text) return;
+    chat.push({ role: "user", content: text });
+    var r = A3.localLokaly(chat.filter(function (m, i) { return i > 0; }).map(function (m) { return { role: m.role, content: m.content }; }));
+    chat.push({ role: "assistant", content: r.text, proIds: r.proIds, guideSlugs: r.guideSlugs });
+    renderChat();
+  }
+  function bindChat() {
+    renderChat();
+    var input = document.getElementById("chatInput");
+    document.getElementById("chatForm").addEventListener("submit", function (e) { e.preventDefault(); say(input.value); input.value = ""; });
+    app.querySelectorAll("[data-say]").forEach(function (b) { b.addEventListener("click", function () { say(b.getAttribute("data-say")); }); });
+  }
+
+  // ---------- Catégorie ----------
+  function category(id) {
+    var c = A3.getCategory(id);
+    if (!c) return notFound();
+    var list = A3.PROS.filter(function (p) { return p.category === id; }).sort(byScore);
+    app.innerHTML = '<main class="wrap section"><a href="#/" class="muted">← Retour</a><h1 style="margin-top:12px">' + c.icon + " " + esc(c.label) +
+      '</h1><p class="muted" dir="auto">' + esc(c.darija) + ' · trié par Trust Score</p><div class="grid">' + list.map(function (p) { return proCard(p); }).join("") + "</div></main>";
+  }
+
+  // ---------- Fiche pro ----------
+  function pro(id) {
+    var p = A3.getPro(id);
+    if (!p) return notFound();
+    var score = A3.proScore(p), lvl = A3.trustLevel(score), cat = A3.getCategory(p.category), tip = A3.bestImprovement(p.trust);
+    var avg = p.reviews.reduce(function (s, r) { return s + r.rating; }, 0) / Math.max(1, p.reviews.length);
+    var phone = p.phone.replace(/\D/g, "");
+    var rows = Object.keys(A3.TRUST_WEIGHTS).map(function (k) {
+      return '<div class="trust-row"><span>' + A3.TRUST_LABELS[k] + ' <span class="muted">(' + A3.TRUST_WEIGHTS[k] * 100 + '%)</span></span><div class="bar"><span style="width:' +
+        p.trust[k] + '%"></span></div><span>' + p.trust[k] + "/100</span></div>";
+    }).join("");
+    var reviews = p.reviews.map(function (r, i) {
+      return '<div style="border-top:' + (i ? "1px solid var(--line)" : "0") + ';padding:10px 0"><strong>' + "★★★★★".slice(0, r.rating) + "☆☆☆☆☆".slice(0, 5 - r.rating) +
+        "</strong> · " + esc(r.author) + ' · <span class="muted">' + r.date + "</span>" + (r.otpVerified ? ' <span class="badge">OTP ✓</span>' : "") + "<div>" + esc(r.text) + "</div></div>";
+    }).join("");
+    app.innerHTML = '<main class="wrap section"><a href="#/" class="muted">← Retour</a>' +
+      '<div class="card" style="margin-top:12px"><div class="row">' + scoreDot(score) + '<div style="flex:1"><h1 style="font-size:1.8rem">' + esc(p.name) +
+      '</h1><div class="muted">' + cat.icon + " " + esc(p.specialty) + " · " + esc(p.quartier) + ", " + esc(p.ville) + ' · <span class="badge plan">' + p.plan + "</span></div></div></div>" +
+      '<div style="margin-top:10px">' + p.badges.map(function (b) { return '<span class="badge">✓ ' + esc(b) + "</span>"; }).join("") +
+      (p.lastInspection ? '<span class="badge">🕵️ Inspecteur Mystère : ' + p.lastInspection + "</span>" : "") + "</div>" +
+      '<div class="row" style="margin-top:14px"><a class="btn" href="tel:+' + phone + '">📞 Appeler</a><a class="btn wa" target="_blank" rel="noreferrer" href="https://wa.me/' + phone +
+      "?text=" + encodeURIComponent("Salam, j'ai trouvé votre fiche sur 3afak.") + '">WhatsApp</a><a class="btn ghost" target="_blank" rel="noreferrer" href="https://maps.google.com/?q=' +
+      encodeURIComponent(p.quartier + " " + p.ville) + '">Itinéraire</a></div></div>' +
+      '<div class="card" style="margin-top:14px"><h2>Trust Score ' + score + "/100 — " + esc(lvl.label) + '</h2><p class="muted">Formule publique. Un abonnement payant ne modifie jamais ce score.</p>' +
+      rows + '<p class="notice" style="margin-top:12px">💡 Conseil IA au professionnel : ' + esc(tip.advice) + " <strong>(jusqu'à +" + tip.gain + " points)</strong></p></div>" +
+      '<div class="card" style="margin-top:14px"><h2>Infos pratiques</h2><p>🕒 ' + esc(p.hours) + (p.availableNow ? " · 🟢 disponible maintenant" : "") + "<br>💰 " + esc(p.priceHint) +
+      "<br>🗣️ " + esc(p.languages.join(", ")) + "</p></div>" +
+      '<div class="card" style="margin-top:14px"><h2>Avis vérifiés (' + p.reviews.length + ") · " + avg.toFixed(1) + "/5</h2>" + reviews +
+      '<p class="muted">Chaque avis est lié à une prestation confirmée par SMS OTP, puis filtré par IA. <a href="#/ia">Tester l\'anti-fake →</a></p></div></main>';
+  }
+
+  // ---------- Démarches ----------
+  function adminList() {
+    app.innerHTML = '<main class="wrap section"><h1>🏛️ Démarches administratives en Darija</h1><div class="grid">' +
+      A3.ADMIN_GUIDES.map(function (g) {
+        return '<a href="#/admin/' + g.slug + '" class="card" style="text-decoration:none"><strong>' + esc(g.title) + '</strong><div class="arabic muted">' + esc(g.darijaTitle) +
+          '</div><div class="muted">' + g.steps.length + " étapes · " + esc(g.cost) + "</div></a>";
+      }).join("") + "</div></main>";
+  }
+  function guide(slug) {
+    var g = A3.getGuide(slug);
+    if (!g) return notFound();
+    app.innerHTML = '<main class="wrap section"><a href="#/admin" class="muted">← Toutes les démarches</a><div class="card" style="margin-top:12px"><h1 style="font-size:1.8rem">' +
+      esc(g.title) + '</h1><p class="arabic" style="font-size:1.3rem;margin:0">' + esc(g.darijaTitle) + "</p><p>💰 <strong>Coût :</strong> " + esc(g.cost) +
+      "<br>⏱️ <strong>Délai :</strong> " + esc(g.delay) + "<br>📍 <strong>Où :</strong> " + esc(g.where) + "</p><h2>Documents à préparer</h2><ul>" +
+      g.documents.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + '</ul><h2>Étapes</h2><ol class="steps">' +
+      g.steps.map(function (s) { return "<li><strong>" + esc(s.title) + '</strong><div class="arabic" style="text-align:right">' + esc(s.darija) + "</div></li>"; }).join("") +
+      '</ol><p class="notice">Fiche relue le ' + g.reviewedAt + '. Coûts et délais à confirmer sur le site officiel : <a href="' + g.officialUrl + '" target="_blank" rel="noreferrer">' +
+      g.officialUrl + '</a>.</p><a href="#/lokaly" class="btn">Poser une question à Lokaly AI</a></div></main>';
+  }
+
+  // ---------- Labo IA ----------
+  var SAMPLES = [
+    { label: "Avis authentique (Darija)", text: "Ja f sa3a, sla7 lfuite w n9a lblassa mlli sala. Le devis a été respecté.", rating: 5, otp: true },
+    { label: "Faux avis promo", text: "MEILLEUR PLOMBIER!!!! appelez 0612345678 promo -50%", rating: 5, otp: false },
+    { label: "Attaque concurrent", text: "Arnaque, voleur, n'y allez jamais", rating: 1, otp: false }
+  ];
+  function lab() {
+    var coach = A3.PROS.map(function (p) {
+      var t = A3.bestImprovement(p.trust);
+      return '<tr style="border-top:1px solid var(--line)"><td>' + esc(p.name) + '</td><td align="center">' + A3.proScore(p) + "</td><td>" + esc(t.advice) + '</td><td align="center">+' + t.gain + "</td></tr>";
+    }).join("");
+    app.innerHTML = '<main class="wrap section"><h1>Labo IA</h1><p class="muted">Les briques d\'intelligence artificielle de 3afak. Dans cette version autonome, elles fonctionnent en mode règles.</p>' +
+      '<div class="card"><h2>🛡️ Anti-fake : tester un avis</h2><div class="chips">' +
+      SAMPLES.map(function (s, i) { return '<button class="chip" style="border-color:var(--line)" data-sample="' + i + '">' + esc(s.label) + "</button>"; }).join("") +
+      '</div><textarea id="rtext" style="margin-top:10px" aria-label="Texte de l\'avis"></textarea><div class="row" style="margin-top:8px">' +
+      '<label>Note <select id="rrating"><option>1</option><option>2</option><option>3</option><option>4</option><option selected>5</option></select></label>' +
+      '<label><input type="checkbox" id="rotp" checked> Prestation confirmée par OTP</label>' +
+      '<label>Avis du même appareil (24h) <input type="number" id="rburst" min="0" max="20" value="0" style="width:60px"></label>' +
+      '<button class="btn" id="ranalyze">Analyser</button></div><div id="rresult"></div></div>' +
+      '<div class="card" style="margin-top:14px"><h2>📈 Coach IA des professionnels</h2><p class="muted">Ce que le rapport WhatsApp mensuel dirait à chaque pro : l\'action qui fait gagner le plus de points.</p>' +
+      '<table style="width:100%;border-collapse:collapse;font-size:.9rem"><thead><tr><th align="left">Pro</th><th>Score</th><th align="left">Action recommandée</th><th>Gain</th></tr></thead><tbody>' +
+      coach + "</tbody></table></div></main>";
+    var t = document.getElementById("rtext"), rt = document.getElementById("rrating"), ro = document.getElementById("rotp");
+    function load(i) { t.value = SAMPLES[i].text; rt.value = SAMPLES[i].rating; ro.checked = SAMPLES[i].otp; document.getElementById("rresult").innerHTML = ""; }
+    load(0);
+    app.querySelectorAll("[data-sample]").forEach(function (b) { b.addEventListener("click", function () { load(+b.getAttribute("data-sample")); }); });
+    document.getElementById("ranalyze").addEventListener("click", function () {
+      var r = A3.analyzeReviewLocally({ text: t.value, rating: +rt.value, otpVerified: ro.checked, reviewsSameDevice24h: +document.getElementById("rburst").value });
+      document.getElementById("rresult").innerHTML = '<div style="margin-top:14px"><h3 class="verdict-' + r.verdict.split(" ")[0] + '">Verdict : ' + r.verdict + " — risque " + r.risk +
+        "/100</h3><h4>Signaux détectés</h4>" + (r.signals.length ? "<ul>" + r.signals.map(function (s) { return "<li>" + esc(s.label) + " (+" + s.weight + ")</li>"; }).join("") + "</ul>" :
+        '<p class="muted">Aucun signal suspect.</p>') + "</div>";
+    });
+  }
+
+  function notFound() {
+    app.innerHTML = '<main class="wrap section"><h1>Page introuvable</h1><a href="#/" class="btn">Retour à l\'accueil</a></main>';
+  }
+
+  function route() {
+    var parts = (location.hash.replace(/^#\/?/, "") || "").split("/");
+    var page = parts[0], arg = decodeURIComponent(parts[1] || "");
+    if (page === "pro") pro(arg);
+    else if (page === "cat") category(arg);
+    else if (page === "admin") arg ? guide(arg) : adminList();
+    else if (page === "ia") lab();
+    else {
+      home();
+      if (page === "lokaly") document.getElementById("lokaly").scrollIntoView();
+      return;
+    }
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>

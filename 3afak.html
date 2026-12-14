@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#3a44ee">
 <title>3afak — Trouve. Vérifie. Agis.</title>
+<meta name="claude:search" content="Prototype d'application web pour trouver et vérifier des professionnels de quartier (santé, artisans, beauté, restaurants) avec un score de confiance public sur 100. On y cherche en Darija, arabe ou français, on discute avec un assistant, on lit des fiches détaillées et des démarches administratives en étapes, et on teste un détecteur de faux avis. Interface mobile en bleu électrique, bleu nuit, vert anis, pêche et lavande, avec cartes arrondies ; proche d'un annuaire de confiance ou d'une app de recommandations locales.">
 <meta name="description" content="La plateforme marocaine de confiance pour trouver et vérifier un professionnel. Trust Score public, avis OTP, Lokaly AI en Darija.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%20role%3D%22img%22%20aria-label%3D%223afak%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2317175e%22%2F%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%233a44ee%22%2F%3E%20%3C%2FlinearGradient%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22120%22%20fill%3D%22url(%23bg)%22%2F%3E%20%3C!--%20%C3%89pingle%20%3A%20%C2%AB%20Trouve%20%C2%BB%20--%3E%20%3Cpath%20d%3D%22M256%2092C168%2092%20108%20156%20108%20238c0%2092%20104%20162%20148%20198%2044-36%20148-106%20148-198%200-82-60-146-148-146z%22%20fill%3D%22%23fff%22%2F%3E%20%3C!--%20Coche%20%3A%20%C2%AB%20V%C3%A9rifie%20%C2%BB%20--%3E%20%3Cpath%20d%3D%22M190%20240l46%2044%2088-92%22%20fill%3D%22none%22%20stroke%3D%22%233a44ee%22%20stroke-width%3D%2240%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C!--%20%C3%89tincelle%20%3A%20%C2%AB%20Agis%20%C2%BB%20--%3E%20%3Cpath%20d%3D%22M404%2064c6%2030%2014%2038%2044%2044-30%206-38%2014-44%2044-6-30-14-38-44-44%2030-6%2038-14%2044-44z%22%20fill%3D%22%23e3ef9c%22%2F%3E%20%3C%2Fsvg%3E">
 <style>
@@ -100,11 +101,11 @@ footer { padding: 30px 0; color: var(--muted); font-size: .85rem; border-top: 1p
 <body>
 <header class="top">
   <div class="wrap">
-    <a href="#/" class="logo" aria-label="3afak, accueil"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%20role%3D%22img%22%20aria-label%3D%223afak%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2317175e%22%2F%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%233a44ee%22%2F%3E%20%3C%2FlinearGradient%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22120%22%20fill%3D%22url(%23bg)%22%2F%3E%20%3C!--%20%C3%89pingle%20%3A%20%C2%AB%20Trouve%20%C2%BB%20--%3E%20%3Cpath%20d%3D%22M256%2092C168%2092%20108%20156%20108%20238c0%2092%20104%20162%20148%20198%2044-36%20148-106%20148-198%200-82-60-146-148-146z%22%20fill%3D%22%23fff%22%2F%3E%20%3C!--%20Coche%20%3A%20%C2%AB%20V%C3%A9rifie%20%C2%BB%20--%3E%20%3Cpath%20d%3D%22M190%20240l46%2044%2088-92%22%20fill%3D%22none%22%20stroke%3D%22%233a44ee%22%20stroke-width%3D%2240%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C!--%20%C3%89tincelle%20%3A%20%C2%AB%20Agis%20%C2%BB%20--%3E%20%3Cpath%20d%3D%22M404%2064c6%2030%2014%2038%2044%2044-30%206-38%2014-44%2044-6-30-14-38-44-44%2030-6%2038-14%2044-44z%22%20fill%3D%22%23e3ef9c%22%2F%3E%20%3C%2Fsvg%3E" alt="" width="34" height="34"><span><b>3</b>afak</span></a>
+    <a href="#accueil" class="logo" aria-label="3afak, accueil"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%20role%3D%22img%22%20aria-label%3D%223afak%22%3E%20%3Cdefs%3E%20%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%20%3Cstop%20offset%3D%220%22%20stop-color%3D%22%2317175e%22%2F%3E%20%3Cstop%20offset%3D%221%22%20stop-color%3D%22%233a44ee%22%2F%3E%20%3C%2FlinearGradient%3E%20%3C%2Fdefs%3E%20%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22120%22%20fill%3D%22url(%23bg)%22%2F%3E%20%3C!--%20%C3%89pingle%20%3A%20%C2%AB%20Trouve%20%C2%BB%20--%3E%20%3Cpath%20d%3D%22M256%2092C168%2092%20108%20156%20108%20238c0%2092%20104%20162%20148%20198%2044-36%20148-106%20148-198%200-82-60-146-148-146z%22%20fill%3D%22%23fff%22%2F%3E%20%3C!--%20Coche%20%3A%20%C2%AB%20V%C3%A9rifie%20%C2%BB%20--%3E%20%3Cpath%20d%3D%22M190%20240l46%2044%2088-92%22%20fill%3D%22none%22%20stroke%3D%22%233a44ee%22%20stroke-width%3D%2240%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%20%3C!--%20%C3%89tincelle%20%3A%20%C2%AB%20Agis%20%C2%BB%20--%3E%20%3Cpath%20d%3D%22M404%2064c6%2030%2014%2038%2044%2044-30%206-38%2014-44%2044-6-30-14-38-44-44%2030-6%2038-14%2044-44z%22%20fill%3D%22%23e3ef9c%22%2F%3E%20%3C%2Fsvg%3E" alt="" width="34" height="34"><span><b>3</b>afak</span></a>
     <nav class="nav">
-      <a href="#/lokaly">Lokaly AI</a>
-      <a href="#/admin">Démarches</a>
-      <a href="#/ia">Labo IA</a>
+      <a href="#lokaly">Lokaly AI</a>
+      <a href="#admin">Démarches</a>
+      <a href="#ia">Labo IA</a>
     </nav>
   </div>
 </header>
@@ -151,7 +152,7 @@ Douz l-fiche bach tchouf l-badges w l-avis OTP, wla sifet WhatsApp direct.`,proI
     var cat = A3.getCategory(pro.category);
     var badges = pro.badges.slice(0, 3).map(function (b) { return '<span class="badge">✓ ' + esc(b) + "</span>"; }).join("");
     var rs = (reasons || []).map(function (r) { return '<span class="badge plan">' + esc(r) + "</span>"; }).join("");
-    return '<a href="#/pro/' + pro.id + '" class="card" style="text-decoration:none;display:block"><div class="row">' + scoreDot(A3.proScore(pro)) +
+    return '<a href="#pro-' + pro.id + '" class="card" style="text-decoration:none;display:block"><div class="row">' + scoreDot(A3.proScore(pro)) +
       "<div><strong>" + esc(pro.name) + '</strong><div class="muted">' + cat.icon + " " + esc(pro.specialty) + " · " + esc(pro.quartier) +
       (pro.availableNow ? " · 🟢 Dispo" : "") + '</div></div></div><div style="margin-top:8px">' + badges + rs + "</div></a>";
   }
@@ -161,7 +162,7 @@ Douz l-fiche bach tchouf l-badges w l-avis OTP, wla sifet WhatsApp direct.`,proI
   function home() {
     var cats = A3.CATEGORIES.map(function (c) {
       var n = A3.PROS.filter(function (p) { return p.category === c.id; }).length;
-      return '<a href="' + (c.id === "admin" ? "#/admin" : "#/cat/" + c.id) + '" class="card cat" style="--c:' + c.color + '"><div class="icon">' + c.icon +
+      return '<a href="' + (c.id === "admin" ? "#admin" : "#cat-" + c.id) + '" class="card cat" style="--c:' + c.color + '"><div class="icon">' + c.icon +
         "</div><div><strong>" + esc(c.label) + '</strong><div class="muted" dir="auto">' + esc(c.darija) + '</div><div class="muted">' +
         (c.id === "admin" ? A3.ADMIN_GUIDES.length + " fiches" : n + " pros vérifiés") + "</div></div></a>";
     }).join("");
@@ -196,7 +197,7 @@ Douz l-fiche bach tchouf l-badges w l-avis OTP, wla sifet WhatsApp direct.`,proI
     box.innerHTML = '<div class="card" style="margin-top:16px;color:var(--fg)"><div class="muted" style="margin-bottom:10px">Compris : ' + esc(understood) +
       " — trié par Trust Score</div>" +
       guides.map(function (g) {
-        return '<a href="#/admin/' + g.slug + '" class="card" style="display:block;margin-bottom:10px;text-decoration:none">🏛️ <strong>' + esc(g.title) +
+        return '<a href="#admin-' + g.slug + '" class="card" style="display:block;margin-bottom:10px;text-decoration:none">🏛️ <strong>' + esc(g.title) +
           '</strong> <span class="arabic muted">' + esc(g.darijaTitle) + "</span></a>";
       }).join("") +
       '<div class="grid">' + r.results.map(function (x) { return proCard(x.pro, x.reasons); }).join("") + "</div>" +
@@ -222,7 +223,7 @@ Douz l-fiche bach tchouf l-badges w l-avis OTP, wla sifet WhatsApp direct.`,proI
       }
       (m.guideSlugs || []).forEach(function (s) {
         var g = A3.getGuide(s);
-        extra += '<a href="#/admin/' + s + '" class="btn ghost" style="margin-top:8px;align-self:flex-start">🏛️ Ouvrir la fiche « ' + esc(g.title) + " »</a>";
+        extra += '<a href="#admin-' + s + '" class="btn ghost" style="margin-top:8px;align-self:flex-start">🏛️ Ouvrir la fiche « ' + esc(g.title) + " »</a>";
       });
       return '<div style="display:flex;flex-direction:column"><div class="msg ' + m.role + '">' + esc(m.content) + "</div>" + extra + "</div>";
     }).join("");
@@ -248,7 +249,7 @@ Douz l-fiche bach tchouf l-badges w l-avis OTP, wla sifet WhatsApp direct.`,proI
     var c = A3.getCategory(id);
     if (!c) return notFound();
     var list = A3.PROS.filter(function (p) { return p.category === id; }).sort(byScore);
-    app.innerHTML = '<main class="wrap section"><a href="#/" class="muted">← Retour</a><h1 style="margin-top:12px">' + c.icon + " " + esc(c.label) +
+    app.innerHTML = '<main class="wrap section"><a href="#accueil" class="muted">← Retour</a><h1 style="margin-top:12px">' + c.icon + " " + esc(c.label) +
       '</h1><p class="muted" dir="auto">' + esc(c.darija) + ' · trié par Trust Score</p><div class="grid">' + list.map(function (p) { return proCard(p); }).join("") + "</div></main>";
   }
 
@@ -267,7 +268,7 @@ Douz l-fiche bach tchouf l-badges w l-avis OTP, wla sifet WhatsApp direct.`,proI
       return '<div style="border-top:' + (i ? "1px solid var(--line)" : "0") + ';padding:10px 0"><strong>' + "★★★★★".slice(0, r.rating) + "☆☆☆☆☆".slice(0, 5 - r.rating) +
         "</strong> · " + esc(r.author) + ' · <span class="muted">' + r.date + "</span>" + (r.otpVerified ? ' <span class="badge">OTP ✓</span>' : "") + "<div>" + esc(r.text) + "</div></div>";
     }).join("");
-    app.innerHTML = '<main class="wrap section"><a href="#/" class="muted">← Retour</a>' +
+    app.innerHTML = '<main class="wrap section"><a href="#accueil" class="muted">← Retour</a>' +
       '<div class="card" style="margin-top:12px"><div class="row">' + scoreDot(score) + '<div style="flex:1"><h1 style="font-size:1.8rem">' + esc(p.name) +
       '</h1><div class="muted">' + cat.icon + " " + esc(p.specialty) + " · " + esc(p.quartier) + ", " + esc(p.ville) + ' · <span class="badge plan">' + p.plan + "</span></div></div></div>" +
       '<div style="margin-top:10px">' + p.badges.map(function (b) { return '<span class="badge">✓ ' + esc(b) + "</span>"; }).join("") +
@@ -278,29 +279,29 @@ Douz l-fiche bach tchouf l-badges w l-avis OTP, wla sifet WhatsApp direct.`,proI
       '<div class="card" style="margin-top:14px"><h2>Trust Score ' + score + "/100 — " + esc(lvl.label) + '</h2><p class="muted">Formule publique. Un abonnement payant ne modifie jamais ce score.</p>' +
       rows + '<p class="notice" style="margin-top:12px">💡 Conseil IA au professionnel : ' + esc(tip.advice) + " <strong>(jusqu'à +" + tip.gain + " points)</strong></p></div>" +
       '<div class="card" style="margin-top:14px"><h2>Infos pratiques</h2><p>🕒 ' + esc(p.hours) + (p.availableNow ? " · 🟢 disponible maintenant" : "") + "<br>💰 " + esc(p.priceHint) +
-      "<br>🗣️ " + esc(p.languages.join(", ")) + "</p></div>" +
+      "<br>🗣️ " + esc(p.languages.join(", ")) + "<br>📞 " + esc(p.phone) + "</p></div>" +
       '<div class="card" style="margin-top:14px"><h2>Avis vérifiés (' + p.reviews.length + ") · " + avg.toFixed(1) + "/5</h2>" + reviews +
-      '<p class="muted">Chaque avis est lié à une prestation confirmée par SMS OTP, puis filtré par IA. <a href="#/ia">Tester l\'anti-fake →</a></p></div></main>';
+      '<p class="muted">Chaque avis est lié à une prestation confirmée par SMS OTP, puis filtré par IA. <a href="#ia">Tester l\'anti-fake →</a></p></div></main>';
   }
 
   // ---------- Démarches ----------
   function adminList() {
     app.innerHTML = '<main class="wrap section"><h1>🏛️ Démarches administratives en Darija</h1><div class="grid">' +
       A3.ADMIN_GUIDES.map(function (g) {
-        return '<a href="#/admin/' + g.slug + '" class="card" style="text-decoration:none"><strong>' + esc(g.title) + '</strong><div class="arabic muted">' + esc(g.darijaTitle) +
+        return '<a href="#admin-' + g.slug + '" class="card" style="text-decoration:none"><strong>' + esc(g.title) + '</strong><div class="arabic muted">' + esc(g.darijaTitle) +
           '</div><div class="muted">' + g.steps.length + " étapes · " + esc(g.cost) + "</div></a>";
       }).join("") + "</div></main>";
   }
   function guide(slug) {
     var g = A3.getGuide(slug);
     if (!g) return notFound();
-    app.innerHTML = '<main class="wrap section"><a href="#/admin" class="muted">← Toutes les démarches</a><div class="card" style="margin-top:12px"><h1 style="font-size:1.8rem">' +
+    app.innerHTML = '<main class="wrap section"><a href="#admin" class="muted">← Toutes les démarches</a><div class="card" style="margin-top:12px"><h1 style="font-size:1.8rem">' +
       esc(g.title) + '</h1><p class="arabic" style="font-size:1.3rem;margin:0">' + esc(g.darijaTitle) + "</p><p>💰 <strong>Coût :</strong> " + esc(g.cost) +
       "<br>⏱️ <strong>Délai :</strong> " + esc(g.delay) + "<br>📍 <strong>Où :</strong> " + esc(g.where) + "</p><h2>Documents à préparer</h2><ul>" +
       g.documents.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") + '</ul><h2>Étapes</h2><ol class="steps">' +
       g.steps.map(function (s) { return "<li><strong>" + esc(s.title) + '</strong><div class="arabic" style="text-align:right">' + esc(s.darija) + "</div></li>"; }).join("") +
       '</ol><p class="notice">Fiche relue le ' + g.reviewedAt + '. Coûts et délais à confirmer sur le site officiel : <a href="' + g.officialUrl + '" target="_blank" rel="noreferrer">' +
-      g.officialUrl + '</a>.</p><a href="#/lokaly" class="btn">Poser une question à Lokaly AI</a></div></main>';
+      g.officialUrl + '</a>.</p><a href="#lokaly" class="btn">Poser une question à Lokaly AI</a></div></main>';
   }
 
   // ---------- Labo IA ----------
@@ -338,12 +339,13 @@ Douz l-fiche bach tchouf l-badges w l-avis OTP, wla sifet WhatsApp direct.`,proI
   }
 
   function notFound() {
-    app.innerHTML = '<main class="wrap section"><h1>Page introuvable</h1><a href="#/" class="btn">Retour à l\'accueil</a></main>';
+    app.innerHTML = '<main class="wrap section"><h1>Page introuvable</h1><a href="#accueil" class="btn">Retour à l\'accueil</a></main>';
   }
 
   function route() {
-    var parts = (location.hash.replace(/^#\/?/, "") || "").split("/");
-    var page = parts[0], arg = decodeURIComponent(parts[1] || "");
+    var h = location.hash.replace(/^#/, "");
+    var m = /^(pro|cat|admin)-(.+)$/.exec(h);
+    var page = m ? m[1] : h, arg = m ? m[2] : "";
     if (page === "pro") pro(arg);
     else if (page === "cat") category(arg);
     else if (page === "admin") arg ? guide(arg) : adminList();

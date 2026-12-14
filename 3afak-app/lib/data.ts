@@ -5,11 +5,11 @@
 import type { AdminGuide, Category, Pro } from "./types.ts";
 
 export const CATEGORIES: Category[] = [
-  { id: "sante", label: "Santé", darija: "S7a · صحة", icon: "🩺", color: "#dc2626" },
-  { id: "artisanat", label: "Artisanat & BTP", darija: "7rayfiya · حرفيين", icon: "🔧", color: "#16a34a" },
-  { id: "beaute", label: "Beauté & Bien-être", darija: "Zin · زين", icon: "✂️", color: "#9333ea" },
-  { id: "restauration", label: "Restauration", darija: "Makla · ماكلة", icon: "🍽️", color: "#ca8a04" },
-  { id: "admin", label: "Admin marocaine", darija: "Lwra9 · لوراق", icon: "🏛️", color: "#2563eb" },
+  { id: "sante", label: "Santé", darija: "S7a · صحة", icon: "🩺", color: "#c9ccff" },
+  { id: "artisanat", label: "Artisanat & BTP", darija: "7rayfiya · حرفيين", icon: "🔧", color: "#e3ef9c" },
+  { id: "beaute", label: "Beauté & Bien-être", darija: "Zin · زين", icon: "✂️", color: "#bfaaf3" },
+  { id: "restauration", label: "Restauration", darija: "Makla · ماكلة", icon: "🍽️", color: "#f1c3a3" },
+  { id: "admin", label: "Admin marocaine", darija: "Lwra9 · لوراق", icon: "🏛️", color: "#dcdcf0" },
 ];
 
 export const PROS: Pro[] = [

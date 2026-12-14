@@ -11,7 +11,10 @@ export default function Home() {
     <main>
       <section className="hero">
         <div className="wrap">
-          <h1>Trouve. Vérifie. Agis.</h1>
+          <div className="palette" aria-hidden>
+            {["#3a44ee", "#17175e", "#e3ef9c", "#f1c3a3", "#bfaaf3"].map((c) => <span key={c} style={{ background: c }} />)}
+          </div>
+          <h1>Trouve. Vérifie. <em>Agis.</em></h1>
           <p className="arabic" style={{ textAlign: "left", direction: "rtl", unicodeBidi: "plaintext" }}>قلب — تأكد — دير</p>
           <p>Des professionnels vérifiés à Kénitra, notés par un Trust Score public — pas par des faux avis.</p>
           <SearchBox />
@@ -27,9 +30,11 @@ export default function Home() {
               return (
                 <a key={c.id} href={c.id === "admin" ? "#admin" : `#cat-${c.id}`} className="card cat" style={{ ["--c" as string]: c.color }}>
                   <div className="icon">{c.icon}</div>
-                  <strong>{c.label}</strong>
-                  <div className="muted">{c.darija}</div>
-                  <div className="muted">{c.id === "admin" ? `${ADMIN_GUIDES.length} fiches` : `${n} pros vérifiés`}</div>
+                  <div>
+                    <strong>{c.label}</strong>
+                    <div className="muted" dir="auto">{c.darija}</div>
+                    <div className="muted">{c.id === "admin" ? `${ADMIN_GUIDES.length} fiches` : `${n} pros vérifiés`}</div>
+                  </div>
                 </a>
               );
             })}

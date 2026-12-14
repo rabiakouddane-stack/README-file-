@@ -33,15 +33,17 @@ export default function LokalyChat() {
   const [listening, setListening] = useState(false);
   const [speechLang, setSpeechLang] = useState("ar-MA");
   const [speechOk, setSpeechOk] = useState(false);
-  const endRef = useRef<HTMLDivElement>(null);
+  const chatRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const w = window as unknown as { SpeechRecognition?: SpeechCtor; webkitSpeechRecognition?: SpeechCtor };
     setSpeechOk(Boolean(w.SpeechRecognition || w.webkitSpeechRecognition));
   }, []);
+  // Fait défiler uniquement la zone du chat (jamais la page), et seulement après un échange.
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [messages]);
+    const el = chatRef.current;
+    if (el && messages.length > 1) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+  }, [messages, loading]);
 
   async function send(text: string) {
     const content = text.trim();
@@ -90,7 +92,7 @@ export default function LokalyChat() {
         )}
       </div>
       <p className="muted">Assistant Darija-natif : il cherche dans les fiches vérifiées, explique le Trust Score et guide les démarches. Il n&apos;invente jamais un professionnel.</p>
-      <div className="chat" aria-live="polite">
+      <div className="chat" aria-live="polite" ref={chatRef}>
         {messages.map((m, i) => (
           <div key={i} style={{ display: "flex", flexDirection: "column" }}>
             <div className={`msg ${m.role}`}>{m.content}</div>
@@ -113,7 +115,6 @@ export default function LokalyChat() {
           </div>
         ))}
         {loading && <div className="msg assistant">Lokaly kay9elleb… 🔎</div>}
-        <div ref={endRef} />
       </div>
       <div className="chips" style={{ color: "var(--fg)" }}>
         {SUGGESTIONS.map((s) => (

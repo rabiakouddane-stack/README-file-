@@ -1,13 +1,16 @@
 # README-file-
 
-Un petit site web en HTML, commencé par une page d'accueil qui dit « Bonjour ! ».
+Un petit site web en HTML, commencé par une page d'accueil qui dit « Bonjour ! »,
+et le prototype de **3afak**, la plateforme marocaine de confiance (« Trouve. Vérifie. Agis. »).
 
 ## Contenu
 
-| Fichier      | Rôle                                   |
-|--------------|----------------------------------------|
-| `index.html` | Page d'accueil qui affiche « Bonjour ! » |
-| `README.md`  | Présentation du projet (ce fichier)    |
+| Fichier / dossier              | Rôle                                                       |
+|--------------------------------|------------------------------------------------------------|
+| `index.html`                   | Page d'accueil qui affiche « Bonjour ! »                   |
+| `3afak-app/`                   | Prototype 3afak (Next.js) avec Lokaly AI et l'anti-fake IA — voir son [README](3afak-app/README.md) |
+| `docs/strategie-ia-3afak.md`   | Stratégie IA de 3afak : tendances 2026, coûts, feuille de route |
+| `README.md`                    | Présentation du projet (ce fichier)                        |
 
 ## Voir la page
 

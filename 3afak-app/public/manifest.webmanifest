@@ -1,0 +1,10 @@
+{
+  "name": "3afak — Trouve. Vérifie. Agis.",
+  "short_name": "3afak",
+  "lang": "fr",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f7fb",
+  "theme_color": "#1d4ed8",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

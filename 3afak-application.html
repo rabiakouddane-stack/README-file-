@@ -140,6 +140,7 @@ h2{font-size:26px;margin-bottom:4px}
 .qa{display:flex;gap:4px;flex-shrink:0}
 .qa a,.qa button{border:0;background:var(--bg);width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;text-decoration:none;color:var(--ink)}
 .qa a:hover,.qa button:hover{background:var(--blue-l)}
+@media(max-width:560px){.row{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:'av mid score' 'qa qa heart';gap:8px 12px;padding:12px}.row .av{grid-area:av}.row .mid{grid-area:mid}.row .score{grid-area:score;width:auto}.row .qa{grid-area:qa}.row .heart{grid-area:heart;justify-self:end}}
 .empty{text-align:center;padding:40px 16px;color:var(--ink3)}
 .empty b{display:block;color:var(--ink);font-size:16px;margin-bottom:4px}
 
@@ -234,7 +235,7 @@ const ALIAS={tbib:'medecin sante',tbiba:'medecin sante',doktor:'medecin sante',d
  'طبيب':'medecin sante','طبيبة':'medecin sante','دكتور':'medecin sante','سبيطار':'clinique urgences','مصحة':'clinique','كلينيك':'clinique','سنان':'dentiste','أسنان':'dentiste','اسنان':'dentiste',
  'حلاق':'coiffure barbier','حجام':'coiffure barbier','كوافور':'coiffure','كوافورة':'coiffure','مطعم':'restaurant','ماكلة':'restaurant tajine traiteur','قهوة':'cafe','مقهى':'cafe','طاجين':'tajine','حوت':'poisson',
  'بلومبي':'plomberie plombier','سباك':'plomberie plombier','ترسيسيان':'electricite electricien','تريسيان':'electricite electricien','كهربائي':'electricien','ضو':'electricite panne','صباغ':'peinture','حمام':'hammam','صيدلية':'pharmacie','فرماسيان':'pharmacie','دوا':'pharmacie medicaments','ممون':'traiteur','تريتور':'traiteur','عرس':'traiteur mariage'};
-const STOP=new Set('fin feen fen kayn kayna kayen wach bghit bghina bgheet 3afak afak 3afakom chi chy wahed wa7ed f fi l le la les de du des un une et a dyal dial dyali li lli ana ndir kifach kif 3la ala m3a b ou o w je cherche veux voudrais trouve trouver un pour près pres de dans quartier hay 7ay mzyan mezyan meilleur bon bonne svp merci في فين كاين كاينة واش بغيت شي واحد ديال لي أنا انا على مع و حي الحي مزيان عافاك'.split(' ').map(w=>w.normalize('NFD')));
+const STOP=new Set('salam slm salut bonjour bonsoir hello hi labas سلام السلام مرحبا لاباس fin feen fen kayn kayna kayen wach bghit bghina bgheet 3afak afak 3afakom chi chy wahed wa7ed f fi l le la les de du des un une et a dyal dial dyali li lli ana ndir kifach kif 3la ala m3a b ou o w je cherche veux voudrais trouve trouver un pour près pres de dans quartier hay 7ay mzyan mezyan meilleur bon bonne svp merci في فين كاين كاينة واش بغيت شي واحد ديال لي أنا انا على مع و حي الحي مزيان عافاك'.split(' ').map(w=>w.normalize('NFD')));
 const OPENW=new Set(['daba','dorka','maintenant','ouvert','ouverte','mfto7','mftoh','m7lol','mhlol','دابا','دركا','محلول','مفتوح','الآن','الان'].map(w=>w.normalize('NFD')));
 const QWORDS={mimosas:'Mimosas',mimoza:'Mimosas','ميموزا':'Mimosas','الميموزا':'Mimosas',centre:'Centre Ville',centre_ville:'Centre Ville',lmdina:'Centre Ville','وسط':'Centre Ville',bir:'Bir Rami',rami:'Bir Rami','بئر':'Bir Rami','الرامي':'Bir Rami',massira:'Al Massira','المسيرة':'Al Massira',campus:'Campus','الجامعة':'Campus'};
 const nrm=s=>norm(s).replace(/[ً-ٰٟـ]/g,'').replace(/[إأآ]/g,'ا');
@@ -356,7 +357,7 @@ function heroHtml(compact){
   </div>
   <div class="hsearch">
    <input id="hq" data-f="q" value="${esc(S.filters.q||'')}" placeholder="${tr('ph')}" aria-label="${tr('search')}">
-   <div class="hcity">🏙️ <select id="hcity" aria-label="Ville">${CITIES.map(c=>`<option value="${c[0]}" ${S.city===c[0]?'selected':''}>${c[1]} ${c[2]}</option>`).join('')}</select></div>
+   <div class="hcity"><select id="hcity" aria-label="Ville">${CITIES.map(c=>`<option value="${c[0]}" ${S.city===c[0]?'selected':''}>${c[1]} ${c[2]}</option>`).join('')}</select></div>
    <button data-a="heroSearch">🔍 ${tr('btnSearch')}</button>
   </div>
   <div class="hchips">${QUICK_CHIPS.map(c=>`<button data-a="chipSearch" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>
@@ -429,7 +430,7 @@ function lokalyReply(text){const t=nrm(text),ws=t.replace(/[^\p{L}\p{N}\s]/gu,' 
  if(/trust|score|نقطة|ثقة|kifach kat7sbo|ki7sbo/.test(t))return {k:'trust'};
  const g=GUIDE_KEYS.find(([,ks])=>ks.some(k=>ws.includes(nrm(k))));if(g)return {k:'guide',i:g[0]};
  const pq=parseQuery(text);
- if(!pq.terms.length&&!pq.quartier&&!pq.open)return {k:ws.some(w=>/^(salam|slm|salut|bonjour|hello|سلام|السلام|مرحبا)/.test(w))?'hello':'none'};
+ if(!pq.terms.length&&!pq.quartier&&!pq.open)return {k:ws.length?'hello':'none'};
  const r=matchPros(D.pros.filter(p=>p.status==='active'),pq).sort((a,b)=>b.trust-a.trust).slice(0,3);
  return r.length?{k:'pros',ids:r.map(p=>p.id),q:pq.quartier,o:pq.open}:{k:'none'}}
 function lkMsg(m){if(m.u)return `<div class="lk-u">${esc(m.u)}</div>`;let h='';
@@ -626,7 +627,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.modal)closeModal(
 document.addEventListener('input',e=>{const f=e.target.dataset.f;if(f==='q'){S.filters.q=e.target.value;
   if(!S.searched&&e.target.value.trim()){S.searched=true;const id=e.target.id;render();const inp=document.getElementById(id);if(inp){inp.focus();inp.setSelectionRange(inp.value.length,inp.value.length)}}
   else{renderResults()}}});
-document.addEventListener('change',e=>{const f=e.target.dataset.f;if(!f)return;const v=e.target.type==='checkbox'?e.target.checked:e.target.value;
+document.addEventListener('change',e=>{const f=e.target.dataset.f;if(!f||f==='q')return;const v=e.target.type==='checkbox'?e.target.checked:e.target.value;
   if(f==='asPro'){S.proId=+v;render();return}
   S.filters[f]=(f==='min')?+v:v;renderResults()});
 render();

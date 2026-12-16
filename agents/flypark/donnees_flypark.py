@@ -296,6 +296,20 @@ def comparer_prix(duree_jours: int) -> dict:
     }
 
 
+PLATEFORMES_CONNUES = ("allopark", "parkmundo", "parkos", "free2move", "onepark", "parkvia")
+
+
+def canal(source: str) -> str:
+    """Regroupe les noms de source de l'appli (« allopark », « AlloPark (import manuel) »,
+    « Email - ParkMundo »…) sous un seul nom : la plateforme, sinon « Direct et réseaux »."""
+    s = (source or "").lower().replace(" ", "")
+    noms = {p["nom"].lower().replace(" ", ""): p["nom"] for p in config()["plateformes"]}
+    for cle in PLATEFORMES_CONNUES:
+        if cle in s:
+            return noms.get(cle, cle)
+    return "Direct et réseaux"
+
+
 def revenu_net_plateformes(mois: str | None = None) -> dict:
     """Ce que rapporte chaque canal une fois la commission retirée."""
     commissions = {p["nom"]: p for p in config()["plateformes"]}
@@ -303,7 +317,9 @@ def revenu_net_plateformes(mois: str | None = None) -> dict:
     for r in lire_csv("reservations.csv"):
         if r["statut"] == "annulée" or (mois and not r["date_arrivee"].startswith(mois)):
             continue
-        p = commissions.get(r["source"], {"commission_pct": None, "frais_fixes": 0})
+        nom_canal = canal(r["source"])
+        p = commissions.get(nom_canal, {"commission_pct": 0 if nom_canal == "Direct et réseaux" else None,
+                                        "frais_fixes": 0})
         if r.get("montant_brut"):  # réservation reçue par l'API : l'appli a déjà retiré la commission
             brut = _montant(r["montant_brut"])
             commission = brut - _montant(r["montant"])
@@ -312,13 +328,16 @@ def revenu_net_plateformes(mois: str | None = None) -> dict:
             brut = _montant(r["montant"])
             commission = brut * (p["commission_pct"] or 0) / 100 + p.get("frais_fixes", 0)
             commission_connue = p["commission_pct"] is not None
-        ligne = resultat[r["source"]]
+        ligne = resultat[nom_canal]
         ligne["reservations"] += 1
         ligne["brut"] += brut
         ligne["commission"] += round(commission, 2)
         ligne["net"] += round(brut - commission, 2)
         if not commission_connue:
             ligne["attention"] = "commission inconnue : ajoute cette plateforme dans config.json"
+    for ligne in resultat.values():
+        for k in ("brut", "commission", "net"):
+            ligne[k] = round(ligne[k], 2)
     return dict(resultat)
 
 

@@ -132,6 +132,10 @@ def synchroniser() -> str:
         (DOSSIER_APPLI / "derniere_synchro.txt").write_text(f"{datetime.now():%Y-%m-%d %H:%M}\n", encoding="utf-8")
     d.utiliser_donnees(DOSSIER_APPLI)
     actives = [r for r in reservations if r["statut"] != "annulée"]
+    aujourd_hui = datetime.now().strftime("%Y-%m-%d")
     especes = [r for r in actives if r["paiement"] == "especes" and r["etat_paiement"] != "réglé"]
+    a_venir = [r for r in especes if (r["date_depart"] or r["date_arrivee"]) >= aujourd_hui]
     return (f"Appli lue : {len(reservations)} réservations ({len(reservations) - len(actives)} annulées), "
-            f"{len(paiements)} réglées, {len(especes)} à encaisser en espèces, {len(depenses)} dépenses.")
+            f"{len(paiements)} réglées. Espèces non marquées réglées : {len(a_venir)} pour des séjours en cours "
+            f"ou à venir, {len(especes) - len(a_venir)} pour des séjours déjà terminés (à vérifier). "
+            f"{len(depenses)} dépenses.")

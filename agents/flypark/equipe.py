@@ -140,6 +140,11 @@ OUTILS = {
         _outil("importer_reservations", "Fait entrer dans FlyPark les réservations reçues du site et des plateformes."),
         d.importer_reservations,
     ),
+    "synchroniser_appli": (
+        _outil("synchroniser_appli", "Relit les vraies réservations, paiements et dépenses dans l'appli fly-park.fr "
+               "(lecture seule : rien n'est modifié dans l'appli). À faire avant tout contrôle ou chiffre."),
+        lambda: __import__("appli_flypark").synchroniser(),
+    ),
     "rapprochement_jour": (
         _outil("rapprochement_jour", "Compare voitures, paiements, reçus et espèces par employé pour une journée.",
                jour=("?string", "Date AAAA-MM-JJ. Vide = aujourd'hui.")),
@@ -249,11 +254,12 @@ SPECIALISTES = {
     "controle": {
         "titre": "Automatisation & contrôle",
         "consignes": """Tu es l'agent Automatisation & contrôle.
-- Importe les réservations du site et des plateformes dans FlyPark.
+- Commence par synchroniser_appli : l'appli fly-park.fr est la source des réservations
+  (site, plateformes, mails et guichet). Tu ne peux rien y modifier.
 - Vérifie les entrées vues par la caméra contre les réservations et les paiements.
 - Pour chaque voiture entrée sans paiement, envoie une alerte au gérant (plaque, heure, problème).
   Signale aussi quand la lecture de la plaque est peu fiable (confiance < 0,9).""",
-        "outils": ["importer_reservations", "verifier_entrees", "chercher_reservation", "alerter_gerant"],
+        "outils": ["synchroniser_appli", "verifier_entrees", "chercher_reservation", "alerter_gerant"],
         "web": False,
     },
     "compta": {
@@ -263,7 +269,7 @@ SPECIALISTES = {
 - Repère les écarts d'espèces par employé et présente-les comme des FAITS, avec les explications
   possibles (oubli de reçu, erreur de saisie…). Tu n'accuses JAMAIS personne : c'est le gérant qui décide.
 - Prépare l'export du mois pour le comptable.""",
-        "outils": ["rapprochement_jour", "export_mois", "chercher_reservation"],
+        "outils": ["synchroniser_appli", "rapprochement_jour", "export_mois", "chercher_reservation"],
         "web": False,
     },
 }

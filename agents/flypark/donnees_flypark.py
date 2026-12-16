@@ -14,7 +14,9 @@ from datetime import date, datetime
 from pathlib import Path
 
 DOSSIER = Path(__file__).resolve().parent
-DONNEES = DOSSIER / "donnees"
+DONNEES_EXEMPLE = DOSSIER / "donnees"
+DONNEES_APPLI = DOSSIER / "donnees_appli"   # vraies données lues sur fly-park.fr (jamais sur GitHub)
+DONNEES = DONNEES_APPLI if (DONNEES_APPLI / "reservations.csv").exists() else DONNEES_EXEMPLE
 FICHIER_DECISIONS = DOSSIER / "decisions.json"
 FICHIER_ALERTES = DOSSIER / "alertes.log"
 _verrou = threading.Lock()
@@ -28,6 +30,19 @@ def lire_csv(nom: str) -> list[dict]:
         return []
     with chemin.open(encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
+
+
+def utiliser_donnees(dossier: Path) -> None:
+    """Fait lire aux agents un autre dossier de données (ex. celui de l'appli après synchronisation)."""
+    global DONNEES
+    DONNEES = dossier
+
+
+def source_des_donnees() -> str:
+    if DONNEES == DONNEES_APPLI:
+        quand = (DONNEES_APPLI / "derniere_synchro.txt")
+        return f"appli fly-park.fr (lue le {quand.read_text(encoding='utf-8').strip() if quand.exists() else '?'})"
+    return "données d'EXEMPLE (l'appli n'a pas encore été lue)"
 
 
 def config() -> dict:
@@ -165,7 +180,7 @@ def verifier_entrees(jour: str | None = None) -> list[dict]:
         plaque = normaliser_plaque(passage["plaque"])
         resa = next((r for r in reservations if normaliser_plaque(r["plaque"]) == plaque
                      and r["date_arrivee"] <= jour <= r["date_depart"]), None)
-        if resa and resa["id"] in payees_resa:
+        if resa and (resa["id"] in payees_resa or plaque in payees_plaque):
             continue
         if not resa and plaque in payees_plaque:
             continue  # client sur place, payé au guichet
@@ -207,8 +222,18 @@ def rapprochement_jour(jour: str | None = None) -> dict:
             e["especes_avec_recu"] += _montant(recus[p["recu_id"]]["montant"])
         else:
             e["paiements_sans_recu"].append({"paiement": p["id"], "plaque": p["plaque"], "montant": p["montant"]})
+    recus_suivis = (DONNEES / "recus.csv").exists()
     for e in par_employe.values():
-        e["ecart"] = round(e["especes_encaissees"] - e["especes_avec_recu"], 2)
+        if recus_suivis:
+            e["ecart"] = round(e["especes_encaissees"] - e["especes_avec_recu"], 2)
+        else:  # l'appli n'enregistre pas de reçus : pas d'écart calculable, ce ne serait pas juste
+            e["ecart"] = None
+            e.pop("especes_avec_recu"); e.pop("paiements_sans_recu")
+    reservations = [r for r in lire_csv("reservations.csv") if r["statut"] != "annulée"]
+    especes_a_encaisser = [
+        {"reservation": r["id"], "plaque": r["plaque"], "montant": r["montant"], "employe": r.get("employe", "")}
+        for r in reservations
+        if r["date_arrivee"] == jour and r.get("paiement") == "especes" and r.get("etat_paiement") != "réglé"]
 
     return {
         "jour": jour,
@@ -218,6 +243,8 @@ def rapprochement_jour(jour: str | None = None) -> dict:
         "recus_emis": len(recus),
         "entrees_sans_paiement": verifier_entrees(jour),
         "especes_par_employe": dict(par_employe),
+        "especes_pas_encore_encaissees": especes_a_encaisser,
+        "recus": "suivis" if recus_suivis else "non suivis dans l'appli : écarts de caisse non calculés",
         "rappel": "Ce sont des faits. Un écart peut avoir une explication (oubli, erreur de saisie, panne).",
     }
 
@@ -277,14 +304,20 @@ def revenu_net_plateformes(mois: str | None = None) -> dict:
         if r["statut"] == "annulée" or (mois and not r["date_arrivee"].startswith(mois)):
             continue
         p = commissions.get(r["source"], {"commission_pct": None, "frais_fixes": 0})
-        brut = _montant(r["montant"])
-        commission = brut * (p["commission_pct"] or 0) / 100 + p.get("frais_fixes", 0)
+        if r.get("montant_brut"):  # réservation reçue par l'API : l'appli a déjà retiré la commission
+            brut = _montant(r["montant_brut"])
+            commission = brut - _montant(r["montant"])
+            commission_connue = True
+        else:
+            brut = _montant(r["montant"])
+            commission = brut * (p["commission_pct"] or 0) / 100 + p.get("frais_fixes", 0)
+            commission_connue = p["commission_pct"] is not None
         ligne = resultat[r["source"]]
         ligne["reservations"] += 1
         ligne["brut"] += brut
         ligne["commission"] += round(commission, 2)
         ligne["net"] += round(brut - commission, 2)
-        if p["commission_pct"] is None:
+        if not commission_connue:
             ligne["attention"] = "commission inconnue : ajoute cette plateforme dans config.json"
     return dict(resultat)
 

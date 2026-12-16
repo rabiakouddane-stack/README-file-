@@ -46,7 +46,7 @@ cd agents/flypark
 | `python flypark.py decisions` | Voir les décisions qui attendent ton accord |
 | `python flypark.py valider D001` / `refuser D001 motif` | Trancher une décision |
 | `python flypark.py controle` | Contrôle caméra + alertes, sans IA (à lancer automatiquement toutes les 5 min) |
-| `python flypark.py import` | Faire entrer dans FlyPark les réservations du site et des plateformes |
+| `python flypark.py appli` | Relire les vraies données de l'appli fly-park.fr (lecture seule) |
 | `python flypark.py caisse 2026-11-16` | Rapprochement de la journée, sans IA |
 | `python flypark.py export 2026-11` | Export du mois pour le comptable |
 | `python flypark.py stripe` | Importer les paiements Stripe des 7 derniers jours + alerte si une contestation est ouverte |
@@ -59,7 +59,26 @@ les alertes dans `alertes.log` et l'écran.
 - `plan.md` : tes objectifs (prix plancher, budget…). Le responsable vérifie tout avec.
 - `politique.md` : ta politique d'annulation et de remboursement.
 - `config.json` : tes tarifs, l'écart de prix voulu, tes plateformes et leurs commissions.
-- `donnees/` : **données d'exemple** à remplacer par les vraies.
+- `donnees/` : **données d'exemple**, utilisées tant que l'appli n'a pas été lue.
+
+## Appli fly-park.fr (lecture seule)
+
+Les agents lisent les vraies données de ton appli :
+- les réservations du site, des plateformes, des mails et du guichet ;
+- les statuts de paiement : réglé, non réglé, acompte, annulé ;
+- les dépenses de l'onglet Comptabilité.
+
+Ils ne peuvent **rien modifier** dans l'appli et ne voient pas les comptes des agents.
+
+1. Dans le `config.php` du serveur, la clé `FP_AGENTS_KEY` est déjà définie (mise à jour de sécurité).
+2. Sur l'ordinateur qui fait tourner les agents : `export FLYPARK_APPLI_CLE="la valeur de FP_AGENTS_KEY"`.
+   Ne l'écris dans aucun fichier du dépôt.
+3. `python flypark.py appli` : le résumé s'affiche, par exemple « Appli lue : 312 réservations… ».
+   Ensuite, `discuter`, `tache`, `controle`, `caisse` et `export` relisent l'appli automatiquement.
+
+Les données lues sont rangées dans `donnees_appli/`. Ce dossier est exclu de GitHub : ce sont de vrais clients.
+Ton appli n'enregistre pas de reçus. L'agent Compta liste donc les espèces encaissées et celles
+encore à encaisser, sans calculer d'« écart » par employé.
 
 ## Stripe (lecture seule)
 
@@ -91,14 +110,14 @@ Envoie-moi la fiche technique avant d'acheter, je vérifie qu'elle se branche.
 
 ## Ce qui reste à brancher
 
-Pour l'instant, les agents lisent des fichiers dans `donnees/`. Chaque branchement
+Les réservations, paiements et dépenses viennent de l'appli. Le reste vient encore des fichiers de `donnees/`. Chaque branchement
 se fait à un seul endroit, dans `donnees_flypark.py` :
 
 | Source réelle | Fichier actuel | À brancher |
 |---|---|---|
 | Caméra de lecture de plaques | `passages_camera.csv` | caméra à acheter (voir plus haut) |
 | Paiements | `paiements.csv` | Stripe : **prêt**, il manque la clé restreinte · caisse : saisie à prévoir |
-| Réservations site / plateformes | `reservations.csv`, `entrant/` | API FlyPark et plateformes |
+| Réservations site / plateformes / guichet | `reservations.csv` | **branché** : appli fly-park.fr (lecture seule) |
 | Emails / WhatsApp | `messages.json` | boîte mail, WhatsApp Business |
 | Alertes | écran + `alertes.log` | SMS / WhatsApp vers ton téléphone |
 

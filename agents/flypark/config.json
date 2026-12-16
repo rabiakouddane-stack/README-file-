@@ -64,21 +64,131 @@
         "pct": 0,
         "fixe": 0
       }
+    },
+    "en_ligne": {
+      "encaissement": {
+        "pct": 1.5,
+        "fixe": 0.25
+      },
+      "remboursement": {
+        "pct": 0,
+        "fixe": 0.25
+      }
+    },
+    "cheque": {
+      "encaissement": {
+        "pct": 0,
+        "fixe": 0
+      },
+      "remboursement": {
+        "pct": 0,
+        "fixe": 0
+      }
     }
   },
   "plateformes": [
     {
+      "nom": "Direct",
+      "commission_pct": 0,
+      "frais_fixes": 0,
+      "statut_api": "canal direct"
+    },
+    {
+      "nom": "Site Fly Park",
+      "commission_pct": 0,
+      "frais_fixes": 0,
+      "statut_api": "canal direct"
+    },
+    {
       "nom": "site",
       "commission_pct": 0,
       "frais_fixes": 0,
-      "statut_api": "notre site"
+      "statut_api": "canal direct"
     },
     {
-      "nom": "Plateforme A",
-      "commission_pct": 20,
+      "nom": "Google",
+      "commission_pct": 0,
       "frais_fixes": 0,
-      "statut_api": "demande envoyée le 2026-11-02, pas de réponse",
-      "contact": ""
+      "statut_api": "canal direct"
+    },
+    {
+      "nom": "Leboncoin",
+      "commission_pct": 0,
+      "frais_fixes": 0,
+      "statut_api": "canal direct"
+    },
+    {
+      "nom": "Facebook",
+      "commission_pct": 0,
+      "frais_fixes": 0,
+      "statut_api": "canal direct"
+    },
+    {
+      "nom": "Instagram",
+      "commission_pct": 0,
+      "frais_fixes": 0,
+      "statut_api": "canal direct"
+    },
+    {
+      "nom": "TikTok",
+      "commission_pct": 0,
+      "frais_fixes": 0,
+      "statut_api": "canal direct"
+    },
+    {
+      "nom": "Snapchat",
+      "commission_pct": 0,
+      "frais_fixes": 0,
+      "statut_api": "canal direct"
+    },
+    {
+      "nom": "Fidele",
+      "commission_pct": 0,
+      "frais_fixes": 0,
+      "statut_api": "canal direct"
+    },
+    {
+      "nom": "Bouche a oreille",
+      "commission_pct": 0,
+      "frais_fixes": 0,
+      "statut_api": "canal direct"
+    },
+    {
+      "nom": "AlloPark",
+      "commission_pct": 28,
+      "frais_fixes": 0,
+      "statut_api": "taux repris de api.php (EXTERNAL_COMMISSIONS)"
+    },
+    {
+      "nom": "ParkMundo",
+      "commission_pct": 23,
+      "frais_fixes": 0,
+      "statut_api": "taux repris de api.php (EXTERNAL_COMMISSIONS)"
+    },
+    {
+      "nom": "Free2move",
+      "commission_pct": 23,
+      "frais_fixes": 0,
+      "statut_api": "taux repris de api.php (EXTERNAL_COMMISSIONS)"
+    },
+    {
+      "nom": "Parkos",
+      "commission_pct": 26,
+      "frais_fixes": 0,
+      "statut_api": "taux repris de api.php (EXTERNAL_COMMISSIONS)"
+    },
+    {
+      "nom": "Onepark",
+      "commission_pct": 28,
+      "frais_fixes": 0,
+      "statut_api": "taux repris de api.php (EXTERNAL_COMMISSIONS)"
+    },
+    {
+      "nom": "ParkVia",
+      "commission_pct": null,
+      "frais_fixes": 0,
+      "statut_api": "taux à compléter"
     }
-  ]
+  ],
+  "_note_plateformes": "Noms identiques aux « sources » de l'appli fly-park.fr. Taux en % du montant brut. Les réservations reçues par l'API externe ont déjà la commission retirée par l'appli."
 }

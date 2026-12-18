@@ -1,28 +1,28 @@
 {
-  "_note": "Valeurs d'EXEMPLE : remplace-les par tes vrais chiffres.",
+  "_note": "Règles validées le 18/12/2026. Les frais bancaires restent à vérifier avec la banque / Stripe.",
   "commerce": "FlyPark",
   "concurrents": [
     "Tilt",
     "JT Parking",
     "Air Parking",
     "Aeropark 60",
-    "P1",
-    "P2",
-    "P3",
-    "P4",
-    "Particuliers"
+    "Parkings de l'aéroport P1 à P4",
+    "Particuliers (Onepark, Zenpark…)"
   ],
   "plateformes_a_surveiller": [
     "Allopark",
-    "Parkmundo",
-    "Free2Move"
+    "ParkMundo",
+    "Parkos",
+    "Free2move",
+    "Onepark"
   ],
   "ecart_prix_euros": 1,
   "tarifs_flypark": {
-    "1": 15,
-    "3": 35,
-    "7": 60,
-    "14": 95
+    "_source": "Grille de l'appli (Admin › Tarifs) au 18/12/2026, Extérieur",
+    "1": 10,
+    "3": 18,
+    "7": 34,
+    "14": 62
   },
   "objets_publicitaires": [
     {
@@ -190,5 +190,12 @@
       "statut_api": "taux à compléter"
     }
   ],
-  "_note_plateformes": "Noms identiques aux plateformes de l'appli fly-park.fr. Taux en % du montant brut. Confirmé par la gérante : le montant enregistré dans l'appli est le prix payé par le client (la commission est donc retirée par les agents). Exception : les réservations reçues par l'API externe, où l'appli a déjà retiré la commission (montant_brut connu)."
+  "_note_plateformes": "Noms identiques aux plateformes de l'appli fly-park.fr. Taux en % du montant brut. Confirmé par la gérante : le montant enregistré dans l'appli est le prix payé par le client (la commission est donc retirée par les agents). Exception : les réservations reçues par l'API externe, où l'appli a déjà retiré la commission (montant_brut connu).",
+  "prix_plancher_7_jours": 30,
+  "capacite_places": 800,
+  "seuil_alerte_remplissage": {
+    "pourcentage": 90,
+    "jours_a_l_avance": 5
+  },
+  "ecart_prix_euros_max": 3
 }

@@ -197,5 +197,220 @@
     "pourcentage": 90,
     "jours_a_l_avance": 5
   },
-  "ecart_prix_euros_max": 3
+  "ecart_prix_euros_max": 3,
+  "origines_clients": {
+    "_note": "Régions d'où viennent les clients, données par la gérante (18/12/2026). Sert au ciblage des publicités et au calendrier des campagnes.",
+    "France zone B": [
+      "Rennes et la Bretagne",
+      "Lille et le Nord",
+      "Pas-de-Calais",
+      "Normandie : Rouen, Le Havre, la Manche",
+      "Aisne (02)"
+    ],
+    "France zone C": [
+      "Région parisienne (Île-de-France)"
+    ],
+    "France zone A": [
+      "Jura"
+    ],
+    "Belgique": [
+      "Wallonie et Bruxelles (Fédération Wallonie-Bruxelles)",
+      "Flandre"
+    ],
+    "Luxembourg": [
+      "Luxembourg"
+    ],
+    "Pays-Bas": [
+      "Hollande (Noord-Holland = région Noord, Zuid-Holland = région Midden)"
+    ]
+  },
+  "vacances_scolaires_2026_2027": {
+    "_sources": "education.gouv (via data.education.gouv.fr), enseignement.be, vlaanderen.be, vdl.lu, rijksoverheid.nl — relevé le 18/12/2026",
+    "France zone A": {
+      "noel": [
+        "2026-12-19",
+        "2027-01-03"
+      ],
+      "hiver": [
+        "2027-02-13",
+        "2027-02-28"
+      ],
+      "printemps": [
+        "2027-04-10",
+        "2027-04-25"
+      ],
+      "pont_ascension": [
+        "2027-05-07",
+        "2027-05-09"
+      ],
+      "ete": [
+        "2027-07-03",
+        "2027-09-01"
+      ]
+    },
+    "France zone B": {
+      "noel": [
+        "2026-12-19",
+        "2027-01-03"
+      ],
+      "hiver": [
+        "2027-02-20",
+        "2027-03-07"
+      ],
+      "printemps": [
+        "2027-04-17",
+        "2027-05-02"
+      ],
+      "pont_ascension": [
+        "2027-05-07",
+        "2027-05-09"
+      ],
+      "ete": [
+        "2027-07-03",
+        "2027-09-01"
+      ]
+    },
+    "France zone C": {
+      "noel": [
+        "2026-12-19",
+        "2027-01-03"
+      ],
+      "hiver": [
+        "2027-02-06",
+        "2027-02-21"
+      ],
+      "printemps": [
+        "2027-04-03",
+        "2027-04-18"
+      ],
+      "pont_ascension": [
+        "2027-05-07",
+        "2027-05-09"
+      ],
+      "ete": [
+        "2027-07-03",
+        "2027-09-01"
+      ]
+    },
+    "Belgique Wallonie-Bruxelles": {
+      "noel": [
+        "2026-12-21",
+        "2027-01-03"
+      ],
+      "carnaval": [
+        "2027-02-22",
+        "2027-03-07"
+      ],
+      "printemps": [
+        "2027-04-26",
+        "2027-05-09"
+      ],
+      "ete_debut": "2027-07-03"
+    },
+    "Belgique Flandre": {
+      "noel": [
+        "2026-12-21",
+        "2027-01-03"
+      ],
+      "carnaval": [
+        "2027-02-08",
+        "2027-02-14"
+      ],
+      "paques": [
+        "2027-03-29",
+        "2027-04-11"
+      ],
+      "ete": [
+        "2027-07-01",
+        "2027-08-31"
+      ],
+      "_ete": "date habituelle (1er juillet au 31 août), à confirmer"
+    },
+    "Luxembourg": {
+      "noel": [
+        "2026-12-19",
+        "2027-01-03"
+      ],
+      "carnaval": [
+        "2027-02-06",
+        "2027-02-14"
+      ],
+      "paques": [
+        "2027-03-27",
+        "2027-04-11"
+      ],
+      "pentecote": [
+        "2027-05-29",
+        "2027-06-06"
+      ],
+      "ete": [
+        "2027-07-16",
+        "2027-09-14"
+      ]
+    },
+    "Pays-Bas Noord": {
+      "noel": [
+        "2026-12-19",
+        "2027-01-03"
+      ],
+      "voorjaar": [
+        "2027-02-20",
+        "2027-02-28"
+      ],
+      "mei": [
+        "2027-04-24",
+        "2027-05-02"
+      ],
+      "ete": [
+        "2027-07-10",
+        "2027-08-22"
+      ]
+    },
+    "Pays-Bas Midden": {
+      "noel": [
+        "2026-12-19",
+        "2027-01-03"
+      ],
+      "voorjaar": [
+        "2027-02-20",
+        "2027-02-28"
+      ],
+      "mei": [
+        "2027-04-24",
+        "2027-05-02"
+      ],
+      "ete": [
+        "2027-07-17",
+        "2027-08-29"
+      ]
+    },
+    "Pays-Bas Zuid": {
+      "noel": [
+        "2026-12-19",
+        "2027-01-03"
+      ],
+      "voorjaar": [
+        "2027-02-13",
+        "2027-02-21"
+      ],
+      "mei": [
+        "2027-04-24",
+        "2027-05-02"
+      ],
+      "ete": [
+        "2027-07-24",
+        "2027-09-05"
+      ]
+    }
+  },
+  "suivi_concurrents": {
+    "frequence": "chaque lundi",
+    "en_plus": "3 semaines avant chaque période de vacances",
+    "durees_comparees_jours": [
+      3,
+      7,
+      14
+    ],
+    "_note": "Prix relevés avec leur source et leur date ; comparer à la grille de l'appli et aux prix spéciaux par période."
+  }
 }

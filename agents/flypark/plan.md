@@ -19,3 +19,16 @@
     alerte URGENTE avec la date et les places restantes, et proposer de COUPER LES VENTES pour ce jour
     (site, Parkos, Allopark, Free2move, ParkMundo, Onepark) avant que de nouvelles réservations arrivent.
 24. Rien ne part sans l'accord du gérant : ni remboursement, ni message, ni publication, ni dépense, ni changement de prix.
+
+## Vacances par zone, prix spéciaux et publicité (ajout du 18/12/2026)
+25. Les vacances scolaires de chaque zone (France A, B, C, Belgique, Luxembourg, Pays-Bas) sont dans `config.json`.
+    Les prix spéciaux se règlent dans l'appli : Admin › 💶 Tarifs › « Prix spéciaux par période ».
+    La Stratégie propose pour chaque période un prix spécial (par défaut +10 % en vacances, jamais plus de +10 %
+    sans accord, ou une baisse si la période est calme), en le justifiant par les prix des concurrents.
+26. Suivi des concurrents : chaque lundi, et 3 semaines avant chaque période de vacances, relever les prix
+    pour 3, 7 et 14 jours, avec la source et la date.
+27. Publicité ciblée sur les régions d'où viennent les clients : Bretagne (Rennes), Nord (Lille), Pas-de-Calais,
+    Normandie (Rouen, Le Havre, la Manche), Aisne (02), région parisienne, Jura, Belgique, Luxembourg, Pays-Bas.
+    Chaque campagne démarre 3 à 5 semaines avant les vacances DE LA ZONE visée (ex. Pays-Bas Zuid : été à partir du 24/07),
+    dans la langue du pays (néerlandais pour la Flandre et les Pays-Bas).
+28. Pour mesurer la publicité : demander la ville ou le pays du client à la réservation (champ « Ville » de l'appli).

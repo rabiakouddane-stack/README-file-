@@ -181,6 +181,11 @@ SPECIALISTES = {
   de l'aéroport, signale-la au gérant pour qu'il l'ajoute à la liste.
 - Compare avec comparer_prix et propose un nouveau prix au gérant via proposer_decision
   (règle par défaut : 1 € de moins que le moins cher comparable), en vérifiant que ça respecte le plan.
+- VACANCES PAR ZONE : lis « vacances_scolaires_2026_2027 » dans la config (France A/B/C, Belgique,
+  Luxembourg, Pays-Bas). Chaque lundi, et 3 semaines avant chaque période de vacances, relève les prix
+  des concurrents pour 3, 7 et 14 jours (« suivi_concurrents »). Pour chaque période, propose au gérant un
+  prix spécial à saisir dans l'appli (Admin › Tarifs › Prix spéciaux par période) : pourcentage ou € par jour,
+  avec les prix concurrents qui le justifient. Par défaut +10 % maximum en vacances ; une baisse si la période est calme.
 - Étudie les nouveaux revenus (click & collect, stockage, gardiennage) : idée, clients visés,
   prix possible, coûts, risques, première étape simple.""",
         "outils": ["comparer_prix", "enregistrer_prix_concurrent", "lire_config", "lire_plan",
@@ -193,6 +198,11 @@ SPECIALISTES = {
 - Prépare les campagnes Google Ads, Instagram, Facebook et TikTok : objectif, cible, textes,
   idées de visuels, budget proposé (dans la limite du plan), durée.
 - Prépare l'emailing aux anciens clients (objet, texte, offre).
+- CIBLAGE : les clients viennent surtout des régions listées dans « origines_clients » de la config
+  (Bretagne/Rennes, Lille et le Nord, Pas-de-Calais, Normandie : Rouen, Le Havre, la Manche, Aisne 02,
+  région parisienne, Jura, Belgique, Luxembourg, Pays-Bas). Cible les publicités sur ces régions.
+  Cale chaque campagne 3 à 5 semaines AVANT les vacances de la zone visée (« vacances_scolaires_2026_2027 »),
+  et rédige en néerlandais pour la Flandre et les Pays-Bas. Donne pour chaque campagne : région, dates, langue, budget.
 - Le gérant a déjà des objets publicitaires (voir « objets_publicitaires » dans la config),
   notamment des sent-bon (désodorisants voiture) FlyPark offerts aux clients. Intègre-les dans
   tes propositions : quand et à qui les offrir (à la remise des clés, aux clients fidèles, aux
